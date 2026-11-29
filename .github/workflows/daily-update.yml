@@ -1,12 +1,11 @@
 name: Daily data update
 
-# Every day at noon New York time, starting Thursday, November 19, 2026.
-# GitHub schedules run in UTC, so there is one entry for winter (17:00 UTC = noon EST)
-# and one for summer (16:00 UTC = noon EDT); the job skips whichever is not noon in New York.
+# Once a day, from noon New York time. GitHub often starts scheduled runs hours late,
+# so the schedule checks every hour and the first run after noon that finds no update
+# for today does the work; every later run that day stops straight away.
 on:
   schedule:
-    - cron: "0 16 * * *"
-    - cron: "0 17 * * *"
+    - cron: "23 * * * *"
   workflow_dispatch:
     inputs:
       publish:
@@ -29,19 +28,22 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
-      - name: Check the start date and the New York time
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 30
+
+      - name: Check whether today's update is still due
         id: gate
         run: |
-          today=$(TZ=America/New_York date +%F); hour=$(TZ=America/New_York date +%H)
+          today=$(TZ=America/New_York date +%F); hour=$(TZ=America/New_York date +%-H)
           go=true
           if [ "${{ github.event_name }}" = "schedule" ]; then
-            if [[ "$today" < "2026-11-19" || "$hour" != "12" ]]; then go=false; fi
+            if [ "$hour" -lt 12 ]; then go=false; fi
+            if git log --since="36 hours ago" --format=%s | grep -q "Daily data update $today"; then go=false; fi
+            if git log --since="36 hours ago" --format=%s | grep -q "Daily data check $today"; then go=false; fi
           fi
-          echo "New York: $today $hour:00 -> run=$go"
+          echo "New York: $today, hour $hour -> run=$go"
           echo "run=$go" >> "$GITHUB_OUTPUT"
-
-      - uses: actions/checkout@v4
-        if: steps.gate.outputs.run == 'true'
 
       - uses: actions/setup-python@v5
         if: steps.gate.outputs.run == 'true'
@@ -71,6 +73,11 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs
-          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
-          git commit -m "Daily data update $(TZ=America/New_York date +%F)"
+          if git diff --cached --quiet; then
+            # nothing new on the page: record the check so later runs today stop early
+            git commit --allow-empty -m "Daily data check $(TZ=America/New_York date +%F): no changes"
+          else
+            git commit -m "Daily data update $(TZ=America/New_York date +%F)"
+          fi
+          git pull --rebase origin main
           git push
