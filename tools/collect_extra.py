@@ -17,10 +17,24 @@ import requests
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from hudson import config, fetch  # noqa: E402
 
-NEIGHBOURS = {"stillwater": "USGS-01331095", "hoosic": "USGS-01334500", "vischer_ferry": "USGS-01356190"}
+# candidates; the ones with no flow data are simply skipped
+NEIGHBOURS = {"fort_edward": "USGS-01327750", "stillwater": "USGS-01331095", "batten_kill": "USGS-01329490",
+              "hoosic": "USGS-01334500", "schenectady": "USGS-01354500", "vischer_ferry": "USGS-01356190",
+              "rotterdam": "USGS-01354330", "kinderhook": "USGS-01361000"}
 out = Path("data/extra")
 out.mkdir(parents=True, exist_ok=True)
 today = date.today()
+
+# every gauge with a discharge time series near the confluence
+try:
+    from dataretrieval import waterdata
+    meta, _ = waterdata.get_time_series_metadata(bbox=[-74.4, 42.6, -73.3, 43.5], parameter_code="00060")
+    cols = [c for c in ("monitoring_location_id", "monitoring_location_name", "computation_period_identifier",
+                        "begin", "end", "last_modified") if c in meta.columns]
+    meta[cols].to_csv(out / "discharge_series_nearby.csv", index=False)
+    print(meta[cols].to_string()[:6000])
+except Exception as e:
+    print("! metadata", type(e).__name__, e)
 
 for name, sid in NEIGHBOURS.items():
     try:
