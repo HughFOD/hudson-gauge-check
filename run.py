@@ -96,11 +96,34 @@ def main():
         except Exception as exc:
             print(f"! Field measurements unavailable ({type(exc).__name__}: {exc})")
             meas = None
-        res = investigate.run(pl.read_parquet(bal_path), pl.read_parquet(rd_path), meas, run_dir)
+        from hudson import attribution, config
+
+        def flows(ids):
+            parts = []
+            for sid in ids:
+                try:
+                    parts.append(fetch.fetch_one(sid, "00060", a.start, a.end, CACHE))
+                except Exception as exc:
+                    print(f"! {sid} unavailable ({type(exc).__name__}: {exc})")
+            parts = [x for x in parts if x.height]
+            return pl.concat(parts, how="diagonal_relaxed") if parts else pl.DataFrame()
+
+        main_raw = flows([s["id"] for s in config.SITES.values()])
+        neighbour_raw = flows([n["id"] for n in attribution.NEIGHBOURS.values()])
+        res = investigate.run(pl.read_parquet(bal_path), pl.read_parquet(rd_path), meas, run_dir,
+                              main_raw=main_raw, neighbour_raw=neighbour_raw)
         print(f"Canal explains the gap: {res['canal_supported']}  "
               f"(gap {res['gap_open_cfs']:.0f} cfs canal open vs {res['gap_closed_cfs']:.0f} cfs closed)")
         for p in res["offset_periods"]:
             print(f"Offset period: {p['start']} to {p['end']}, median gap {p['median_gap_cfs']:.0f} cfs")
+        if res["changepoint"]:
+            c = res["changepoint"]
+            print(f"Fitted offset: {c['start']} to {c['end']}, step {c['step_cfs']:.0f} cfs "
+                  f"(95% range {c['step_lo']:.0f} to {c['step_hi']:.0f})")
+        if res["neighbours"]:
+            for t in res["neighbours"]["tests"]:
+                print(f"  {t['site']:<13} vs neighbours: {t['change_pct']:+.1f}% "
+                      f"({t['change_lo_pct']:+.1f} to {t['change_hi_pct']:+.1f})")
         for r in res["calibration"]:
             print(f"  {r['site']:<13} in offset period={r['in_offset_period']!s:<5} "
                   f"{r['measurements']:>3} hand measurements, gauge error {r['median_error_pct']:+.1f}%")

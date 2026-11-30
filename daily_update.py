@@ -4,6 +4,10 @@ Downloads USGS readings and rainfall from January 2022 up to a week ago (the
 rainfall archive runs a few days behind, and USGS revises its newest readings
 for several days), reruns the analysis and the investigation, and rebuilds
 docs/index.html. The design of the page does not change, only the numbers.
+
+Then the live part (hudson/live.py): the newest provisional readings, a check
+of whether the balance is closing this week, and a 12-hour forecast for Green
+Island that is logged to docs/forecast_log.csv before the outcome is known.
 """
 import subprocess
 import sys
@@ -14,11 +18,36 @@ from zoneinfo import ZoneInfo
 START = date(2022, 1, 1)
 LAG_DAYS = 7
 
+def live_update(run_dir: Path, end: date) -> None:
+    import json
+
+    import polars as pl
+
+    from hudson import investigate, live, weather
+
+    inv = json.loads((run_dir / "investigation.json").read_text())
+    daily = investigate.daily_gap(pl.read_parquet(run_dir / "flow_balance.parquet"))
+    cp = inv.get("changepoint")
+    normal = daily.filter(~pl.col("date").is_between(date.fromisoformat(cp["start"]), date.fromisoformat(cp["end"]))) if cp else daily
+    try:
+        rain = weather.fetch_rain(START, end, Path("data/raw"))
+    except Exception as exc:
+        print(f"! Rain history unavailable ({exc})")
+        rain = None
+    res = live.run(run_dir, Path("data"), Path("docs"), rain, normal)
+    print("Live:", res["status"].get("headline"), "|", res["latest"], flush=True)
+
+
 if __name__ == "__main__":
     end = datetime.now(ZoneInfo("America/New_York")).date() - timedelta(days=LAG_DAYS)
     args = ["--start", START.isoformat(), "--end", end.isoformat()]
     print(f"Updating with data from {START} to {end}", flush=True)
     for cmd in (["analyze", *args], ["investigate", *args]):
         subprocess.check_call([sys.executable, "run.py", *cmd])
+    run_dir = Path("output") / f"{START}_{end}"
+    try:
+        live_update(run_dir, end)
+    except Exception as exc:  # the page still updates without the live part
+        print(f"! Live forecast skipped ({type(exc).__name__}: {exc})", flush=True)
     from hudson import website
     print("Website:", website.build(Path(".")))
