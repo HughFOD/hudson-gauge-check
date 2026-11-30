@@ -1,9 +1,12 @@
 name: Development data snapshot
 
-# Manual only. Runs the analysis without publishing and saves the downloaded
-# data and results as a downloadable artifact (kept for 5 days).
+# Manual only. Runs the analysis without publishing and pushes the downloaded
+# data and results to a throwaway branch, dev-data-snapshot, for development.
 on:
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   snapshot:
@@ -23,10 +26,12 @@ jobs:
           restore-keys: usgs-raw-
       - run: python daily_update.py
       - run: python tools/collect_extra.py
-      - uses: actions/upload-artifact@v4
-        with:
-          name: snapshot
-          path: |
-            data
-            output
-          retention-days: 5
+      - name: Push the snapshot to a throwaway branch
+        run: |
+          rm -rf /tmp/snap && mkdir -p /tmp/snap && cp -r data output /tmp/snap/
+          find /tmp/snap -name "*.png" -delete
+          cd /tmp/snap && git init -q -b dev-data-snapshot
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "Development data snapshot"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" dev-data-snapshot
