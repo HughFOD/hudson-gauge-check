@@ -1,0 +1,32 @@
+name: Development data snapshot
+
+# Manual only. Runs the analysis without publishing and saves the downloaded
+# data and results as a downloadable artifact (kept for 5 days).
+on:
+  workflow_dispatch:
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: data/raw
+          key: usgs-raw-${{ github.run_id }}
+          restore-keys: usgs-raw-
+      - run: python daily_update.py
+      - run: python tools/collect_extra.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: snapshot
+          path: |
+            data
+            output
+          retention-days: 5
