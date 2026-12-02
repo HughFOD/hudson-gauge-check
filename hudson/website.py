@@ -373,7 +373,13 @@ def build(root: Path) -> Path:
     net = json.loads(nf.read_text()) if nf.exists() else None
     if net and net.get("reaches_checked"):
         def short(name):
-            return (name or "").replace(" NEAR ", " near ").replace(" AT ", " at ").title().replace(" Near ", " near ").replace(" At ", " at ").replace(" Ny", ", NY").replace(" Pa", ", PA").replace(" Vt", ", VT").replace(" Nh", ", NH").replace(" Me", ", ME").replace(" Ma", ", MA").replace(" Ct", ", CT").replace(" Nj", ", NJ")
+            import re
+            n = (name or "").strip()
+            if n.isupper():
+                n = n.title()
+            n = re.sub(r"\b(Near|At|Above|Below|Bl|Nr)\b", lambda m: m.group(1).lower(), n)
+            n = re.sub(r"\b(Ny|Pa|Vt|Nh|Me|Ma|Ct|Nj|Ri|De)$", lambda m: m.group(1).upper(), n)
+            return re.sub(r"(?<!,) (NY|PA|VT|NH|ME|MA|CT|NJ|RI|DE)$", r", \1", n)
 
         events = {}
         for f in net["flagged"]:
@@ -390,20 +396,21 @@ def build(root: Path) -> Path:
             if who:
                 gname = short(net["names"].get(who))
             elif len(left) == 1:
-                gname = short(net["names"].get(left[0])) + " (the others are ruled out)"
+                gname = short(net["names"].get(left[0])) + " (by elimination)"
             else:
-                gname = "Not clear yet"
+                gname = ""
             a, b = date.fromisoformat(f["start"]), date.fromisoformat(f["end"])
-            rows.append(f"<tr><td>{e(short(f['down_name']))}</td><td>{f['step_pct']:+.0f}%</td>"
-                        f"<td>{a:%b %Y} – {b:%b %Y}</td><td>{e(gname)}</td></tr>")
+            rows.append(f"<tr><td style=\"white-space:normal\">{e(short(f['down_name']))}<br><span class=\"muted\" style=\"font-size:.8rem\">"
+                        f"{a:%b %Y} – {b:%b %Y}{(' · moved: ' + e(gname)) if gname else ''}</span></td>"
+                        f"<td>{f['step_pct']:+.0f}%</td></tr>")
         if (docs / "img" / "network_map.png").exists():
             charts["network_map"] = "img/network_map.png"
         named = sum(1 for k, fs in events.items() if fs[0]["attribution"]["culprit"]
                     or len(fs[0]["attribution"].get("not_ruled_out", [])) == 1)
-        table = ("<div class=\"tablewrap\" style=\"margin-top:1rem\"><table><thead><tr><th>Downstream gauge</th><th>Step</th>"
-                 f"<th>When</th><th>Gauge that moved</th></tr></thead><tbody>{''.join(rows[:12])}</tbody></table></div>"
+        table = ("<div class=\"tablewrap\" style=\"margin-top:1rem\"><table><thead><tr><th>Reach ending at</th><th>Step</th>"
+                 f"</tr></thead><tbody>{''.join(rows[:12])}</tbody></table></div>"
                  "<p class=\"muted\" style=\"font-size:.85rem;margin-top:.5rem\">Step: the downstream gauge's flow against the "
-                 "upstream gauges added together, shifted by this much between the dates. Largest first.</p>") if rows else ""
+                 "upstream gauges added together, shifted by this much between the dates. \"Moved\" names the gauge the other reaches point to. Largest first.</p>") if rows else ""
         network_block = f"""
 <div class="finding">
   <div><div class="tag">Finding {{N_NET}}</div><h3>The same check on {net['reaches_checked']:,} river reaches</h3>
