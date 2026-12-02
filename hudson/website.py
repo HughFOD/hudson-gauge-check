@@ -368,6 +368,52 @@ def build(root: Path) -> Path:
   {ntable}{ctable}</div>
 </div>"""
 
+    network_block = ""
+    nf = root / "docs" / "network.json"
+    net = json.loads(nf.read_text()) if nf.exists() else None
+    if net and net.get("reaches_checked"):
+        def short(name):
+            return (name or "").replace(" NEAR ", " near ").replace(" AT ", " at ").title().replace(" Near ", " near ").replace(" At ", " at ").replace(" Ny", ", NY").replace(" Pa", ", PA").replace(" Vt", ", VT").replace(" Nh", ", NH").replace(" Me", ", ME").replace(" Ma", ", MA").replace(" Ct", ", CT").replace(" Nj", ", NJ")
+
+        events = {}
+        for f in net["flagged"]:
+            who = f["attribution"]["culprit"]
+            k = who or f["key"]
+            events.setdefault(k, []).append(f)
+        rows, hudson_found = [], False
+        for k, fs in sorted(events.items(), key=lambda kv: -max(abs(f["step_pct"]) for f in kv[1])):
+            f = max(fs, key=lambda f: abs(f["step_pct"]))
+            who = f["attribution"]["culprit"]
+            if f["down"] == "USGS-01358000" or who == "USGS-01358000":
+                hudson_found = True
+            gname = short(net["names"].get(who)) if who else "Not clear yet"
+            a, b = date.fromisoformat(f["start"]), date.fromisoformat(f["end"])
+            rows.append(f"<tr><td>{e(short(f['down_name']))}</td><td>{f['step_pct']:+.0f}%</td>"
+                        f"<td>{a:%b %Y} – {b:%b %Y}</td><td>{e(gname)}</td></tr>")
+        if (docs / "img" / "network_map.png").exists():
+            charts["network_map"] = "img/network_map.png"
+        steady = net.get("share_reaches_steady")
+        named = sum(1 for k, fs in events.items() if fs[0]["attribution"]["culprit"])
+        hud = (" It finds the Green Island offset on its own, without being told where to look." if hudson_found else "")
+        table = ("<div class=\"tablewrap\" style=\"margin-top:1rem\"><table><thead><tr><th>Downstream gauge</th><th>Step</th>"
+                 f"<th>When</th><th>Gauge that moved</th></tr></thead><tbody>{''.join(rows[:12])}</tbody></table></div>"
+                 "<p class=\"muted\" style=\"font-size:.85rem;margin-top:.5rem\">Step: the downstream gauge's flow against the "
+                 "upstream gauges added together, shifted by this much between the dates. Largest first.</p>") if rows else ""
+        network_block = f"""
+<div class="finding">
+  <div><div class="tag">Finding {{N_NET}}</div><h3>The same check on {net['reaches_checked']:,} river reaches</h3>
+  <p>Nothing about the method is specific to the Hudson. I ran it on every river reach in New York, New England,
+  New Jersey and Pennsylvania where USGS gauges sit at both ends and the upstream gauges drain most of the
+  downstream catchment: {net['gauges_with_data']:,} gauges with daily records, linked through the USGS river network.</p>
+  <p>{(f"{steady:.0%} of reaches held steady, with no shift bigger than 5%. " if steady is not None else "")}{len(events)} show a
+  clear on-off step like the Green Island one, and in {named} of them the gauges' other reaches point to the one
+  that moved.{hud}</p>
+  <p class="muted" style="font-size:.85rem">Re-run every week on the newest data, {date.fromisoformat(net['period'][0]):%b %Y} to
+  {date.fromisoformat(net['period'][1]):%b %Y}.</p></div>
+  <div class="evidence">{fig('network_map', 'Grey: reaches checked, each line joining an upstream gauge to the downstream one. Orange: reaches with a clear step; circles mark the gauge whose other reaches moved too.')}
+  {table}</div>
+</div>"""
+
     today_block = ""
     lv = s.get("live")
     if lv:
@@ -486,8 +532,9 @@ def build(root: Path) -> Path:
 {canal_block}
 {step_block}
 {which_block}
+{network_block.replace("{N_NET}", str(4 + bool(which_block)))}
 <div class="finding">
-  <div><div class="tag">Finding {5 if which_block else 4}</div><h3>{pct(100 * s['flagged'] / s['readings'])} of readings needed a quality flag</h3>
+  <div><div class="tag">Finding {4 + bool(which_block) + bool(network_block)}</div><h3>{pct(100 * s['flagged'] / s['readings'])} of readings needed a quality flag</h3>
   <p>Most flags are routine: periods USGS marks as estimated, often because of ice, plus stuck or spiking sensors. For most of 2024 Green Island
   only published estimated values every two hours, and the Mohawk's salt and temperature sensors were stuck or
   spiking for long stretches.</p></div>
@@ -495,7 +542,7 @@ def build(root: Path) -> Path:
   <tbody>{grows}</tbody></table></div></div>
 </div>
 <div class="finding">
-  <div><div class="tag">Finding {6 if which_block else 5}</div><h3>Forecasting works, modestly, and honestly</h3>
+  <div><div class="tag">Finding {5 + bool(which_block) + bool(network_block)}</div><h3>Forecasting works, modestly, and honestly</h3>
   <p>Five models predict Green Island's flow ahead of time. Each is trained only on the past and scored on the
   future, as it would be used. Skill is the share of error removed compared with assuming the flow stays the same.</p>
   <p>{best_sentence} The pure mass-balance forecast lost to "no change",
