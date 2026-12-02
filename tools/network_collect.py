@@ -94,12 +94,12 @@ def upstream(ids: list[str]) -> dict[str, list[str]]:
             r.raise_for_status()
             return sorted({f["properties"]["identifier"] for f in r.json().get("features", [])} - {sid})
         try:
-            return sid, _retry(get, tries=3)
+            return sid, _retry(get, tries=5, wait=15)
         except Exception as exc:  # noqa: BLE001
             print(f"! {sid}: {type(exc).__name__}", flush=True)
             return sid, None
 
-    with ThreadPoolExecutor(6) as pool:
+    with ThreadPoolExecutor(3) as pool:
         for k, (sid, ups) in enumerate(pool.map(one, todo), 1):
             if ups is not None:
                 done[sid] = ups

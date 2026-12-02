@@ -28,6 +28,14 @@ import matplotlib.pyplot as plt
 import numpy as np
 import polars as pl
 
+
+def _total(cols):
+    """Sum that stays null when any part is missing (pl.sum_horizontal would treat a gap as zero flow)."""
+    out = cols[0]
+    for c in cols[1:]:
+        out = out + c
+    return out
+
 from . import config
 
 # Independent USGS discharge gauges upstream of the three balance gauges.
@@ -73,7 +81,7 @@ def ratios(daily: pl.DataFrame) -> pl.DataFrame:
     exprs = []
     for g, nb in TESTS.items():
         if g in daily.columns and all(n in daily.columns for n in nb):
-            ratio = pl.col(g) / pl.sum_horizontal([pl.col(n) for n in nb])
+            ratio = pl.col(g) / _total([pl.col(n) for n in nb])
             exprs.append(pl.when((ratio > 0) & ratio.is_finite()).then(ratio.log()).alias(g))   # zero readings carry no ratio
     return daily.select("date", *exprs)
 

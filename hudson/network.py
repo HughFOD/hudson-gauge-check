@@ -31,6 +31,14 @@ import matplotlib.pyplot as plt
 import numpy as np
 import polars as pl
 
+
+def _total(cols):
+    """Sum that stays null when any part is missing (pl.sum_horizontal would treat a gap as zero flow)."""
+    out = cols[0]
+    for c in cols[1:]:
+        out = out + c
+    return out
+
 from . import changepoint
 
 START = date(2022, 1, 1)
@@ -38,10 +46,16 @@ START = date(2022, 1, 1)
 REGION_BBOX = [-80.6, 39.7, -66.9, 47.5]
 MAX_UPSTREAM_KM = 400
 COVER = (0.75, 1.05)        # upstream gauges must drain 75-105% of the downstream catchment
-MIN_DAYS = 600              # usable days for a reach to be checked
-MIN_STEP_PCT = 5.0          # smaller steps are within normal rating-curve noise
-MIN_STEP_DAYS = 60
+MIN_DAYS = 400              # usable (ice-free, not low-flow) days for a reach to be checked
+MIN_STEP_PCT = 5.0          # smaller steps (in % of the reach's typical flow) are rating-curve noise
+MIN_STEP_DAYS = 120         # a calibration drift lasts months; shorter episodes are storms, droughts or ice
+# reaches with a reservoir, dam release, intake or diversion between the gauges are left out:
+# their flow ratio changes because of operations, not measurement
+REGULATED = ("RESERVOIR", "DAM", "INTAKE", "SPILLWAY", "POWERHOUSE", "DIVERSION", "TUNNEL", "OUTLET", "LAKE", "POND")
 SMOOTH_DAYS = 3
+P_MAX = 0.01                # with ~100 reaches tested, about one false alarm expected at this level
+ICE_MONTHS = (12, 1, 2, 3)
+LOW_FLOW_QUANTILE = 0.25
 BAD = ("ESTIMATED", "ICE", "EQUIP", "EQP", "BACKWATER", "BKW", "MAINT", "MNT", "MALFUNCTION", "DISCONTINUED")
 
 
@@ -51,9 +65,16 @@ def end_date() -> date:
 
 # ---------------------------------------------------------------- reaches
 
+def regulated(name: str | None) -> bool:
+    n = (name or "").upper().replace(".", " ")
+    return any(f" {w}" in f" {n}" for w in REGULATED)
+
+
 def reaches(gauges: pl.DataFrame, upstream: dict[str, list[str]]) -> list[dict]:
     """Downstream gauge + immediately upstream gauges, where the upstream ones cover most of the catchment."""
     area = dict(zip(gauges["monitoring_location_id"], gauges["drainage_area"].cast(pl.Float64)))
+    names = dict(zip(gauges["monitoring_location_id"], gauges["monitoring_location_name"])) \
+        if "monitoring_location_name" in gauges.columns else {}
     ups = {d: [u for u in us if u in area and u != d] for d, us in upstream.items() if d in area}
     out = []
     for d, us in ups.items():
@@ -63,7 +84,7 @@ def reaches(gauges: pl.DataFrame, upstream: dict[str, list[str]]) -> list[dict]:
         if not imm:
             continue
         cover = sum(area[u] for u in imm) / area[d]
-        if COVER[0] <= cover <= COVER[1]:
+        if COVER[0] <= cover <= COVER[1] and not any(regulated(names.get(g)) for g in [d, *imm]):
             out.append({"down": d, "up": sorted(imm), "cover": cover})
     return out
 
@@ -84,9 +105,18 @@ def reach_ratio(wide: pl.DataFrame, r: dict) -> pl.DataFrame:
     w = full.join(wide.select("date", *cols), on="date", how="left")
     sm = [pl.col(c).rolling_mean(SMOOTH_DAYS, center=True, min_samples=SMOOTH_DAYS) for c in cols]
     w = w.select("date", *[s.alias(c) for s, c in zip(sm, cols)])
-    ratio = (pl.col(r["down"]) / pl.sum_horizontal([pl.col(u) for u in r["up"]])).log()
-    # changepoint.fit works on a column called gap_cfs; here it holds 100 x log-ratio (about % difference)
-    return w.select("date", (100 * ratio).alias("gap_cfs")).drop_nulls().filter(pl.col("gap_cfs").is_finite())
+    w = w.with_columns(_total([pl.col(u) for u in r["up"]]).alias("s")).drop_nulls(["s", r["down"]])
+    if w.height == 0:
+        return pl.DataFrame({"date": [], "gap_cfs": []}, schema={"date": pl.Date, "gap_cfs": pl.Float64})
+    low = float(w["s"].quantile(LOW_FLOW_QUANTILE))
+    # Leave out the ice season (unflagged ice still distorts winter readings) and low-flow days, where a few
+    # cfs of ungauged inflow or withdrawals swing the ratio a lot. What's left: a scale-free ratio, so a
+    # wet season doesn't look like a step, while a gauge reading x% high does.
+    w = w.filter(~pl.col("date").dt.month().is_in(ICE_MONTHS) & (pl.col("s") >= low))
+    # changepoint.fit works on a column called gap_cfs; here it holds 100 x log(down / upstream sum),
+    # which is close to the % difference
+    return w.select("date", (100 * (pl.col(r["down"]) / pl.col("s")).log()).alias("gap_cfs")) \
+            .filter(pl.col("gap_cfs").is_finite())
 
 
 def screen(series: pl.DataFrame) -> dict | None:
@@ -97,10 +127,31 @@ def screen(series: pl.DataFrame) -> dict | None:
     lo, hi = np.percentile(x, [1, 99])
     x = np.clip(x, lo, hi)
     idx = np.arange(len(x) + 1)
-    a, b, step, base = changepoint._best_pair(x, idx[:-1], idx, changepoint.MIN_SEGMENT_DAYS)
+    a, b, step, base = changepoint._best_pair(x, idx[:-1], idx, MIN_STEP_DAYS)
     noise = float(np.median(np.abs(x - np.median(x))) * 1.4826)
     return {"a": a, "b": b, "step_pct": step, "days_inside": b - a, "noise_pct": noise, "n": len(x),
             "start": series["date"][a], "end": series["date"][b - 1]}
+
+
+def null_test(series: pl.DataFrame, observed: float, n: int = 200, block: int = 28, seed: int = 0) -> float:
+    """p-value for "this reach has an on-off step at all".
+
+    The step search always finds SOME step, so the observed step is compared
+    with the best steps found in reshuffled versions of the same reach with no
+    step in it: the ratio minus its median, resampled in 4-week blocks so dry
+    spells and wet spells stay together.
+    """
+    x = series["gap_cfs"].to_numpy().astype(float)
+    lo, hi = np.percentile(x, [1, 99])
+    x = np.clip(x, lo, hi) - np.median(x)
+    idx = np.arange(len(x) + 1)
+    rng = np.random.default_rng(seed)
+    beat = 0
+    for _ in range(n):
+        xb = changepoint._block_resample(x, block, rng)
+        _, _, step, _ = changepoint._best_pair(xb, idx[:-1], idx, MIN_STEP_DAYS)
+        beat += abs(step) >= abs(observed)
+    return (beat + 1) / (n + 1)
 
 
 # ---------------------------------------------------------------- which gauge
@@ -153,7 +204,9 @@ def attribute(flag: dict, all_reaches: list[dict], series: dict[str, pl.DataFram
         if tested[best] >= 0.5 and all(v < 0.5 for v in others):
             culprit = best
     untested = [g for g, v in support.items() if v is None and g != culprit]
+    not_ruled_out = [g for g, v in support.items() if v is None or v >= 0.5]
     return {"culprit": culprit, "confirmed": bool(culprit) and not untested, "support": support,
+            "not_ruled_out": not_ruled_out,
             "evidence": {g: [{**r, "shift_pct": round(r["shift_pct"], 1)} for r in rows] for g, rows in evidence.items()}}
 
 
@@ -164,7 +217,7 @@ def key(r: dict) -> str:
 # ---------------------------------------------------------------- run
 
 def run(gauges: pl.DataFrame, upstream: dict[str, list[str]], daily: pl.DataFrame, n_boot: int = 300,
-        top: int = 25) -> dict:
+        top: int = 200, n_null: int = 200) -> dict:
     rs = reaches(gauges, upstream)
     ids = {g for r in rs for g in (r["down"], *r["up"])}
     wide = _daily_wide(daily, ids)
@@ -182,10 +235,11 @@ def run(gauges: pl.DataFrame, upstream: dict[str, list[str]], daily: pl.DataFram
     big.sort(key=lambda s: -abs(s["step_pct"]) * np.sqrt(min(s["days_inside"], s["n"] - s["days_inside"])))
     flagged = []
     for s in big[:top]:
-        fit = changepoint.fit(series[s["key"]], n_boot=n_boot)
-        clear = fit["step_lo"] > 0 or fit["step_hi"] < 0
-        if not clear:
+        p = null_test(series[s["key"]], s["step_pct"], n=n_null)
+        s["p_value"] = p
+        if p > P_MAX:
             continue
+        fit = changepoint.fit(series[s["key"]], n_boot=n_boot, min_len=MIN_STEP_DAYS)
         f = {**s, "start": fit["start"], "end": fit["end"], "start_lo": fit["start_lo"], "start_hi": fit["start_hi"],
              "end_lo": fit["end_lo"], "end_hi": fit["end_hi"], "step_pct": fit["step_cfs"],
              "step_lo_pct": fit["step_lo"], "step_hi_pct": fit["step_hi"], "days_inside": fit["days_inside"]}
@@ -198,7 +252,7 @@ def run(gauges: pl.DataFrame, upstream: dict[str, list[str]], daily: pl.DataFram
         "reaches_found": len(rs),
         "reaches_checked": len(screened),
         "reaches_flagged": len(flagged),
-        "share_reaches_steady": float(np.mean(np.abs(steps) < MIN_STEP_PCT)) if len(steps) else None,
+        "candidates_tested": len(big[:top]),
         "median_abs_step_pct": float(np.median(np.abs(steps))) if len(steps) else None,
         "flagged": [_clean(f, names) for f in flagged],
         "screened": [{"key": s["key"], "down": s["down"], "up": s["up"], "step_pct": round(s["step_pct"], 2),

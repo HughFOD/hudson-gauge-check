@@ -18,7 +18,7 @@ def _network():
     f["E"] = (f["C"] + f["D"]) * 1.04 * np.exp(rng.normal(0, .03, n))
     f["F"] = f["E"] * 1.05 * np.exp(rng.normal(0, .03, n))
     t = np.arange(n)
-    f["C"] = f["C"] * np.where((t >= 400) & (t < 700), 1.15, 1.0)          # C reads 15% high for 300 days
+    f["C"] = f["C"] * np.where((t >= 480) & (t < 780), 1.15, 1.0)          # C reads 15% high for 300 days
     area = {"A": 50, "B": 40, "D": 80, "C": 95, "E": 180, "F": 190, "Z": 1000}
     g = pl.DataFrame({"monitoring_location_id": list(area), "drainage_area": [float(v) for v in area.values()],
                       "monitoring_location_name": list(area), "lon": [0., 1, 2, 1, 1.5, 1.5, 3], "lat": [1., 1, 0, .5, 0, -.5, 3]})
@@ -42,7 +42,7 @@ def test_planted_drift_is_found_and_attributed(tmp_path):
     assert "C<A+B" in keys and "F<E" not in keys
     c = keys["C<A+B"]
     assert 10 < c["step_pct"] < 20 and c["attribution"]["culprit"] == "C"
-    assert abs((date.fromisoformat(c["start"]) - date(2022, 1, 1)).days - 400) < 45
+    assert abs((date.fromisoformat(c["start"]) - date(2022, 1, 1)).days - 480) < 45
     if "E<C+D" in keys:
         assert keys["E<C+D"]["step_pct"] < 0 and keys["E<C+D"]["attribution"]["culprit"] == "C"
     N.plot_map(g, res, tmp_path / "m.png")

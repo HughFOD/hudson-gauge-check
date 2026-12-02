@@ -51,7 +51,7 @@ def _block_resample(r: np.ndarray, block: int, rng) -> np.ndarray:
 
 
 def fit(daily: pl.DataFrame, n_boot: int = 1000, block: int = 28, window: int = 150,
-        seed: int = 0) -> dict:
+        seed: int = 0, min_len: int = MIN_SEGMENT_DAYS) -> dict:
     """daily: columns date, gap_cfs (one row per day with enough good data)."""
     d = daily.select("date", "gap_cfs").drop_nulls().sort("date")
     dates = d["date"].to_list()
@@ -60,7 +60,6 @@ def fit(daily: pl.DataFrame, n_boot: int = 1000, block: int = 28, window: int = 
     x = np.clip(raw, lo, hi)              # a handful of storm days shouldn't move the change points
     n = len(x)
     idx = np.arange(n + 1)
-    min_len = MIN_SEGMENT_DAYS
 
     a, b, step, base = _best_pair(x, idx[:-1], idx, min_len)
     fitted = np.where((idx[:-1] >= a) & (idx[:-1] < b), base + step, base)

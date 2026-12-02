@@ -386,15 +386,20 @@ def build(root: Path) -> Path:
             who = f["attribution"]["culprit"]
             if f["down"] == "USGS-01358000" or who == "USGS-01358000":
                 hudson_found = True
-            gname = short(net["names"].get(who)) if who else "Not clear yet"
+            left = f["attribution"].get("not_ruled_out", [])
+            if who:
+                gname = short(net["names"].get(who))
+            elif len(left) == 1:
+                gname = short(net["names"].get(left[0])) + " (the others are ruled out)"
+            else:
+                gname = "Not clear yet"
             a, b = date.fromisoformat(f["start"]), date.fromisoformat(f["end"])
             rows.append(f"<tr><td>{e(short(f['down_name']))}</td><td>{f['step_pct']:+.0f}%</td>"
                         f"<td>{a:%b %Y} – {b:%b %Y}</td><td>{e(gname)}</td></tr>")
         if (docs / "img" / "network_map.png").exists():
             charts["network_map"] = "img/network_map.png"
-        steady = net.get("share_reaches_steady")
-        named = sum(1 for k, fs in events.items() if fs[0]["attribution"]["culprit"])
-        hud = (" It finds the Green Island offset on its own, without being told where to look." if hudson_found else "")
+        named = sum(1 for k, fs in events.items() if fs[0]["attribution"]["culprit"]
+                    or len(fs[0]["attribution"].get("not_ruled_out", [])) == 1)
         table = ("<div class=\"tablewrap\" style=\"margin-top:1rem\"><table><thead><tr><th>Downstream gauge</th><th>Step</th>"
                  f"<th>When</th><th>Gauge that moved</th></tr></thead><tbody>{''.join(rows[:12])}</tbody></table></div>"
                  "<p class=\"muted\" style=\"font-size:.85rem;margin-top:.5rem\">Step: the downstream gauge's flow against the "
@@ -405,9 +410,16 @@ def build(root: Path) -> Path:
   <p>Nothing about the method is specific to the Hudson. I ran it on every river reach in New York, New England,
   New Jersey and Pennsylvania where USGS gauges sit at both ends and the upstream gauges drain most of the
   downstream catchment: {net['gauges_with_data']:,} gauges with daily records, linked through the USGS river network.</p>
-  <p>{(f"{steady:.0%} of reaches held steady, with no shift bigger than 5%. " if steady is not None else "")}{len(events)} show a
-  clear on-off step like the Green Island one, and in {named} of them the gauges' other reaches point to the one
-  that moved.{hud}</p>
+  <p>{net['reaches_checked'] - len(net['flagged'])} of the {net['reaches_checked']} reaches show no clear on-off step.
+  {len(net['flagged'])} do, at a strictness where about one in a hundred steady reaches would be flagged by chance.
+  Some could be water management rather than measurement: the ratio also moves when a dam or a water intake between
+  the gauges changes how it operates. In {named} of them the gauges' other reaches narrow it down to one gauge,
+  which is what a measurement problem looks like. These are leads to check, not verdicts.</p>
+  <p class="muted" style="font-size:.85rem">Each reach is compared on ice-free days (April to November) when the river
+  isn't at low flow, using the ratio of downstream flow to the upstream gauges added together. A step counts as clear
+  when reshuffled copies of the same reach without a step almost never (under 1%) produce one as big. The Hudson
+  reach above isn't on the list: with daily summaries and ice-free days only, its gap comes back each autumn, so it
+  doesn't look like a single on-off step.</p>
   <p class="muted" style="font-size:.85rem">Re-run every week on the newest data, {date.fromisoformat(net['period'][0]):%b %Y} to
   {date.fromisoformat(net['period'][1]):%b %Y}.</p></div>
   <div class="evidence">{fig('network_map', 'Grey: reaches checked, each line joining an upstream gauge to the downstream one. Orange: reaches with a clear step; circles mark the gauge whose other reaches moved too.')}
