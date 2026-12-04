@@ -1,8 +1,8 @@
 name: Daily data update
 
-# Once a day, from noon New York time. GitHub often starts scheduled runs hours late,
-# so the schedule checks every hour and the first run after noon that finds no update
-# for today does the work; every later run that day stops straight away.
+# Once a day. GitHub throttles schedules on quiet repositories: the hourly check below
+# often fires only once a day, at any hour. So the first scheduled run of each New York
+# day that finds no update for that day does the work; any later run that day stops.
 on:
   schedule:
     - cron: "23 * * * *"
@@ -38,7 +38,6 @@ jobs:
           today=$(TZ=America/New_York date +%F); hour=$(TZ=America/New_York date +%-H)
           go=true
           if [ "${{ github.event_name }}" = "schedule" ]; then
-            if [ "$hour" -lt 12 ]; then go=false; fi
             if git log --since="36 hours ago" --format=%s | grep -q "Daily data update $today"; then go=false; fi
             if git log --since="36 hours ago" --format=%s | grep -q "Daily data check $today"; then go=false; fi
           fi
