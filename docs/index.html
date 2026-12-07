@@ -109,8 +109,8 @@ footer{margin-top:4rem;padding:2rem 0 3rem;border-top:1px solid var(--line);font
     <path class="r" d="M70 270 C 210 270, 230 165, 330 165" stroke-width="5.9"/>
     <path class="r" d="M330 165 L 440 165" stroke-width="12.0"/>
     <circle class="g" cx="70" cy="60" r="8"/><circle class="g" cx="70" cy="270" r="8"/><circle class="g" cx="450" cy="165" r="8"/>
-    <text class="n" x="70" y="35" text-anchor="start">Upper Hudson</text><text class="q" x="70" y="96">6,408 cfs</text>
-    <text class="n" x="70" y="305">Mohawk</text><text class="q" x="70" y="246">3,615 cfs</text>
+    <text class="n" x="70" y="35" text-anchor="start">Upper Hudson</text><text class="q" x="70" y="96">6,400 cfs</text>
+    <text class="n" x="70" y="305">Mohawk</text><text class="q" x="70" y="246">3,620 cfs</text>
     <text class="n" x="450" y="138" text-anchor="end">Green Island</text><text class="q" x="450" y="200" text-anchor="end">11,050 cfs</text>
     <text class="eq" x="260" y="322" text-anchor="middle">median flow 2022–2026 · line width to scale</text>
   </svg>
@@ -119,7 +119,7 @@ footer{margin-top:4rem;padding:2rem 0 3rem;border-top:1px solid var(--line);font
 </div></header>
 
 <div class="strip"><div class="wrap">
-  <div class="stat"><b>1,189,810</b><span>sensor readings checked, every 15 minutes for five years</span></div>
+  <div class="stat"><b>1,190,578</b><span>sensor readings checked, every 15 minutes for five years</span></div>
   <div class="stat"><b>6.2%</b><span>flagged as unreliable: stuck, spiking, iced or estimated</span></div>
   <div class="stat"><b>12 months</b><span>when one gauge appears to have drifted out of calibration</span></div>
   <div class="stat"><b>24%</b><span>less forecast error than assuming the river stays the same</span></div>
@@ -132,7 +132,7 @@ footer{margin-top:4rem;padding:2rem 0 3rem;border-top:1px solid var(--line);font
   <h2>Are the gauges agreeing this week?</h2>
   <p class="narrow">The same check, run every day on the newest provisional USGS readings, and a forecast of
   Green Island's flow 12 hours ahead, published before the river gets there.</p>
-  <div class="today"><div class="card"><span class="state normal">Balance closing</span><b class="big">+1,124 cfs</b><p><b>The gauges are agreeing normally.</b> Median gap over the last 7 days: +1,124 cfs (+8.3%). In normal periods, 8 days in 10 fall between -2,312 and +1,976 cfs.</p><p>Days checked: Nov 29 to Dec 5.</p></div><div class="card"><span class="state">12-hour forecast · Green Island</span><b class="big">11,489 cfs</b><p>Expected at 6 PM Sun Dec 6 (New York time), 90% range 6,653–15,903 cfs. Made from readings up to 6 AM Sun Dec 6, when the river was at 12,450 cfs.</p><p>Track record, 5 forecasts checked so far: average miss 1,698 cfs, against 1,610 cfs for "no change"; 100% landed inside the 90% range.</p><p><a href="forecast_log.csv">Every forecast so far (CSV)</a></p></div></div>
+  <div class="today"><div class="card"><span class="state normal">Balance closing</span><b class="big">+1,124 cfs</b><p><b>The gauges are agreeing normally.</b> Median gap over the last 7 days: +1,124 cfs (+9.2%). In normal periods, 8 days in 10 fall between -2,312 and +1,976 cfs.</p><p>Days checked: Nov 30 to Dec 6.</p></div><div class="card"><span class="state">12-hour forecast · Green Island</span><b class="big">12,411 cfs</b><p>Expected at 7 PM Mon Dec 7 (New York time), 90% range 7,114–20,659 cfs. Made from readings up to 7 AM Mon Dec 7, when the river was at 13,125 cfs.</p><p>Track record, 6 forecasts checked so far: average miss 1,730 cfs, against 1,817 cfs for "no change"; 100% landed inside the 90% range.</p><p><a href="forecast_log.csv">Every forecast so far (CSV)</a></p></div></div>
 </section>
 <section id="idea">
   <div class="idea">
@@ -170,7 +170,7 @@ footer{margin-top:4rem;padding:2rem 0 3rem;border-top:1px solid var(--line);font
   Hudson above Green Island, so it is the obvious candidate. I tested it against the canal's real opening and
   closing dates for 2022–2026.</p>
   <p>The canal is not the cause. In cubic feet per second the gap is the same with the canal open
-  (622) as closed (620), and it moved the expected way at only
+  (622) as closed (624), and it moved the expected way at only
   4 of 7 openings and closings. It only <i>looked</i> seasonal in
   percent terms, because the river is low in late summer.</p></div>
   <div class="evidence"><figure><img src="img/monthly_gap.png" alt="Median daily gap by month (cfs). Blue bands: canal open. Orange: months above 1,000 cfs." loading="lazy"><figcaption>Median daily gap by month (cfs). Blue bands: canal open. Orange: months above 1,000 cfs.</figcaption></figure></div>
@@ -179,16 +179,16 @@ footer{margin-top:4rem;padding:2rem 0 3rem;border-top:1px solid var(--line);font
 <div class="finding">
   <div><div class="tag">Finding 3</div><h3>The real pattern is a year-long step</h3>
   <p>From November 2022 to December 2023 the gap jumps by about 2,100 cfs, then drops
-  back almost overnight. Outside that year it is 240 cfs
+  back almost overnight. Outside that year it is 241 cfs
   (+1.9%).</p>
   <p>Something physical in the river would follow the seasons or the flow. A gap that switches on, stays for a
   year and switches off looks like a measuring problem: one gauge's calibration drifting, then being corrected.</p>
   </div>
   <div class="evidence"><div class="tablewrap"><table><thead><tr><th></th><th>Best estimate</th><th>95% range</th></tr></thead><tbody>
-  <tr><td>Started</td><td>Nov 13, 2022</td><td>Aug 2022 – Mar 2023</td></tr>
-  <tr><td>Ended</td><td>Dec 18, 2023</td><td>Sep 2023 – Dec 2024</td></tr>
-  <tr><td>Size of the step</td><td>+2,067 cfs</td><td>+1,525 to +2,805 cfs</td></tr>
-  <tr><td>Gap the rest of the time</td><td>-4 cfs</td><td>-406 to +340 cfs</td></tr>
+  <tr><td>Started</td><td>Nov 13, 2022</td><td>Sep 2022 – Mar 2023</td></tr>
+  <tr><td>Ended</td><td>Dec 18, 2023</td><td>Sep 2023 – Sep 2024</td></tr>
+  <tr><td>Size of the step</td><td>+2,066 cfs</td><td>+1,524 to +2,798 cfs</td></tr>
+  <tr><td>Gap the rest of the time</td><td>-3 cfs</td><td>-407 to +354 cfs</td></tr>
   </tbody></table></div>
   <p class="muted" style="font-size:.85rem;margin-top:.5rem">Fitted as a step that switches on and then off, choosing the two dates
   that explain the daily gap best. Ranges from refitting 1,000 times on the data reshuffled in
@@ -203,7 +203,7 @@ footer{margin-top:4rem;padding:2rem 0 3rem;border-top:1px solid var(--line);font
   and the Mohawk at Schenectady above Cohoes. A gauge that reads correctly keeps a steady ratio to its neighbours.</p>
   <p>Compared with independent USGS gauges further upstream, Green Island read +9% more than usual during the offset (95% range +3% to +16%). Upper Hudson moved -3%, within its normal wobble. Mohawk at Cohoes moved +2%, within its normal wobble.</p><p>The hand measurements agree. USGS crews measure each river several times a year. During the offset, Green Island's daily average ran a median +17% above the crews' measurements (8 visits), against +8% at other times. The other two gauges stayed within a few percent. Green Island sits just below the Troy dam, where flow swings within a day, so single visits are noisy.</p><p>It has come back since, for shorter spells: October–November 2025 and November 2026, when the monthly gap was again above 1,000 cfs. The check at the top of this page shows whether it is happening this week.</p></div>
   <div class="evidence"><figure><img src="img/neighbours.png" alt="Each gauge against the gauges upstream of it, by month, as % above its usual ratio. Months with fewer than 15 ice-free days are left out." loading="lazy"><figcaption>Each gauge against the gauges upstream of it, by month, as % above its usual ratio. Months with fewer than 15 ice-free days are left out.</figcaption></figure>
-  <div class="tablewrap" style="margin-top:1rem"><table><thead><tr><th>Gauge vs. upstream gauges</th><th>During the offset</th><th>95% range</th></tr></thead><tbody><tr><td>Upper Hudson</td><td class="">-2.6%</td><td>-6.1% to +1.4%</td></tr><tr><td>Mohawk at Cohoes</td><td class="">+1.7%</td><td>-2.4% to +5.8%</td></tr><tr><td>Green Island</td><td class="neg">+9.2%</td><td>+3.4% to +16.5%</td></tr></tbody></table></div><div class="tablewrap" style="margin-top:1rem"><table><thead><tr><th>Gauge vs. hand measurements</th><th>During the offset</th><th>Other times</th></tr></thead><tbody><tr><td>Upper Hudson</td><td>-4% <span class="muted">(2)</span></td><td>+0% <span class="muted">(8)</span></td></tr><tr><td>Mohawk at Cohoes</td><td>+3% <span class="muted">(6)</span></td><td>+0% <span class="muted">(19)</span></td></tr><tr><td>Green Island</td><td>+17% <span class="muted">(8)</span></td><td>+8% <span class="muted">(8)</span></td></tr></tbody></table></div><p class="muted" style="font-size:.85rem;margin-top:.5rem">Median difference between the gauge's average for the day and the USGS crew's measurement that day; number of visits in brackets.</p></div>
+  <div class="tablewrap" style="margin-top:1rem"><table><thead><tr><th>Gauge vs. upstream gauges</th><th>During the offset</th><th>95% range</th></tr></thead><tbody><tr><td>Upper Hudson</td><td class="">-2.6%</td><td>-6.1% to +1.4%</td></tr><tr><td>Mohawk at Cohoes</td><td class="">+1.7%</td><td>-2.4% to +5.8%</td></tr><tr><td>Green Island</td><td class="neg">+9.2%</td><td>+3.4% to +16.4%</td></tr></tbody></table></div><div class="tablewrap" style="margin-top:1rem"><table><thead><tr><th>Gauge vs. hand measurements</th><th>During the offset</th><th>Other times</th></tr></thead><tbody><tr><td>Upper Hudson</td><td>-4% <span class="muted">(2)</span></td><td>+0% <span class="muted">(8)</span></td></tr><tr><td>Mohawk at Cohoes</td><td>+3% <span class="muted">(6)</span></td><td>+0% <span class="muted">(19)</span></td></tr><tr><td>Green Island</td><td>+17% <span class="muted">(8)</span></td><td>+8% <span class="muted">(8)</span></td></tr></tbody></table></div><p class="muted" style="font-size:.85rem;margin-top:.5rem">Median difference between the gauge's average for the day and the USGS crew's measurement that day; number of visits in brackets.</p></div>
 </div>
 
 <div class="finding">
@@ -211,10 +211,10 @@ footer{margin-top:4rem;padding:2rem 0 3rem;border-top:1px solid var(--line);font
   <p>Nothing about the method is specific to the Hudson. I ran it on every river reach in New York, New England,
   New Jersey and Pennsylvania where USGS gauges sit at both ends and the upstream gauges drain most of the
   downstream catchment: 1,039 gauges with daily records, linked through the USGS river network.</p>
-  <p>115 of the 127 reaches show no clear on-off step.
-  12 do, at a strictness where about one in a hundred steady reaches would be flagged by chance.
+  <p>113 of the 127 reaches show no clear on-off step.
+  14 do, at a strictness where about one in a hundred steady reaches would be flagged by chance.
   Some could be water management rather than measurement: the ratio also moves when a dam or a water intake between
-  the gauges changes how it operates. In 2 of them the gauges' other reaches narrow it down to one gauge,
+  the gauges changes how it operates. In 5 of them the gauges' other reaches narrow it down to one gauge,
   which is what a measurement problem looks like. These are leads to check, not verdicts.</p>
   <p class="muted" style="font-size:.85rem">Each reach is compared on ice-free days (April to November) when the river
   isn't at low flow, using the ratio of downstream flow to the upstream gauges added together. A step counts as clear
@@ -224,7 +224,7 @@ footer{margin-top:4rem;padding:2rem 0 3rem;border-top:1px solid var(--line);font
   <p class="muted" style="font-size:.85rem">Re-run every week on the newest data, Jan 2022 to
   Nov 2026.</p></div>
   <div class="evidence"><figure><img src="img/network_map.png" alt="Grey: reaches checked, each line joining an upstream gauge to the downstream one. Orange: reaches with a clear step; circles mark the gauge whose other reaches moved too." loading="lazy"><figcaption>Grey: reaches checked, each line joining an upstream gauge to the downstream one. Orange: reaches with a clear step; circles mark the gauge whose other reaches moved too.</figcaption></figure>
-  <div class="tablewrap" style="margin-top:1rem"><table><thead><tr><th>Reach ending at</th><th>Step</th></tr></thead><tbody><tr><td style="white-space:normal">Chenango River at Greene, NY<br><span class="muted" style="font-size:.8rem">Apr 2022 – Jul 2024</span></td><td>-21%</td></tr><tr><td style="white-space:normal">Schoharie Creek at Middleburgh, NY<br><span class="muted" style="font-size:.8rem">Apr 2024 – May 2025 · moved: Little Schoharie Creek near Middleburgh, NY (by elimination)</span></td><td>+20%</td></tr><tr><td style="white-space:normal">Susquehanna River at Conklin, NY<br><span class="muted" style="font-size:.8rem">Jul 2023 – Nov 2023</span></td><td>+14%</td></tr><tr><td style="white-space:normal">Beaver River at Beaver Falls, PA<br><span class="muted" style="font-size:.8rem">Apr 2022 – May 2026</span></td><td>-11%</td></tr><tr><td style="white-space:normal">Shetucket River at Taftville, CT<br><span class="muted" style="font-size:.8rem">Apr 2024 – Jul 2026</span></td><td>-11%</td></tr><tr><td style="white-space:normal">Lehigh River at Bethlehem, PA<br><span class="muted" style="font-size:.8rem">Aug 2023 – Aug 2024</span></td><td>-11%</td></tr><tr><td style="white-space:normal">Red Clay Creek near Stanton, DE<br><span class="muted" style="font-size:.8rem">Jul 2025 – Aug 2026</span></td><td>+10%</td></tr><tr><td style="white-space:normal">West Branch Susquehanna River at Renovo, PA<br><span class="muted" style="font-size:.8rem">Apr 2022 – Jun 2026</span></td><td>+10%</td></tr><tr><td style="white-space:normal">Bald Eagle Creek near Beech Creek Station, PA<br><span class="muted" style="font-size:.8rem">Apr 2023 – Oct 2023</span></td><td>-9%</td></tr><tr><td style="white-space:normal">West Branch Susquehanna River at Allenwood, PA<br><span class="muted" style="font-size:.8rem">May 2023 – Nov 2023</span></td><td>+8%</td></tr><tr><td style="white-space:normal">Quinebaug River at Putnam, CT<br><span class="muted" style="font-size:.8rem">Oct 2023 – Jun 2024 · moved: Quinebaug River at West Thompson, CT</span></td><td>-7%</td></tr><tr><td style="white-space:normal">West Branch Susquehanna River at Lewisburg, PA<br><span class="muted" style="font-size:.8rem">Apr 2022 – Jul 2025</span></td><td>+6%</td></tr></tbody></table></div><p class="muted" style="font-size:.85rem;margin-top:.5rem">Step: the downstream gauge's flow against the upstream gauges added together, shifted by this much between the dates. "Moved" names the gauge the other reaches point to. Largest first.</p></div>
+  <div class="tablewrap" style="margin-top:1rem"><table><thead><tr><th>Reach ending at</th><th>Step</th></tr></thead><tbody><tr><td style="white-space:normal">Chenango River at Greene, NY<br><span class="muted" style="font-size:.8rem">Apr 2022 – Jul 2024</span></td><td>-21%</td></tr><tr><td style="white-space:normal">Schoharie Creek at Middleburgh, NY<br><span class="muted" style="font-size:.8rem">Apr 2024 – May 2025 · moved: Little Schoharie Creek near Middleburgh, NY (by elimination)</span></td><td>+20%</td></tr><tr><td style="white-space:normal">Passaic River at Little Falls, NJ<br><span class="muted" style="font-size:.8rem">Jun 2025 – Jul 2026 · moved: Passaic River at Little Falls, NJ (by elimination)</span></td><td>-19%</td></tr><tr><td style="white-space:normal">Susquehanna River at Conklin, NY<br><span class="muted" style="font-size:.8rem">Jul 2023 – Nov 2023</span></td><td>+14%</td></tr><tr><td style="white-space:normal">Chemung River at Elmira, NY<br><span class="muted" style="font-size:.8rem">Jun 2022 – Oct 2023 · moved: Cohocton River near Campbell, NY (by elimination)</span></td><td>+12%</td></tr><tr><td style="white-space:normal">Beaver River at Beaver Falls, PA<br><span class="muted" style="font-size:.8rem">May 2026 – Nov 2026</span></td><td>+11%</td></tr><tr><td style="white-space:normal">Lehigh River at Bethlehem, PA<br><span class="muted" style="font-size:.8rem">Aug 2023 – Aug 2024</span></td><td>-11%</td></tr><tr><td style="white-space:normal">West Branch Susquehanna River at Renovo, PA<br><span class="muted" style="font-size:.8rem">Apr 2022 – Jun 2026</span></td><td>+10%</td></tr><tr><td style="white-space:normal">Red Clay Creek near Stanton, DE<br><span class="muted" style="font-size:.8rem">Jul 2025 – Aug 2026</span></td><td>+10%</td></tr><tr><td style="white-space:normal">Bald Eagle Creek near Beech Creek Station, PA<br><span class="muted" style="font-size:.8rem">Apr 2023 – Oct 2023</span></td><td>-9%</td></tr><tr><td style="white-space:normal">West Branch Susquehanna River at Allenwood, PA<br><span class="muted" style="font-size:.8rem">May 2023 – Nov 2023</span></td><td>+8%</td></tr><tr><td style="white-space:normal">Quinebaug River at Putnam, CT<br><span class="muted" style="font-size:.8rem">Oct 2023 – Jun 2024 · moved: Quinebaug River at West Thompson, CT</span></td><td>-7%</td></tr></tbody></table></div><p class="muted" style="font-size:.85rem;margin-top:.5rem">Step: the downstream gauge's flow against the upstream gauges added together, shifted by this much between the dates. "Moved" names the gauge the other reaches point to. Largest first.</p></div>
 </div>
 <div class="finding">
   <div><div class="tag">Finding 6</div><h3>6.2% of readings needed a quality flag</h3>
@@ -232,7 +232,7 @@ footer{margin-top:4rem;padding:2rem 0 3rem;border-top:1px solid var(--line);font
   only published estimated values every two hours, and the Mohawk's salt and temperature sensors were stuck or
   spiking for long stretches.</p></div>
   <div class="evidence"><div class="tablewrap"><table><thead><tr><th>Flow gauge</th><th>Readings</th><th>Flagged</th><th>Estimated</th><th>Stuck</th><th>Spikes</th></tr></thead>
-  <tbody><tr><td>Green Island</td><td>146,861</td><td>8.8%</td><td>12,398</td><td>3,090</td><td>521</td></tr><tr><td>Mohawk at Cohoes</td><td>172,161</td><td>0.3%</td><td>0</td><td>129</td><td>416</td></tr><tr><td>Upper Hudson</td><td>171,575</td><td>4.4%</td><td>2,346</td><td>4,978</td><td>216</td></tr></tbody></table></div></div>
+  <tbody><tr><td>Green Island</td><td>146,957</td><td>8.8%</td><td>12,398</td><td>3,090</td><td>521</td></tr><tr><td>Mohawk at Cohoes</td><td>172,257</td><td>0.3%</td><td>0</td><td>129</td><td>416</td></tr><tr><td>Upper Hudson</td><td>171,671</td><td>4.4%</td><td>2,346</td><td>4,978</td><td>216</td></tr></tbody></table></div></div>
 </div>
 <div class="finding">
   <div><div class="tag">Finding 7</div><h3>Forecasting works, modestly, and honestly</h3>
@@ -241,7 +241,7 @@ footer{margin-top:4rem;padding:2rem 0 3rem;border-top:1px solid var(--line);font
   <p>Boosted trees cut 12-hour forecast error by 24%. The pure mass-balance forecast lost to "no change",
   because of the calibration offset it can't see. Its 90% prediction ranges were calibrated so that about 90% of
   real outcomes land inside.</p></div>
-  <div class="evidence"><div class="tablewrap"><table><thead><tr><th>Ahead</th><th>Mass balance</th><th>Linear (ridge)</th><th>Boosted trees</th><th>Balance + trees</th><th>Inside 90% range</th></tr></thead><tbody><tr><td>6 hours</td><td class="neg">-27%</td><td class="">+2%</td><td class="best">+18%</td><td class="">+14%</td><td>89%</td></tr><tr><td>12 hours</td><td class="neg">-12%</td><td class="">+9%</td><td class="best">+24%</td><td class="">+19%</td><td>87%</td></tr><tr><td>24 hours</td><td class="neg">-18%</td><td class="">+16%</td><td class="best">+16%</td><td class="">+13%</td><td>87%</td></tr></tbody></table></div>
+  <div class="evidence"><div class="tablewrap"><table><thead><tr><th>Ahead</th><th>Mass balance</th><th>Linear (ridge)</th><th>Boosted trees</th><th>Balance + trees</th><th>Inside 90% range</th></tr></thead><tbody><tr><td>6 hours</td><td class="neg">-27%</td><td class="">+3%</td><td class="best">+17%</td><td class="">+14%</td><td>89%</td></tr><tr><td>12 hours</td><td class="neg">-11%</td><td class="">+13%</td><td class="best">+24%</td><td class="">+19%</td><td>87%</td></tr><tr><td>24 hours</td><td class="neg">-18%</td><td class="best">+17%</td><td class="">+16%</td><td class="">+13%</td><td>88%</td></tr></tbody></table></div>
   <p class="muted" style="font-size:.85rem;margin-top:.5rem">Best model per horizon in green. Negative means worse than "no change".</p>
   <figure><img src="img/storm_forecast.png" alt="The largest storm in the test period: 12-hour-ahead forecasts against what was measured, with the 90% range." loading="lazy"><figcaption>The largest storm in the test period: 12-hour-ahead forecasts against what was measured, with the 90% range.</figcaption></figure></div>
 </div>
@@ -266,5 +266,5 @@ footer{margin-top:4rem;padding:2rem 0 3rem;border-top:1px solid var(--line);font
 </section>
 
 <footer><a href="https://github.com/HughFOD/hudson-gauge-check">Code on GitHub</a> · Data: U.S. Geological Survey; rainfall from Open-Meteo.
-Results from run <code>2022-01-01_2026-11-29</code>, generated December 6, 2026.</footer>
+Results from run <code>2022-01-01_2026-11-30</code>, generated December 7, 2026.</footer>
 </main></body></html>
