@@ -255,12 +255,12 @@ def build(root: Path) -> Path:
                f"about {round(per['median_gap_cfs'], -2):,.0f} cubic feet per second"
         who = (f" Gauges further upstream point to {names[verdict]} as the one that drifted." if verdict
                else " That points to a calibration error at one gauge.")
-        answer = (f"On a typical day the gauges agree to within {pct(abs(s['daily_median']), d=0)}. The exception is "
+        answer = (f"On a typical day the gap between flow in and flow out is about {pct(abs(s['daily_median']), d=0)}. The exception is "
                   f"{p_start:%B %Y} to {p_end:%B %Y}, when Green Island read {size} more than the two rivers "
                   f"feeding it.{who}")
         stat3 = (f"{per['months']} months", "when one gauge appears to have drifted out of calibration")
     else:
-        answer = f"On a typical day the gauges agree to within {pct(abs(s['daily_median']), d=0)}."
+        answer = f"On a typical day the gap between flow in and flow out is about {pct(abs(s['daily_median']), d=0)}."
         stat3 = (pct(s["daily_median"], True), "typical daily gap between inflow and outflow")
 
     canal_block = ""
@@ -544,7 +544,7 @@ def build(root: Path) -> Path:
   <h2>What I found</h2>
 <div class="finding">
   <div><div class="tag">Finding 1</div><h3>Most of the time, the gauges agree</h3>
-  <p>On a typical day the water adds up to within {pct(abs(s['daily_median']))} (median gap {pct(s['daily_median'], True)}).
+  <p>On a typical day the gap between flow in and flow out is {pct(s['daily_median'], True)} (the median daily gap).
   Hour to hour it is noisier ({pct(s['hourly_abs'])}), because the dams and locks between the gauges hold water back
   and release it in pulses. That noise is real river behaviour, not bad data.</p></div>
   <div class="evidence">{fig('flow_balance', 'Top: Green Island against the two upstream gauges added together. Bottom: the gap, hour by hour.')}</div>

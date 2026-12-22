@@ -129,7 +129,10 @@ services are being retired in early 2027, so this project doesn't use them. Rain
 from the free Open-Meteo historical archive. Downloads are cached in `data/raw/`, and
 reports go to `output/`.
 
-## Findings on the real river (2022–2025)
+## Findings on the real river (first full run, 2022–2025)
+
+These are the numbers from the first full run. The live page rebuilds daily on data through 2026, so its figures differ a little
+(for example, a typical daily gap of about 6% and a step of about 2,100 cfs from November 2022 to December 2023). The live page has the current numbers.
 
 **Data quality.** 927,484 fifteen-minute readings checked; 43,322 (4.7%) flagged.
 - Upper Hudson discharge: 4.8% flagged, mostly a 4,190-reading stuck stretch and 2,320 estimated values.
