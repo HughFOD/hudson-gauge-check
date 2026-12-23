@@ -19,8 +19,9 @@ on:
 permissions:
   contents: write
 
+# Shared with the weekly network scan, so the two never push to main at the same time.
 concurrency:
-  group: daily-update
+  group: publish-main
   cancel-in-progress: false
 
 jobs:
@@ -43,6 +44,7 @@ jobs:
           fi
           echo "New York: $today, hour $hour -> run=$go"
           echo "run=$go" >> "$GITHUB_OUTPUT"
+          echo "today=$today" >> "$GITHUB_OUTPUT"
 
       - uses: actions/setup-python@v5
         if: steps.gate.outputs.run == 'true'
@@ -71,12 +73,12 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          today="${{ steps.gate.outputs.today }}"   # the day the run started, even if it ends after midnight
           git add docs
           if git diff --cached --quiet; then
             # nothing new on the page: record the check so later runs today stop early
-            git commit --allow-empty -m "Daily data check $(TZ=America/New_York date +%F): no changes"
+            git commit --allow-empty -m "Daily data check $today: no changes"
           else
-            git commit -m "Daily data update $(TZ=America/New_York date +%F)"
+            git commit -m "Daily data update $today"
           fi
-          git pull --rebase origin main
-          git push
+          for i in 1 2 3; do git pull --rebase origin main && git push && break; sleep 15; done

@@ -9,7 +9,7 @@ import html
 import json
 import shutil
 import sys
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import numpy as np
@@ -169,7 +169,7 @@ p{margin:0 0 1rem}.muted{color:var(--muted)}
 figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:.8rem}
 figure img{display:block;width:100%;max-width:100%;height:auto;border-radius:6px;background:#fff}
 figcaption{font-size:.85rem;color:var(--muted);margin-top:.55rem;line-height:1.45}
-.tablewrap{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--panel);border:1px solid var(--line);border-radius:12px}
 table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}
 th,td{padding:.6rem .8rem;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
 th:first-child,td:first-child{text-align:left}th{color:var(--muted);font-weight:500;font-size:.82rem}
@@ -189,6 +189,7 @@ code{font-family:var(--mono);font-size:.88em}
 .state{display:inline-block;font:500 .75rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:.35rem .6rem;border-radius:999px;border:1px solid var(--line)}
 .state.normal{color:var(--good)}.state.high,.state.low{color:var(--bad)}.state.unknown{color:var(--muted)}
 footer{margin-top:4rem;padding:2rem 0 3rem;border-top:1px solid var(--line);font-size:.88rem;color:var(--muted)}
+@media (max-width:600px){.tablewrap table{font-size:.82rem}.tablewrap td,.tablewrap th{padding-left:.45rem;padding-right:.45rem}}
 @media (max-width:860px){.hero .wrap,.idea,.finding{grid-template-columns:minmax(0,1fr)}.hero .wrap{gap:2rem;padding-top:3rem;padding-bottom:3rem}
 .strip .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
 .steps,.learned,.built,.today{grid-template-columns:minmax(0,1fr)}.ticks{display:none}section{padding-top:3rem}}
@@ -219,7 +220,7 @@ def build(root: Path) -> Path:
     per = inv["offset_periods"][0] if inv and inv["offset_periods"] else None
     cp = inv.get("changepoint") if inv else None
     if cp and per:  # the fitted dates replace the month-by-month rule of thumb
-        per = {**per, "start": cp["start"], "end": cp["end"], "months": round(cp["days_inside"] / 30.44),
+        per = {**per, "start": cp["start"], "end": cp["end"], "months": round((date.fromisoformat(cp["end"]) - date.fromisoformat(cp["start"])).days / 30.44),
                "median_gap_cfs": cp["step_cfs"]}
     nb = inv.get("neighbours") if inv else None
     verdict = nb["verdict"]["site"] if nb and nb.get("verdict") else None
@@ -240,7 +241,10 @@ def build(root: Path) -> Path:
             for m in MODELS if m != "persistence")
         frows += f"<tr><td>{f['h']} hours</td>{cells}<td>{f['coverage']:.0%}</td></tr>"
     fhead = "".join(f"<th>{e(MODELS[m])}</th>" for m in MODELS if m != "persistence")
-    best_skill = max((f[m]["skill"] for f in s["forecasts"] for m in MODELS if m != "persistence"), default=0)
+    # headline: the model the site actually publishes every day (hybrid, 12 hours ahead)
+    live12 = next((f for f in s["forecasts"] if f["h"] == 12), None)
+    best_skill = live12["hybrid"]["skill"] if live12 and "hybrid" in live12 else \
+        max((f[m]["skill"] for f in s["forecasts"] for m in MODELS if m != "persistence"), default=0)
 
     grows = "".join(
         f"<tr><td>{e(names.get(g['site'], g['site']))}</td><td>{g['n']:,}</td><td>{pct(100 * g['flagged'])}</td>"
@@ -253,12 +257,12 @@ def build(root: Path) -> Path:
         size = (f"about {round(cp['step_cfs'], -2):,.0f} cubic feet per second (95% range "
                 f"{round(cp['step_lo'], -2):,.0f}–{round(cp['step_hi'], -2):,.0f})") if cp else \
                f"about {round(per['median_gap_cfs'], -2):,.0f} cubic feet per second"
-        who = (f" Gauges further upstream point to {names[verdict]} as the one that drifted." if verdict
-               else " That points to a calibration error at one gauge.")
+        who = (f" Comparisons with independent gauges further upstream point to the {names[verdict]} record." if verdict
+               else " That points to a measurement problem at one gauge.")
         answer = (f"On a typical day the gap between flow in and flow out is about {pct(abs(s['daily_median']), d=0)}. The exception is "
                   f"{p_start:%B %Y} to {p_end:%B %Y}, when Green Island read {size} more than the two rivers "
                   f"feeding it.{who}")
-        stat3 = (f"{per['months']} months", "when one gauge appears to have drifted out of calibration")
+        stat3 = (f"{per['months']} months", "when Green Island read well above the two rivers feeding it")
     else:
         answer = f"On a typical day the gap between flow in and flow out is about {pct(abs(s['daily_median']), d=0)}."
         stat3 = (pct(s["daily_median"], True), "typical daily gap between inflow and outflow")
@@ -271,10 +275,11 @@ def build(root: Path) -> Path:
   <p>The gap looks seasonal, and the Erie Canal diverts part of the Mohawk around its gauge and returns it to the
   Hudson above Green Island, so it is the obvious candidate. I tested it against the canal's real opening and
   closing dates for {yrs}.</p>
-  <p>The canal is not the cause. In cubic feet per second the gap is the same with the canal open
+  <p>The canal is an unlikely cause. In cubic feet per second the gap is the same with the canal open
   ({inv['gap_open_cfs']:,.0f}) as closed ({inv['gap_closed_cfs']:,.0f}), and it moved the expected way at only
   {inv['events_consistent']} of {inv['events_total']} openings and closings. It only <i>looked</i> seasonal in
-  percent terms, because the river is low in late summer.</p></div>
+  percent terms, because the river is low in late summer. The canal also moves little water compared with a
+  2,000 cfs gap.</p></div>
   <div class="evidence">{fig('monthly_gap', 'Median daily gap by month (cfs). Blue bands: canal open. Orange: months above 1,000 cfs.')}</div>
 </div>"""
     def months_text(ep):
@@ -284,13 +289,25 @@ def build(root: Path) -> Path:
         return f"{a:%B}–{b:%B %Y}" if a.year == b.year else f"{a:%B %Y}–{b:%B %Y}"
 
     last_month = date.fromisoformat(s["end"]).replace(day=1)
-    episodes = [ep for ep in (inv or {}).get("later_episodes", [])
-                if ep["months"] >= 2 or date.fromisoformat(ep["end"]) == last_month]
+    end_day = date.fromisoformat(s["end"])
+    partial = end_day.replace(day=1) if (end_day + timedelta(days=1)).month == end_day.month else None
+    episodes = []
+    for ep in (inv or {}).get("later_episodes", []):
+        a, b, n = date.fromisoformat(ep["start"]), date.fromisoformat(ep["end"]), ep["months"]
+        if partial and b == partial:          # the month still under way doesn't count yet
+            if n == 1:
+                continue
+            b, n = (b - timedelta(days=1)).replace(day=1), n - 1
+        last_full = (partial - timedelta(days=1)).replace(day=1) if partial else last_month
+        if n >= 2 or b == last_full:
+            episodes.append({"start": str(a), "end": str(b), "months": n})
     since = ""
     if episodes:
         listed = " and ".join(months_text(ep) for ep in episodes)
         since = (f"<p>It has come back since, for shorter spells: {listed}, when the monthly gap was again above "
-                 f"1,000 cfs. The check at the top of this page shows whether it is happening this week.</p>")
+                 f"1,000 cfs. Those months come from provisional data, which USGS may still revise. The check at the "
+                 f"top of the page shows this week's gap; day-to-day noise is large, so a step this size shows up over "
+                 f"weeks, not days.</p>")
 
     step_block = ""
     if per:
@@ -300,7 +317,7 @@ def build(root: Path) -> Path:
   <tr><td>Started</td><td>{d('start'):%b %-d, %Y}</td><td>{d('start_lo'):%b %Y} – {d('start_hi'):%b %Y}</td></tr>
   <tr><td>Ended</td><td>{d('end'):%b %-d, %Y}</td><td>{d('end_lo'):%b %Y} – {d('end_hi'):%b %Y}</td></tr>
   <tr><td>Size of the step</td><td>{cp['step_cfs']:+,.0f} cfs</td><td>{cp['step_lo']:+,.0f} to {cp['step_hi']:+,.0f} cfs</td></tr>
-  <tr><td>Gap the rest of the time</td><td>{cp['baseline_cfs']:+,.0f} cfs</td><td>{cp['baseline_lo']:+,.0f} to {cp['baseline_hi']:+,.0f} cfs</td></tr>
+  <tr><td>Fitted level the rest of the time (mean)</td><td>{cp['baseline_cfs']:+,.0f} cfs</td><td>{cp['baseline_lo']:+,.0f} to {cp['baseline_hi']:+,.0f} cfs</td></tr>
   </tbody></table></div>
   <p class="muted" style="font-size:.85rem;margin-top:.5rem">Fitted as a step that switches on and then off, choosing the two dates
   that explain the daily gap best. Ranges from refitting {cp['n_boot']:,} times on the data reshuffled in
@@ -313,10 +330,11 @@ def build(root: Path) -> Path:
 <div class="finding">
   <div><div class="tag">Finding 3</div><h3>The real pattern is a year-long step</h3>
   <p>From {p_start:%B %Y} to {p_end:%B %Y} the gap jumps by about {round(per['median_gap_cfs'], -2):,.0f} cfs, then drops
-  back almost overnight. Outside that year it is {s.get('gap_outside_cfs', 0):,.0f} cfs
+  back almost overnight. Outside that year the median daily gap is {s.get('gap_outside_cfs', 0):,.0f} cfs
   ({pct(s.get('gap_outside_pct', 0), True)}).</p>
-  <p>Something physical in the river would follow the seasons or the flow. A gap that switches on, stays for a
-  year and switches off looks like a measuring problem: one gauge's calibration drifting, then being corrected.</p>
+  <p>Something physical in the river would usually follow the seasons or the flow. A gap that switches on, stays for
+  a year and switches off looks more like a measurement problem. USGS has since approved the record for that
+  year, so the offset is still in the official data; why is a question for USGS.</p>
   {method}</div>
   <div class="evidence">{cp_table}</div>
 </div>"""
@@ -341,11 +359,11 @@ def build(root: Path) -> Path:
                   "for the day and the USGS crew's measurement that day; number of visits in brackets.</p>") if crows else ""
         cal = {(r["site"], r["in_offset_period"]): r for r in inv["calibration"]}
         gi_in, gi_out = cal.get(("green_island", True)), cal.get(("green_island", False))
-        hand = (f"<p>The hand measurements agree. USGS crews measure each river several times a year. During the "
+        hand = (f"<p>The USGS crews' hand measurements lean the same way but are too noisy to settle it. During the "
                 f"offset, Green Island's daily average ran a median {gi_in['median_error_pct']:+.0f}% above the crews' "
-                f"measurements ({gi_in['measurements']} visits), against {gi_out['median_error_pct']:+.0f}% at other times. "
-                f"The other two gauges stayed within a few percent. Green Island sits just below the Troy dam, where flow "
-                f"swings within a day, so single visits are noisy.</p>") if (verdict == "green_island" and gi_in and gi_out) else ""
+                f"measurements ({gi_in['measurements']} visits), against {gi_out['median_error_pct']:+.0f}% at other times, "
+                f"and single visits range widely. Green Island sits by the Troy dam, where flow swings within a day, and "
+                f"the data gives only the date of each visit, so each is compared with the day's average.</p>") if (verdict == "green_island" and gi_in and gi_out) else ""
         g = {t["site"]: t for t in nb["tests"]} if nb else {}
         if verdict and verdict in g:
             others = [t for k, t in g.items() if k != verdict]
@@ -354,7 +372,7 @@ def build(root: Path) -> Path:
                     f"{g[verdict]['change_lo_pct']:+.0f}% to {g[verdict]['change_hi_pct']:+.0f}%). "
                     + " ".join(f"{names[t['site']]} moved {t['change_pct']:+.0f}%, within its normal wobble."
                                for t in others) + "</p>")
-            head = f"{names[verdict]} is the gauge that moved"
+            head = f"The evidence points to {names[verdict]}"
         else:
             lead, head = "<p>Neither test singles out one gauge clearly yet.</p>", "Which gauge moved?"
         which_block = f"""
@@ -396,7 +414,7 @@ def build(root: Path) -> Path:
             if who:
                 gname = short(net["names"].get(who))
             elif len(left) == 1:
-                gname = short(net["names"].get(left[0])) + " (by elimination)"
+                gname = ""   # one gauge left untested is not the same as one gauge pointed to
             else:
                 gname = ""
             a, b = date.fromisoformat(f["start"]), date.fromisoformat(f["end"])
@@ -426,7 +444,8 @@ def build(root: Path) -> Path:
   isn't at low flow, using the ratio of downstream flow to the upstream gauges added together. A step counts as clear
   when reshuffled copies of the same reach without a step almost never (under 1%) produce one as big. The Hudson
   reach above isn't on the list: with daily summaries and ice-free days only, its gap comes back each autumn, so it
-  doesn't look like a single on-off step.</p>
+  doesn't look like a single on-off step. The screen is deliberately strict: a filter for big, clean steps, not a
+  full audit.</p>
   <p class="muted" style="font-size:.85rem">Re-run every week on the newest data, {date.fromisoformat(net['period'][0]):%b %Y} to
   {date.fromisoformat(net['period'][1]):%b %Y}.</p></div>
   <div class="evidence">{fig('network_map', 'Grey: reaches checked, each line joining an upstream gauge to the downstream one. Orange: reaches with a clear step; circles mark the gauge whose other reaches moved too.')}
@@ -505,7 +524,7 @@ def build(root: Path) -> Path:
     <text class="n" x="70" y="35" text-anchor="start">Upper Hudson</text><text class="q" x="70" y="96">{q['upper_hudson']:,.0f} cfs</text>
     <text class="n" x="70" y="305">Mohawk</text><text class="q" x="70" y="246">{q['mohawk']:,.0f} cfs</text>
     <text class="n" x="450" y="138" text-anchor="end">Green Island</text><text class="q" x="450" y="200" text-anchor="end">{q['green_island']:,.0f} cfs</text>
-    <text class="eq" x="260" y="322" text-anchor="middle">median flow {yrs} · line width to scale</text>
+    <text class="eq" x="260" y="322" text-anchor="middle">median flow {yrs} · medians don't add exactly · line width to scale</text>
   </svg>
   <p class="unit"><b>cfs</b> = cubic feet per second, the volume of water flowing past a gauge each second.
   One cubic foot is about 28 litres, so Green Island's typical {q['green_island']:,.0f} cfs is roughly {round(q['green_island'] * 28.3168, -4):,.0f} litres every second.</p></div>
@@ -515,7 +534,7 @@ def build(root: Path) -> Path:
   <div class="stat"><b>{s['readings']:,}</b><span>sensor readings checked, every 15 minutes for {n_years} years</span></div>
   <div class="stat"><b>{pct(100 * s['flagged'] / s['readings'])}</b><span>flagged as unreliable: stuck, spiking, iced or estimated</span></div>
   <div class="stat"><b>{e(stat3[0])}</b><span>{e(stat3[1])}</span></div>
-  <div class="stat"><b>{best_skill:.0%}</b><span>less forecast error than assuming the river stays the same</span></div>
+  <div class="stat"><b>{best_skill:.0%}</b><span>less 12-hour forecast error than assuming the river stays the same, in back-testing</span></div>
 </div></div>
 
 <main class="wrap">
@@ -545,7 +564,7 @@ def build(root: Path) -> Path:
 <div class="finding">
   <div><div class="tag">Finding 1</div><h3>Most of the time, the gauges agree</h3>
   <p>On a typical day the gap between flow in and flow out is {pct(s['daily_median'], True)} (the median daily gap).
-  Hour to hour it is noisier ({pct(s['hourly_abs'])}), because the dams and locks between the gauges hold water back
+  Hour to hour the gap is larger (typically {pct(s['hourly_abs'])} of the flow), because the dams and locks between the gauges hold water back
   and release it in pulses. That noise is real river behaviour, not bad data.</p></div>
   <div class="evidence">{fig('flow_balance', 'Top: Green Island against the two upstream gauges added together. Bottom: the gap, hour by hour.')}</div>
 </div>
@@ -556,18 +575,19 @@ def build(root: Path) -> Path:
 <div class="finding">
   <div><div class="tag">Finding {4 + bool(which_block) + bool(network_block)}</div><h3>{pct(100 * s['flagged'] / s['readings'])} of readings needed a quality flag</h3>
   <p>Most flags are routine: periods USGS marks as estimated, often because of ice, plus stuck or spiking sensors. For most of 2024 Green Island
-  only published estimated values every two hours, and the Mohawk's salt and temperature sensors were stuck or
+  only published estimated values every two hours, and the Mohawk gauge's water-quality sensors (conductance and temperature) were stuck or
   spiking for long stretches.</p></div>
   <div class="evidence"><div class="tablewrap"><table><thead><tr><th>Flow gauge</th><th>Readings</th><th>Flagged</th><th>Estimated</th><th>Stuck</th><th>Spikes</th></tr></thead>
   <tbody>{grows}</tbody></table></div></div>
 </div>
 <div class="finding">
-  <div><div class="tag">Finding {5 + bool(which_block) + bool(network_block)}</div><h3>Forecasting works, modestly, and honestly</h3>
-  <p>Five models predict Green Island's flow ahead of time. Each is trained only on the past and scored on the
+  <div><div class="tag">Finding {5 + bool(which_block) + bool(network_block)}</div><h3>Forecasting helps, modestly</h3>
+  <p>Four models predict Green Island's flow ahead of time, each compared with assuming no change. Each is trained only on the past and scored on the
   future, as it would be used. Skill is the share of error removed compared with assuming the flow stays the same.</p>
   <p>{best_sentence} The pure mass-balance forecast lost to "no change",
-  because of the calibration offset it can't see. Its 90% prediction ranges were calibrated so that about 90% of
-  real outcomes land inside.</p></div>
+  because of the calibration offset it can't see. The site publishes the hybrid model every day; its 90% ranges
+  are tuned on recent errors and hold about as well as the table shows overall, but less well in winter, when ice
+  makes the river harder to predict. The live record above is still too short to confirm the back-tested skill.</p></div>
   <div class="evidence"><div class="tablewrap"><table><thead><tr><th>Ahead</th>{fhead}<th>Inside 90% range</th></tr></thead><tbody>{frows}</tbody></table></div>
   <p class="muted" style="font-size:.85rem;margin-top:.5rem">Best model per horizon in green. Negative means worse than "no change".</p>
   {fig('storm_forecast', 'The largest storm in the test period: 12-hour-ahead forecasts against what was measured, with the 90% range.')}</div>
@@ -578,7 +598,7 @@ def build(root: Path) -> Path:
   <h2>What I learned</h2>
   <div class="learned">
     <div><b>Physics beats rules</b><span>A sensor drifting out of calibration still reports believable numbers. Only checking it against its neighbours exposes it.</span></div>
-    <div><b>Units matter</b><span>In percent, the gap looked seasonal. In cubic feet per second it clearly wasn't, which ruled out the canal and pointed to the real cause.</span></div>
+    <div><b>Units matter</b><span>In percent, the gap looked seasonal. In cubic feet per second it clearly wasn't, which made the canal an unlikely explanation.</span></div>
     <div><b>Report what lost</b><span>The simple physics forecast lost to "no change". Saying so is more useful than hiding it.</span></div>
   </div>
 </section>
@@ -587,7 +607,7 @@ def build(root: Path) -> Path:
   <h2>How it's built</h2>
   <div class="built">
     <div><b>Data</b>USGS Water Data API (15-minute readings and field measurements), Open-Meteo rainfall.</div>
-    <div><b>Methods</b>Python, polars, scikit-learn. Walk-forward testing, leakage checks, conformal prediction intervals, Isolation Forest.</div>
+    <div><b>Methods</b>Python, polars, scikit-learn. Walk-forward testing (train on the past, test on what came next), leakage checks, conformal prediction intervals (ranges sized from past errors), Isolation Forest (anomaly detection).</div>
     <div><b>Checks</b>Automated tests plant known faults in simulated rivers and confirm every check catches them.</div>
   </div>
 </section>

@@ -1,4 +1,4 @@
-"""Refresh the website with the latest data. Run by GitHub Actions every day at noon New York time.
+"""Refresh the website with the latest data. Run by GitHub Actions once a day.
 
 Downloads USGS readings and rainfall from January 2022 up to a week ago (the
 rainfall archive runs a few days behind, and USGS revises its newest readings
@@ -45,6 +45,13 @@ if __name__ == "__main__":
     for cmd in (["analyze", *args], ["investigate", *args]):
         subprocess.check_call([sys.executable, "run.py", *cmd])
     run_dir = Path("output") / f"{START}_{end}"
+    # Never publish an "updated" page from stale data: if the downloads came back short
+    # (a USGS outage, say), fail the run so the page keeps yesterday's version.
+    import polars as pl
+
+    newest = pl.read_parquet(run_dir / "flow_balance.parquet")["time"].max()
+    if newest is None or newest.date() < end - timedelta(days=3):
+        sys.exit(f"Newest balanced reading is {newest}, but the run should reach {end}. Not publishing.")
     try:
         live_update(run_dir, end)
     except Exception as exc:  # the page still updates without the live part

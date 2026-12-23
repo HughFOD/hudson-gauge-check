@@ -62,12 +62,19 @@ def daily_gap(balance: pl.DataFrame) -> pl.DataFrame:
 
     def in_season(x: date) -> bool:
         s = CANAL_SEASONS.get(x.year)
-        return bool(s) and date.fromisoformat(s[0]) <= x <= date.fromisoformat(s[1])
+        if not s:          # season dates not entered yet: unknown, left out of the canal test
+            return None
+        return date.fromisoformat(s[0]) <= x <= date.fromisoformat(s[1])
 
     return d.with_columns(pl.col("date").map_elements(in_season, return_dtype=pl.Boolean).alias("canal_open"))
 
 
 def canal_test(daily: pl.DataFrame) -> dict:
+    missing = sorted({d.year for d in daily["date"]} - set(CANAL_SEASONS))
+    if missing:
+        print(f"! Canal season dates missing for {missing}: those days are left out of the canal test. "
+              "Add them to CANAL_SEASONS.")
+    daily = daily.drop_nulls("canal_open")
     by_state = (daily.group_by("canal_open").agg(
         pl.len().alias("days"), pl.col("gap_cfs").median().alias("median_gap_cfs"),
         pl.col("gap_pct").median().alias("median_gap_pct"),

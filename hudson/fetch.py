@@ -9,7 +9,9 @@ time and cache each piece. Re-running only downloads what's missing.
 """
 from __future__ import annotations
 
-from datetime import date, timedelta
+import time
+from datetime import date, datetime, timedelta
+from zoneinfo import ZoneInfo
 from pathlib import Path
 
 import polars as pl
@@ -67,23 +69,33 @@ def fetch_one(site_id: str, pcode: str, start: date, end: date,
 
     cache_dir.mkdir(parents=True, exist_ok=True)
     pieces = []
+    ny_year = datetime.now(ZoneInfo("America/New_York")).year
     for year, window in _year_windows(start, end):
         # "v2": cache files from before the year-end fix are ignored and refetched
         path = cache_dir / f"{site_id}_{pcode}_{year}_v2.parquet"
-        # Always refresh the current year: provisional data keeps changing.
-        if path.exists() and year < date.today().year:
+        # Refresh this year AND last year: provisional data keeps changing for months, and a
+        # file written in late December would otherwise miss that year's last days for good.
+        if path.exists() and year < ny_year - 1:
             pieces.append(pl.read_parquet(path))
             continue
-        try:
-            df, _ = waterdata.get_continuous(
-                monitoring_location_id=site_id,
-                parameter_code=pcode,
-                time=window,
-            )
-        except Exception as exc:  # network errors, service outages
-            print(f"  ! {site_id} {pcode} {year}: {type(exc).__name__}: {exc}")
+        df = None
+        for attempt in range(3):
+            try:
+                df, _ = waterdata.get_continuous(
+                    monitoring_location_id=site_id,
+                    parameter_code=pcode,
+                    time=window,
+                )
+                break
+            except Exception as exc:  # network errors, service outages
+                print(f"  ! {site_id} {pcode} {year} (try {attempt + 1}): {type(exc).__name__}: {exc}")
+                time.sleep(10 * (attempt + 1))
+        if df is None:
+            if path.exists():  # keep the last good copy rather than dropping the year
+                print(f"  ~ {site_id} {pcode} {year}: using the cached copy")
+                pieces.append(pl.read_parquet(path))
             continue
-        if df is None or len(df) == 0:
+        if len(df) == 0:
             print(f"  - {site_id} {pcode} {year}: no data")
             continue
         piece = _to_polars(df)

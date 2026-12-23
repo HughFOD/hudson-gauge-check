@@ -100,7 +100,8 @@ def flow_balance(hourly: pl.DataFrame) -> tuple[pl.DataFrame, dict]:
         (100 * pl.col("residual_cfs") / pl.col(out_col)).alias("residual_pct"),
     )
 
-    # The balance never closes exactly: ungauged creeks add a few percent.
+    # The balance never closes exactly. The two upstream gauges drain about 99.7% of the area above Green
+    # Island, so ungauged land adds well under 1%; the rest is measurement error, dam pulses and rating bias.
     # So flag departures from the TYPICAL residual, not from zero, otherwise
     # that offset eats into the tolerance and drifts in one direction are
     # caught much later than drifts in the other.

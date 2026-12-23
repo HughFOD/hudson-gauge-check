@@ -18,6 +18,14 @@ RAIN_WINDOWS = (3, 6, 12, 24, 48, 72)
 META = ["time", "y", "persist", "phys_raw"]
 
 
+def _total(cols):
+    """Sum that stays null when any part is missing (pl.sum_horizontal would count a gap as zero flow)."""
+    out = cols[0]
+    for c in cols[1:]:
+        out = out + c
+    return out
+
+
 def _flow_features(site: str) -> list[pl.Expr]:
     q = pl.col(col(site))
     name = site
@@ -39,7 +47,7 @@ def _rain_features(rain_cols: list[str]) -> list[pl.Expr]:
         for w in RAIN_WINDOWS:
             exprs.append(pl.col(r).rolling_sum(w, min_samples=1).alias(f"{r}_sum{w}"))
     if rain_cols:
-        total = pl.sum_horizontal([pl.col(r) for r in rain_cols])
+        total = pl.mean_horizontal([pl.col(r) for r in rain_cols]) * len(rain_cols)   # a missing basin isn't a dry one
         exprs.append(total.rolling_sum(24, min_samples=1).alias("rain_total_sum24"))
         # Hours since meaningful rain (>1 mm/h in any basin): wetness memory
         wet = (total > 1.0).cast(pl.Int32)
@@ -58,7 +66,7 @@ def physics_forecast_raw(lags: dict, horizon: int) -> pl.Expr:
     for s in config.INFLOWS:
         back = lags[s]["lag_hours"] - horizon
         terms.append(pl.col(col(s)).shift(back) if back >= 0 else pl.col(col(s)))
-    return pl.sum_horizontal(terms).alias("phys_raw")
+    return _total(terms).alias("phys_raw")
 
 
 def build(hourly: pl.DataFrame, lags: dict, horizon: int) -> pl.DataFrame:

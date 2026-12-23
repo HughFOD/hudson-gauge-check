@@ -19,8 +19,9 @@ on:
 permissions:
   contents: write
 
+# Shared with the daily update, so the two never push to main at the same time.
 concurrency:
-  group: network-scan
+  group: publish-main
   cancel-in-progress: false
 
 jobs:
@@ -60,5 +61,4 @@ jobs:
           git add docs/network.json docs/img/network_map.png
           git diff --cached --quiet && exit 0
           git commit -m "Network scan $(TZ=America/New_York date +%F)"
-          git pull --rebase origin main
-          git push
+          for i in 1 2 3; do git pull --rebase origin main && git push && break; sleep 15; done

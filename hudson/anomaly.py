@@ -25,6 +25,14 @@ from . import config
 from .balance import col
 
 
+def _total(cols):
+    """Sum that stays null when any part is missing (pl.sum_horizontal would count a gap as zero flow)."""
+    out = cols[0]
+    for c in cols[1:]:
+        out = out + c
+    return out
+
+
 def build_signals(hourly_all: pl.DataFrame, lags: dict) -> pl.DataFrame:
     """Hourly signals from RAW data (flagged readings included).
 
@@ -34,7 +42,7 @@ def build_signals(hourly_all: pl.DataFrame, lags: dict) -> pl.DataFrame:
     anomalous and drown out the real problems.
     """
     out = pl.col(col(config.OUTFLOW))
-    pred = pl.sum_horizontal([pl.col(col(s)).shift(lags[s]["lag_hours"]) for s in config.INFLOWS])
+    pred = _total([pl.col(col(s)).shift(lags[s]["lag_hours"]) for s in config.INFLOWS])
     r = (100 * (out - pred) / out)
 
     def noise(c):  # short-term variability of hourly log-flow changes

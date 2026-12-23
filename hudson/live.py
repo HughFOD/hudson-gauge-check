@@ -105,6 +105,10 @@ def make_forecast(hourly: pl.DataFrame, lags: dict, history_end: datetime) -> di
     ready = df.filter(pl.col("complete") & pl.col("persist").is_not_null() & pl.col("phys_raw").is_not_null())
     if train.height < 24 * 200 or ready.height == 0:
         return None
+    newest = hourly.drop_nulls(balance.col(config.OUTFLOW))["time"].max()
+    ready = ready.filter(pl.col("time") < newest)   # the newest hour may still be filling up
+    if ready.height == 0:
+        return None
     now_row = ready.tail(1)
     res = forecast._fit_predict(train, now_row, names, HORIZON).preds.row(0, named=True)
     t0 = now_row["time"][0]
