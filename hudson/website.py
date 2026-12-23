@@ -269,17 +269,23 @@ def build(root: Path) -> Path:
 
     canal_block = ""
     if inv:
+        if inv.get("canal_diff_lo") is not None:
+            dcf = inv["canal_diff_cfs"]
+            canal_sentence = (f"In cubic feet per second the gap is {abs(dcf):,.0f} {'larger' if dcf > 0 else 'smaller'} "
+                              f"with the canal open than closed (95% range {inv['canal_diff_lo']:+,.0f} to "
+                              f"{inv['canal_diff_hi']:+,.0f} cfs).")
+        else:
+            canal_sentence = (f"In cubic feet per second the gap is about the same with the canal open "
+                              f"({inv['gap_open_cfs']:,.0f}) as closed ({inv['gap_closed_cfs']:,.0f}).")
         canal_block = f"""
 <div class="finding">
-  <div><div class="tag warn">Finding 2</div><h3>The canal does not explain the gap</h3>
+  <div><div class="tag warn">Finding 2</div><h3>The canal doesn't explain the step</h3>
   <p>The gap looks seasonal, and the Erie Canal diverts part of the Mohawk around its gauge and returns it to the
   Hudson above Green Island, so it is the obvious candidate. I tested it against the canal's real opening and
-  closing dates for {yrs}.</p>
-  <p>The canal is an unlikely cause. In cubic feet per second the gap is the same with the canal open
-  ({inv['gap_open_cfs']:,.0f}) as closed ({inv['gap_closed_cfs']:,.0f}), and it moved the expected way at only
-  {inv['events_consistent']} of {inv['events_total']} openings and closings. It only <i>looked</i> seasonal in
-  percent terms, because the river is low in late summer. The canal also moves little water compared with a
-  2,000 cfs gap.</p></div>
+  closing dates for {yrs}, leaving out the offset year.</p>
+  <p>{canal_sentence} The gap moved the expected way at only {inv['events_consistent']} of {inv['events_total']}
+  openings and closings, and the gap only <i>looked</i> seasonal in percent terms, because the river is low in
+  late summer. Whatever the canal adds, it is far too small to make a year-long 2,000 cfs step.</p></div>
   <div class="evidence">{fig('monthly_gap', 'Median daily gap by month (cfs). Blue bands: canal open. Orange: months above 1,000 cfs.')}</div>
 </div>"""
     def months_text(ep):
@@ -321,7 +327,8 @@ def build(root: Path) -> Path:
   </tbody></table></div>
   <p class="muted" style="font-size:.85rem;margin-top:.5rem">Fitted as a step that switches on and then off, choosing the two dates
   that explain the daily gap best. Ranges from refitting {cp['n_boot']:,} times on the data reshuffled in
-  {cp['block_days']}-day blocks, so stormy and dry spells stay together. The end is less certain because Green Island
+  {cp['block_days']}-day blocks, so stormy and dry spells stay together. Simulations of data like this suggest these
+  "95%" ranges catch the true value closer to 90% of the time, so read them as a little narrow. The end is less certain because Green Island
   published mostly estimated values in 2024.</p>"""
             method = ""
         else:
@@ -371,7 +378,9 @@ def build(root: Path) -> Path:
                     f"{g[verdict]['change_pct']:+.0f}% more than usual during the offset (95% range "
                     f"{g[verdict]['change_lo_pct']:+.0f}% to {g[verdict]['change_hi_pct']:+.0f}%). "
                     + " ".join(f"{names[t['site']]} moved {t['change_pct']:+.0f}%, within its normal wobble."
-                               for t in others) + "</p>")
+                               for t in others)
+                    + " On its own that ratio shift accounts for roughly half of the step, so it points to Green Island "
+                      "without explaining the whole gap.</p>")
             head = f"The evidence points to {names[verdict]}"
         else:
             lead, head = "<p>Neither test singles out one gauge clearly yet.</p>", "Which gauge moved?"
@@ -419,27 +428,38 @@ def build(root: Path) -> Path:
                 gname = ""
             a, b = date.fromisoformat(f["start"]), date.fromisoformat(f["end"])
             rows.append(f"<tr><td style=\"white-space:normal\">{e(short(f['down_name']))}<br><span class=\"muted\" style=\"font-size:.8rem\">"
-                        f"{a:%b %Y} – {b:%b %Y}{(' · moved: ' + e(gname)) if gname else ''}</span></td>"
+                        f"{a:%b %Y} – {b:%b %Y}{(' · possible: ' + e(gname)) if gname else ''}</span></td>"
                         f"<td>{f['step_pct']:+.0f}%</td></tr>")
         if (docs / "img" / "network_map.png").exists():
             charts["network_map"] = "img/network_map.png"
-        named = sum(1 for k, fs in events.items() if fs[0]["attribution"]["culprit"]
-                    or len(fs[0]["attribution"].get("not_ruled_out", [])) == 1)
+        named = sum(1 for k, fs in events.items() if fs[0]["attribution"]["culprit"])
         table = ("<div class=\"tablewrap\" style=\"margin-top:1rem\"><table><thead><tr><th>Reach ending at</th><th>Step</th>"
                  f"</tr></thead><tbody>{''.join(rows[:12])}</tbody></table></div>"
                  "<p class=\"muted\" style=\"font-size:.85rem;margin-top:.5rem\">Step: the downstream gauge's flow against the "
-                 "upstream gauges added together, shifted by this much between the dates. \"Moved\" names the gauge the other reaches point to. Largest first.</p>") if rows else ""
+                 "upstream gauges added together, shifted by this much between the dates. \"Possible\" names the one gauge whose other reaches moved with the step. Largest first.</p>") if rows else ""
+        tested = net.get("candidates_tested", net["reaches_checked"])
+        expected = round(0.05 * tested)
+        if len(net["flagged"]) <= expected:
+            verdict_sentence = (f"On simulated copies of these reaches with weather but no gauge problem, the screen "
+                                f"flags about 1 in 20, or about {expected} here, so this is no more than weather alone "
+                                f"would produce: across the region the gauges mostly agree with each other.")
+        else:
+            verdict_sentence = (f"On simulated copies of these reaches with weather but no gauge problem, the screen "
+                                f"flags about 1 in 20, or about {expected} here, so some of these are likely weather "
+                                f"alone. Some could also be water management, such as a dam or intake between the "
+                                f"gauges changing how it operates. These are leads to check, not verdicts.")
+        named_sentence = ("In none of them can the gauges' other reaches single out one gauge yet." if named == 0 else
+                          f"In {named} of them, every gauge's other reaches could be checked and only one gauge's "
+                          f"moved with the step, which is what a measurement problem looks like.")
         network_block = f"""
 <div class="finding">
   <div><div class="tag">Finding {{N_NET}}</div><h3>The same check on {net['reaches_checked']:,} river reaches</h3>
   <p>Nothing about the method is specific to the Hudson. I ran it on every river reach in New York, New England,
   New Jersey and Pennsylvania where USGS gauges sit at both ends and the upstream gauges drain most of the
   downstream catchment: {net['gauges_with_data']:,} gauges with daily records, linked through the USGS river network.</p>
-  <p>{net['reaches_checked'] - len(net['flagged'])} of the {net['reaches_checked']} reaches show no clear on-off step.
-  {len(net['flagged'])} do, at a strictness where about one in a hundred steady reaches would be flagged by chance.
-  Some could be water management rather than measurement: the ratio also moves when a dam or a water intake between
-  the gauges changes how it operates. In {named} of them the gauges' other reaches narrow it down to one gauge,
-  which is what a measurement problem looks like. These are leads to check, not verdicts.</p>
+  <p>{net.get('reaches_too_small_to_test', 0)} of the {net['reaches_checked']} reaches never shift by more than 5%.
+  Of the {tested} that do, {len(net['flagged'])} show a step bigger than normal wet and dry years would make.
+  {verdict_sentence}</p>
   <p class="muted" style="font-size:.85rem">Each reach is compared on ice-free days (April to November) when the river
   isn't at low flow, using the ratio of downstream flow to the upstream gauges added together. A step counts as clear
   when reshuffled copies of the same reach without a step almost never (under 1%) produce one as big. The Hudson

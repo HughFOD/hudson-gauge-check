@@ -85,7 +85,8 @@ def reaches(gauges: pl.DataFrame, upstream: dict[str, list[str]]) -> list[dict]:
             continue
         cover = sum(area[u] for u in imm) / area[d]
         if COVER[0] <= cover <= COVER[1] and not any(regulated(names.get(g)) for g in [d, *imm]):
-            out.append({"down": d, "up": sorted(imm), "cover": cover})
+            out.append({"down": d, "up": sorted(imm), "cover": cover,
+                        "areas": {g: area[g] for g in [d, *imm]}})
     return out
 
 
@@ -133,22 +134,62 @@ def screen(series: pl.DataFrame) -> dict | None:
             "start": series["date"][a], "end": series["date"][b - 1]}
 
 
-def null_test(series: pl.DataFrame, observed: float, n: int = 200, block: int = 28, seed: int = 0) -> float:
-    """p-value for "this reach has an on-off step at all".
+def year_spread(series: pl.DataFrame) -> float:
+    """Robust spread of a reach's yearly levels (after its usual month pattern), as raw data."""
+    d = series.select("date", "gap_cfs")
+    x = d["gap_cfs"].to_numpy().astype(float)
+    lo, hi = np.percentile(x, [1, 99])
+    x = np.clip(x, lo, hi)
+    months, years = d["date"].dt.month().to_numpy(), d["date"].dt.year().to_numpy()
+    xm = x - np.array([np.median(x[months == m]) for m in months])
+    lv = np.array([np.median(xm[years == y]) for y in np.unique(years)])
+    return float(np.median(np.abs(lv - np.median(lv))) * 1.4826) if len(lv) >= 3 else float(np.std(lv))
+
+
+def null_test(series: pl.DataFrame, observed: float, n: int = 200, block: int = 28, seed: int = 0,
+              year_sd_floor: float = 0.0) -> float:
+    """p-value for "this reach has an on-off step bigger than weather alone would make".
 
     The step search always finds SOME step, so the observed step is compared
-    with the best steps found in reshuffled versions of the same reach with no
-    step in it: the ratio minus its median, resampled in 4-week blocks so dry
-    spells and wet spells stay together.
+    with the best steps found in simulated copies of the same reach with no
+    gauge problem in it. Each copy keeps what weather does to a reach's ratio:
+      - its usual month-by-month pattern,
+      - year-to-year swings in its level (a wet year and a dry year differ),
+        drawn afresh with the spread seen between this reach's own years,
+      - day-to-day persistence: the leftover wobble resampled in 4-week blocks.
+    A step has to stand out from all three to count.
     """
-    x = series["gap_cfs"].to_numpy().astype(float)
+    d = series.select("date", "gap_cfs")
+    x = d["gap_cfs"].to_numpy().astype(float)
     lo, hi = np.percentile(x, [1, 99])
-    x = np.clip(x, lo, hi) - np.median(x)
+    x = np.clip(x, lo, hi)
+    months = d["date"].dt.month().to_numpy()
+    years = d["date"].dt.year().to_numpy()
+    # estimate this reach's weather patterns with its best-fitting step taken out, so a real
+    # year-long step isn't mistaken for an unusually wet or dry year and used to excuse itself
+    idx0 = np.arange(len(x) + 1)
+    a0, b0, step0, _ = changepoint._best_pair(x, idx0[:-1], idx0, MIN_STEP_DAYS)
+    x = x.copy()
+    x[a0:b0] -= step0
+    month_fx = {m: np.median(x[months == m]) for m in np.unique(months)}
+    xm = x - np.array([month_fx[m] for m in months])
+    uy = np.unique(years)
+    year_fx = {y: np.median(xm[years == y]) for y in uy}
+    resid = xm - np.array([year_fx[y] for y in years])
+    resid = resid - np.median(resid)
+    seasonal = np.array([month_fx[m] for m in months]) - np.median(x)
+    lv = np.array(list(year_fx.values()))
+    year_sd = float(np.median(np.abs(lv - np.median(lv))) * 1.4826) if len(lv) >= 3 else float(np.std(lv))
+    # With only a few years per reach, the year-to-year swing is taken as at least what a large
+    # swing looks like across the whole network (year_sd_floor: the 90th percentile). On simulated
+    # weather-only copies of the real reaches, the screen then flags about 1 in 20.
+    year_sd = max(year_sd, year_sd_floor)
     idx = np.arange(len(x) + 1)
     rng = np.random.default_rng(seed)
     beat = 0
     for _ in range(n):
-        xb = changepoint._block_resample(x, block, rng)
+        levels = dict(zip(uy, rng.normal(0, year_sd, len(uy))))
+        xb = seasonal + np.array([levels[y] for y in years]) + changepoint._block_resample(resid, block, rng)
         _, _, step, _ = changepoint._best_pair(xb, idx[:-1], idx, MIN_STEP_DAYS)
         beat += abs(step) >= abs(observed)
     return (beat + 1) / (n + 1)
@@ -165,9 +206,16 @@ def shift_inside(series: pl.DataFrame, start: date, end: date) -> float | None:
 
 
 def attribute(flag: dict, all_reaches: list[dict], series: dict[str, pl.DataFrame]) -> dict:
-    """For each gauge in the flagged reach, how its OTHER reaches moved over the same dates."""
+    """For each gauge in the flagged reach, how its OTHER reaches moved over the same dates.
+
+    If gauge g reads x% high, a reach where g is the downstream end moves by about +x%, and a reach where
+    g is one of the upstream gauges moves by about -x% times g's share of that reach's upstream area.
+    A gauge "agrees" when its other reaches move that way by a clear amount. A gauge is named only when it
+    agrees and every other gauge in the flagged reach was tested and doesn't.
+    """
     start, end, step = flag["start"], flag["end"], flag["step_pct"]
     me = flag["key"]
+    implied = {flag["down"]: step, **{u: -step for u in flag["up"]}}
     evidence = {}
     for g in [flag["down"], *flag["up"]]:
         rows = []
@@ -176,38 +224,39 @@ def attribute(flag: dict, all_reaches: list[dict], series: dict[str, pl.DataFram
             if k == me or k not in series:
                 continue
             if r["down"] == g:
-                sign = 1.0                     # g drifting +x% moves this reach by +x%
+                expect = implied[g]
             elif g in r["up"]:
-                sign = -1.0                    # ...and an upstream role by about -x% x its share
+                areas = r.get("areas") or {}
+                share = areas.get(g, 1.0) / max(sum(areas.get(u, 1.0) for u in r["up"]), 1e-9)
+                expect = -implied[g] * share
             else:
                 continue
             s = shift_inside(series[k], start, end)
             if s is not None:
-                rows.append({"reach": k, "role": "down" if sign > 0 else "up", "shift_pct": s, "sign": sign})
+                rows.append({"reach": k, "role": "down" if r["down"] == g else "up", "shift_pct": s,
+                             "expected_pct": expect})
         evidence[g] = rows
-    # implied drift of each gauge from the flagged reach alone
-    implied = {flag["down"]: step, **{u: -step for u in flag["up"]}}
     support = {}
     for g, rows in evidence.items():
-        if not rows:
+        # only reaches where g's drift would show clearly can test it
+        usable = [r for r in rows if abs(r["expected_pct"]) >= MIN_STEP_PCT]
+        if not usable:
             support[g] = None
             continue
-        # does g's other reach move in the direction g's drift would cause? (upstream roles diluted by share)
-        agree = [np.sign(r["shift_pct"]) == np.sign(r["sign"] * implied[g]) and abs(r["shift_pct"]) >= MIN_STEP_PCT / 2
-                 for r in rows]
+        agree = [np.sign(r["shift_pct"]) == np.sign(r["expected_pct"])
+                 and abs(r["shift_pct"]) >= 0.5 * abs(r["expected_pct"]) for r in usable]
         support[g] = float(np.mean(agree))
     tested = {g: v for g, v in support.items() if v is not None}
     culprit = None
-    if tested:
+    if tested and len(tested) == len(support):          # every gauge could be checked
         best = max(tested, key=tested.get)
         others = [v for g, v in tested.items() if g != best]
         if tested[best] >= 0.5 and all(v < 0.5 for v in others):
             culprit = best
-    untested = [g for g, v in support.items() if v is None and g != culprit]
-    not_ruled_out = [g for g, v in support.items() if v is None or v >= 0.5]
-    return {"culprit": culprit, "confirmed": bool(culprit) and not untested, "support": support,
-            "not_ruled_out": not_ruled_out,
-            "evidence": {g: [{**r, "shift_pct": round(r["shift_pct"], 1)} for r in rows] for g, rows in evidence.items()}}
+    return {"culprit": culprit, "confirmed": culprit is not None, "support": support,
+            "not_ruled_out": [g for g, v in support.items() if v is None or v >= 0.5],
+            "evidence": {g: [{**r, "shift_pct": round(r["shift_pct"], 1), "expected_pct": round(r["expected_pct"], 1)}
+                             for r in rows] for g, rows in evidence.items()}}
 
 
 def key(r: dict) -> str:
@@ -233,9 +282,11 @@ def run(gauges: pl.DataFrame, upstream: dict[str, list[str]], daily: pl.DataFram
     big = [s for s in screened if abs(s["step_pct"]) >= MIN_STEP_PCT and s["days_inside"] >= MIN_STEP_DAYS
            and abs(s["step_pct"]) >= 1.0 * s["noise_pct"] / 2]
     big.sort(key=lambda s: -abs(s["step_pct"]) * np.sqrt(min(s["days_inside"], s["n"] - s["days_inside"])))
+    # a large year-to-year swing across all checked reaches (one faulty reach barely moves it)
+    floor = float(np.percentile([year_spread(series[s["key"]]) for s in screened], 90)) if screened else 0.0
     flagged = []
     for s in big[:top]:
-        p = null_test(series[s["key"]], s["step_pct"], n=n_null)
+        p = null_test(series[s["key"]], s["step_pct"], n=n_null, year_sd_floor=floor)
         s["p_value"] = p
         if p > P_MAX:
             continue
@@ -253,6 +304,8 @@ def run(gauges: pl.DataFrame, upstream: dict[str, list[str]], daily: pl.DataFram
         "reaches_checked": len(screened),
         "reaches_flagged": len(flagged),
         "candidates_tested": len(big[:top]),
+        "year_swing_pct": floor,
+        "reaches_too_small_to_test": len(screened) - len(big[:top]),
         "median_abs_step_pct": float(np.median(np.abs(steps))) if len(steps) else None,
         "flagged": [_clean(f, names) for f in flagged],
         "screened": [{"key": s["key"], "down": s["down"], "up": s["up"], "step_pct": round(s["step_pct"], 2),

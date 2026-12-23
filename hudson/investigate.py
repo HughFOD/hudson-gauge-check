@@ -101,7 +101,20 @@ def canal_test(daily: pl.DataFrame) -> dict:
     if ev.height:
         consistent = int(((ev["event"] == "opens") & (ev["change_cfs"] > 0)).sum()
                          + ((ev["event"] == "closes") & (ev["change_cfs"] < 0)).sum())
+    # uncertainty of open-minus-closed: resample whole months (days within a month aren't independent)
+    rng = np.random.default_rng(0)
+    m = daily.with_columns(pl.col("date").dt.truncate("1mo").alias("_m"))
+    groups = {flag: [g["gap_cfs"].to_numpy() for _, g in m.filter(pl.col("canal_open") == flag).group_by("_m")]
+              for flag in (True, False)}
+    diff_lo = diff_hi = None
+    if all(len(v) >= 3 for v in groups.values()):
+        boots = []
+        for _ in range(1000):
+            med = {f: np.median(np.concatenate([v[i] for i in rng.integers(0, len(v), len(v))])) for f, v in groups.items()}
+            boots.append(med[True] - med[False])
+        diff_lo, diff_hi = (float(x) for x in np.percentile(boots, [2.5, 97.5]))
     return {"by_state": by_state, "events": ev, "open_minus_closed_cfs": diff,
+            "open_minus_closed_lo": diff_lo, "open_minus_closed_hi": diff_hi,
             "events_consistent": consistent, "events_total": ev.height,
             "supported": bool(diff > 300 and ev.height and consistent / ev.height >= 0.75)}
 
@@ -224,13 +237,14 @@ def run(balance: pl.DataFrame, readings: pl.DataFrame, measurements: pl.DataFram
 
     out.mkdir(parents=True, exist_ok=True)
     daily = daily_gap(balance)
-    canal = canal_test(daily)
     monthly = monthly_gap(daily)
     periods = offset_periods(monthly)
     plot_monthly(monthly, out / "monthly_gap.png")
 
     # fitted start and end of the offset, with 95% ranges
     cp = changepoint.fit(daily) if daily.height >= 4 * changepoint.MIN_SEGMENT_DAYS else None
+    # the canal test leaves out the offset year: it would otherwise inflate the closed-season gap
+    canal = canal_test(daily.filter(~pl.col("date").is_between(cp["start"], cp["end"])) if cp else daily)
     suspect = [{"start": cp["start"], "end": cp["end"]}] if cp else \
               [{"start": p["start"], "end": (p["end"].replace(day=28) + timedelta(days=4)).replace(day=1) - timedelta(days=1)}
                for p in periods]
@@ -247,6 +261,9 @@ def run(balance: pl.DataFrame, readings: pl.DataFrame, measurements: pl.DataFram
     s = {r["canal_open"]: r for r in canal["by_state"].to_dicts()}
     result = {
         "canal_supported": canal["supported"],
+        "canal_excludes_offset": bool(cp),
+        "canal_diff_cfs": canal["open_minus_closed_cfs"],
+        "canal_diff_lo": canal["open_minus_closed_lo"], "canal_diff_hi": canal["open_minus_closed_hi"],
         "gap_open_cfs": s.get(True, {}).get("median_gap_cfs"),
         "gap_closed_cfs": s.get(False, {}).get("median_gap_cfs"),
         "pct_open": s.get(True, {}).get("median_gap_pct"),

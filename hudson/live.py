@@ -168,7 +168,10 @@ def daily_gap(hourly: pl.DataFrame, lags: dict) -> pl.DataFrame:
 
 def status(recent_daily: pl.DataFrame, normal_daily: pl.DataFrame, days: int = 7) -> dict:
     """Is the balance closing this week? `normal_daily`: daily gaps from normal periods of the history."""
-    lo, hi = (float(normal_daily["gap_cfs"].quantile(q)) for q in (0.10, 0.90))
+    # compare like with like: the range of 7-day medians in normal periods, not of single days
+    weekly = normal_daily.sort("date")["gap_cfs"].rolling_median(days, min_samples=max(3, days - 2)).drop_nulls()
+    ref = weekly if weekly.len() >= 30 else normal_daily["gap_cfs"]
+    lo, hi = (float(ref.quantile(q)) for q in (0.05, 0.95))
     last = recent_daily.tail(days)
     base = {"normal_lo_cfs": lo, "normal_hi_cfs": hi, "days": last.height}
     if last.height < 3:
@@ -182,7 +185,7 @@ def status(recent_daily: pl.DataFrame, normal_daily: pl.DataFrame, days: int = 7
             "high": "Green Island is reading higher than usual against the rivers upstream",
             "low": "Green Island is reading lower than usual against the rivers upstream"}[state]
     detail = (f"Median gap over the last {last.height} days: {g:+,.0f} cfs ({pct:+.1f}%). "
-              f"In normal periods, 8 days in 10 fall between {lo:+,.0f} and {hi:+,.0f} cfs.")
+              f"In normal periods, 9 weeks in 10 have a median gap between {lo:+,.0f} and {hi:+,.0f} cfs.")
     return {**base, "state": state, "gap_cfs": g, "gap_pct": pct, "headline": head, "detail": detail,
             "from": str(last["date"].min()), "to": str(last["date"].max())}
 
