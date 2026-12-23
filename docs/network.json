@@ -2,637 +2,113 @@
  "gauges_with_data": 1039,
  "reaches_found": 135,
  "reaches_checked": 127,
- "reaches_flagged": 11,
+ "reaches_flagged": 2,
  "candidates_tested": 100,
- "median_abs_step_pct": 8.573032511100829,
+ "year_swing_pct": 6.339932632428452,
+ "reaches_too_small_to_test": 27,
+ "median_abs_step_pct": 8.500911780638548,
  "flagged": [
   {
-   "down": "USGS-01507000",
+   "down": "USGS-01116500",
    "up": [
-    "USGS-01505810"
+    "USGS-01115500",
+    "USGS-01116000"
    ],
-   "cover": 0.7723440134907251,
-   "key": "USGS-01507000<USGS-01505810",
-   "step_pct": -20.87627896562126,
-   "days_inside": 476,
-   "noise_pct": 14.755172007938919,
-   "n": 822,
-   "start": "2022-04-01",
-   "end": "2024-07-19",
-   "p_value": 0.004975124378109453,
-   "start_lo": "2022-04-01",
-   "start_hi": "2022-05-29",
-   "end_lo": "2024-05-22",
-   "end_hi": "2024-09-12",
-   "step_lo_pct": -26.173338976173838,
-   "step_hi_pct": -15.962276768327092,
-   "attribution": {
-    "culprit": null,
-    "confirmed": false,
-    "support": {
-     "USGS-01507000": null,
-     "USGS-01505810": null
-    },
-    "not_ruled_out": [
-     "USGS-01507000",
-     "USGS-01505810"
-    ],
-    "evidence": {
-     "USGS-01507000": [],
-     "USGS-01505810": []
-    }
+   "cover": 0.8240000000000001,
+   "areas": {
+    "USGS-01116500": 200.0,
+    "USGS-01115500": 102.0,
+    "USGS-01116000": 62.8
    },
-   "down_name": "CHENANGO RIVER AT GREENE NY",
-   "up_names": [
-    "CHENANGO RIVER AT OXFORD NY"
-   ]
-  },
-  {
-   "down": "USGS-01350500",
-   "up": [
-    "USGS-01350355",
-    "USGS-01350480"
-   ],
-   "cover": 0.8653558052434457,
-   "key": "USGS-01350500<USGS-01350355+USGS-01350480",
-   "step_pct": 20.10564862240397,
+   "key": "USGS-01116500<USGS-01115500+USGS-01116000",
+   "step_pct": 38.78329575360824,
    "days_inside": 120,
-   "noise_pct": 16.864306433912013,
-   "n": 792,
-   "start": "2024-04-16",
-   "end": "2025-05-03",
-   "p_value": 0.004975124378109453,
-   "start_lo": "2023-09-14",
-   "start_hi": "2024-04-26",
-   "end_lo": "2025-04-19",
-   "end_hi": "2025-10-09",
-   "step_lo_pct": 11.501477904595061,
-   "step_hi_pct": 29.03702938602436,
-   "attribution": {
-    "culprit": null,
-    "confirmed": false,
-    "support": {
-     "USGS-01350500": 0.0,
-     "USGS-01350355": 0.0,
-     "USGS-01350480": null
-    },
-    "not_ruled_out": [
-     "USGS-01350480"
-    ],
-    "evidence": {
-     "USGS-01350500": [
-      {
-       "reach": "USGS-01351500<USGS-01350500+USGS-01351200+USGS-01351298",
-       "role": "up",
-       "shift_pct": 6.8,
-       "sign": -1.0
-      }
-     ],
-     "USGS-01350355": [
-      {
-       "reach": "USGS-01350355<USGS-01350212",
-       "role": "down",
-       "shift_pct": 6.4,
-       "sign": 1.0
-      }
-     ],
-     "USGS-01350480": []
-    }
-   },
-   "down_name": "SCHOHARIE CREEK AT MIDDLEBURGH NY",
-   "up_names": [
-    "SCHOHARIE CREEK AT BREAKABEEN NY",
-    "LITTLE SCHOHARIE CREEK NEAR MIDDLEBURGH NY"
-   ]
-  },
-  {
-   "down": "USGS-01503000",
-   "up": [
-    "USGS-01502731"
-   ],
-   "cover": 0.8154121863799283,
-   "key": "USGS-01503000<USGS-01502731",
-   "step_pct": 14.337442306895039,
-   "days_inside": 120,
-   "noise_pct": 9.933130263460823,
-   "n": 805,
-   "start": "2023-07-19",
-   "end": "2023-11-15",
-   "p_value": 0.004975124378109453,
-   "start_lo": "2022-10-03",
-   "start_hi": "2023-08-09",
-   "end_lo": "2023-10-20",
-   "end_hi": "2024-06-06",
-   "step_lo_pct": 8.049628380302345,
-   "step_hi_pct": 20.738175421370155,
-   "attribution": {
-    "culprit": null,
-    "confirmed": false,
-    "support": {
-     "USGS-01503000": 0.0,
-     "USGS-01502731": 0.0
-    },
-    "not_ruled_out": [],
-    "evidence": {
-     "USGS-01503000": [
-      {
-       "reach": "USGS-01513500<USGS-01503000+USGS-01512500",
-       "role": "up",
-       "shift_pct": 0.8,
-       "sign": -1.0
-      }
-     ],
-     "USGS-01502731": [
-      {
-       "reach": "USGS-01502731<USGS-01502632",
-       "role": "down",
-       "shift_pct": -0.8,
-       "sign": 1.0
-      }
-     ]
-    }
-   },
-   "down_name": "SUSQUEHANNA RIVER AT CONKLIN NY",
-   "up_names": [
-    "SUSQUEHANNA RIVER AT WINDSOR NY"
-   ]
-  },
-  {
-   "down": "USGS-01453000",
-   "up": [
-    "USGS-01451000",
-    "USGS-01451650",
-    "USGS-01452000"
-   ],
-   "cover": 0.8311180609851446,
-   "key": "USGS-01453000<USGS-01451000+USGS-01451650+USGS-01452000",
-   "step_pct": -10.65848667030344,
-   "days_inside": 211,
-   "noise_pct": 8.012659415828052,
-   "n": 813,
-   "start": "2023-08-29",
-   "end": "2024-08-10",
-   "p_value": 0.004975124378109453,
-   "start_lo": "2023-07-29",
-   "start_hi": "2023-09-23",
-   "end_lo": "2024-07-03",
-   "end_hi": "2025-04-15",
-   "step_lo_pct": -13.975533552385965,
-   "step_hi_pct": -8.208182095308109,
-   "attribution": {
-    "culprit": null,
-    "confirmed": false,
-    "support": {
-     "USGS-01453000": 0.0,
-     "USGS-01451000": null,
-     "USGS-01451650": 0.0,
-     "USGS-01452000": null
-    },
-    "not_ruled_out": [
-     "USGS-01451000",
-     "USGS-01452000"
-    ],
-    "evidence": {
-     "USGS-01453000": [
-      {
-       "reach": "USGS-01454700<USGS-01452500+USGS-01453000",
-       "role": "up",
-       "shift_pct": 0.2,
-       "sign": -1.0
-      }
-     ],
-     "USGS-01451000": [],
-     "USGS-01451650": [
-      {
-       "reach": "USGS-01451650<USGS-01451500+USGS-01451630",
-       "role": "down",
-       "shift_pct": 2.1,
-       "sign": 1.0
-      }
-     ],
-     "USGS-01452000": []
-    }
-   },
-   "down_name": "Lehigh River at Bethlehem, PA",
-   "up_names": [
-    "Lehigh River at Walnutport, PA",
-    "Little Lehigh Creek at Tenth St. Br. at Allentown",
-    "Jordan Creek at Allentown, PA"
-   ]
-  },
-  {
-   "down": "USGS-01530332",
-   "up": [
-    "USGS-01526500",
-    "USGS-01529500"
-   ],
-   "cover": 0.8543015726179464,
-   "key": "USGS-01530332<USGS-01526500+USGS-01529500",
-   "step_pct": 11.472221349884844,
-   "days_inside": 166,
-   "noise_pct": 8.962008240037637,
-   "n": 764,
-   "start": "2022-06-24",
-   "end": "2023-10-03",
-   "p_value": 0.009950248756218905,
-   "start_lo": "2022-04-26",
-   "start_hi": "2022-09-29",
-   "end_lo": "2023-09-01",
-   "end_hi": "2024-05-02",
-   "step_lo_pct": 7.8476358031564635,
-   "step_hi_pct": 16.11207841942099,
-   "attribution": {
-    "culprit": "USGS-01530332",
-    "confirmed": false,
-    "support": {
-     "USGS-01530332": 1.0,
-     "USGS-01526500": 0.0,
-     "USGS-01529500": null
-    },
-    "not_ruled_out": [
-     "USGS-01530332",
-     "USGS-01529500"
-    ],
-    "evidence": {
-     "USGS-01530332": [
-      {
-       "reach": "USGS-01531000<USGS-01530332",
-       "role": "up",
-       "shift_pct": -2.5,
-       "sign": -1.0
-      }
-     ],
-     "USGS-01526500": [
-      {
-       "reach": "USGS-01526500<USGS-01518700+USGS-01520000+USGS-01525500+USGS-01525981",
-       "role": "down",
-       "shift_pct": 3.3,
-       "sign": 1.0
-      }
-     ],
-     "USGS-01529500": []
-    }
-   },
-   "down_name": "CHEMUNG RIVER AT ELMIRA NY",
-   "up_names": [
-    "TIOGA RIVER NEAR ERWINS NY",
-    "COHOCTON RIVER NEAR CAMPBELL NY"
-   ]
-  },
-  {
-   "down": "USGS-01545500",
-   "up": [
-    "USGS-01542500",
-    "USGS-01543500",
-    "USGS-01544000",
-    "USGS-01545000"
-   ],
-   "cover": 0.8823529411764706,
-   "key": "USGS-01545500<USGS-01542500+USGS-01543500+USGS-01544000+USGS-01545000",
-   "step_pct": -11.571388729212071,
-   "days_inside": 130,
-   "noise_pct": 8.689866660110553,
-   "n": 793,
-   "start": "2026-06-21",
-   "end": "2026-11-27",
-   "p_value": 0.004975124378109453,
-   "start_lo": "2026-04-25",
-   "start_hi": "2026-07-01",
-   "end_lo": "2026-10-29",
-   "end_hi": "2026-11-30",
-   "step_lo_pct": -14.960967364419949,
-   "step_hi_pct": -8.260640745534227,
-   "attribution": {
-    "culprit": null,
-    "confirmed": false,
-    "support": {
-     "USGS-01545500": 0.0,
-     "USGS-01542500": null,
-     "USGS-01543500": null,
-     "USGS-01544000": null,
-     "USGS-01545000": null
-    },
-    "not_ruled_out": [
-     "USGS-01542500",
-     "USGS-01543500",
-     "USGS-01544000",
-     "USGS-01545000"
-    ],
-    "evidence": {
-     "USGS-01545500": [
-      {
-       "reach": "USGS-01545800<USGS-01545500+USGS-01545600",
-       "role": "up",
-       "shift_pct": -0.0,
-       "sign": -1.0
-      }
-     ],
-     "USGS-01542500": [],
-     "USGS-01543500": [],
-     "USGS-01544000": [],
-     "USGS-01545000": []
-    }
-   },
-   "down_name": "West Branch Susquehanna River at Renovo, PA",
-   "up_names": [
-    "WB Susquehanna River at Karthaus, PA",
-    "Sinnemahoning Creek at Sinnemahoning, PA",
-    "First Fork Sinnemahoning Cr near Sinnemahoning, PA",
-    "Kettle Creek near Westport, PA"
-   ]
-  },
-  {
-   "down": "USGS-01548005",
-   "up": [
-    "USGS-01547500",
-    "USGS-01547700",
-    "USGS-01547950"
-   ],
-   "cover": 0.9521352313167261,
-   "key": "USGS-01548005<USGS-01547500+USGS-01547700+USGS-01547950",
-   "step_pct": -8.698302193818204,
-   "days_inside": 126,
-   "noise_pct": 4.933484005149411,
-   "n": 808,
-   "start": "2023-04-11",
-   "end": "2023-10-15",
-   "p_value": 0.009950248756218905,
-   "start_lo": "2022-09-22",
-   "start_hi": "2023-04-19",
-   "end_lo": "2023-09-25",
-   "end_hi": "2024-04-05",
-   "step_lo_pct": -11.10690033377178,
-   "step_hi_pct": -5.558040515672679,
-   "attribution": {
-    "culprit": null,
-    "confirmed": false,
-    "support": {
-     "USGS-01548005": 0.0,
-     "USGS-01547500": 0.0,
-     "USGS-01547700": null,
-     "USGS-01547950": null
-    },
-    "not_ruled_out": [
-     "USGS-01547700",
-     "USGS-01547950"
-    ],
-    "evidence": {
-     "USGS-01548005": [
-      {
-       "reach": "USGS-01549760<USGS-01545800+USGS-01548005+USGS-01549700",
-       "role": "up",
-       "shift_pct": 1.6,
-       "sign": -1.0
-      }
-     ],
-     "USGS-01547500": [
-      {
-       "reach": "USGS-01547500<USGS-01547200",
-       "role": "down",
-       "shift_pct": 0.4,
-       "sign": 1.0
-      }
-     ],
-     "USGS-01547700": [],
-     "USGS-01547950": []
-    }
-   },
-   "down_name": "Bald Eagle Creek near Beech Creek Station, PA",
-   "up_names": [
-    "Bald Eagle Creek at Blanchard, PA",
-    "Marsh Creek at Blanchard, PA",
-    "Beech Creek at Monument, PA"
-   ]
-  },
-  {
-   "down": "USGS-01553025",
-   "up": [
-    "USGS-01551500",
-    "USGS-01552000",
-    "USGS-01552500"
-   ],
-   "cover": 0.945320197044335,
-   "key": "USGS-01553025<USGS-01551500+USGS-01552000+USGS-01552500",
-   "step_pct": 8.233093679692086,
-   "days_inside": 120,
-   "noise_pct": 4.804903889679212,
-   "n": 804,
-   "start": "2023-05-19",
-   "end": "2023-11-18",
-   "p_value": 0.009950248756218905,
-   "start_lo": "2022-10-02",
-   "start_hi": "2023-07-03",
-   "end_lo": "2023-11-05",
-   "end_hi": "2024-06-06",
-   "step_lo_pct": 5.525942459198991,
-   "step_hi_pct": 11.1433377411885,
-   "attribution": {
-    "culprit": null,
-    "confirmed": false,
-    "support": {
-     "USGS-01553025": 0.0,
-     "USGS-01551500": 0.0,
-     "USGS-01552000": null,
-     "USGS-01552500": null
-    },
-    "not_ruled_out": [
-     "USGS-01552000",
-     "USGS-01552500"
-    ],
-    "evidence": {
-     "USGS-01553025": [
-      {
-       "reach": "USGS-01553500<USGS-01553025",
-       "role": "up",
-       "shift_pct": 2.5,
-       "sign": -1.0
-      }
-     ],
-     "USGS-01551500": [
-      {
-       "reach": "USGS-01551500<USGS-01549760+USGS-01550000",
-       "role": "down",
-       "shift_pct": 2.1,
-       "sign": 1.0
-      }
-     ],
-     "USGS-01552000": [],
-     "USGS-01552500": []
-    }
-   },
-   "down_name": "West Branch Susquehanna River at Allenwood, PA",
-   "up_names": [
-    "WB Susquehanna River at Williamsport, PA",
-    "Loyalsock Creek at Loyalsockville, PA",
-    "Muncy Creek near Sonestown, PA"
-   ]
-  },
-  {
-   "down": "USGS-01125500",
-   "up": [
-    "USGS-01124151",
-    "USGS-01125100",
-    "USGS-01125490"
-   ],
-   "cover": 0.9414634146341464,
-   "key": "USGS-01125500<USGS-01124151+USGS-01125100+USGS-01125490",
-   "step_pct": -7.180638369098871,
-   "days_inside": 138,
-   "noise_pct": 5.208394995719531,
-   "n": 748,
-   "start": "2023-10-11",
-   "end": "2024-06-29",
-   "p_value": 0.009950248756218905,
-   "start_lo": "2023-08-19",
-   "start_hi": "2023-11-01",
-   "end_lo": "2024-06-07",
-   "end_hi": "2025-04-26",
-   "step_lo_pct": -9.873826086139486,
-   "step_hi_pct": -5.084754087912047,
-   "attribution": {
-    "culprit": "USGS-01124151",
-    "confirmed": false,
-    "support": {
-     "USGS-01125500": null,
-     "USGS-01124151": 1.0,
-     "USGS-01125100": null,
-     "USGS-01125490": null
-    },
-    "not_ruled_out": [
-     "USGS-01125500",
-     "USGS-01124151",
-     "USGS-01125100",
-     "USGS-01125490"
-    ],
-    "evidence": {
-     "USGS-01125500": [],
-     "USGS-01124151": [
-      {
-       "reach": "USGS-01124151<USGS-01124000",
-       "role": "down",
-       "shift_pct": 3.7,
-       "sign": 1.0
-      }
-     ],
-     "USGS-01125100": [],
-     "USGS-01125490": []
-    }
-   },
-   "down_name": "QUINEBAUG RIVER AT PUTNAM, CT",
-   "up_names": [
-    "QUINEBAUG RIVER AT WEST THOMPSON, CT",
-    "FRENCH RIVER AT NORTH GROSVENORDALE, CT",
-    "LITTLE RIVER AT HARRISVILLE, CT"
-   ]
-  },
-  {
-   "down": "USGS-01553500",
-   "up": [
-    "USGS-01553025"
-   ],
-   "cover": 0.9487366729954725,
-   "key": "USGS-01553500<USGS-01553025",
-   "step_pct": -5.519644883216555,
-   "days_inside": 214,
-   "noise_pct": 4.262509811327304,
+   "noise_pct": 22.612838488819065,
    "n": 796,
-   "start": "2025-10-30",
-   "end": "2026-11-26",
-   "p_value": 0.009950248756218905,
-   "start_lo": "2025-06-07",
-   "start_hi": "2026-05-16",
-   "end_lo": "2026-09-13",
-   "end_hi": "2026-11-30",
-   "step_lo_pct": -7.580909449513769,
-   "step_hi_pct": -4.294782025597093,
+   "start": "2023-05-14",
+   "end": "2023-10-09",
+   "p_value": 0.004975124378109453,
+   "start_lo": "2022-05-18",
+   "start_hi": "2023-05-29",
+   "end_lo": "2023-08-23",
+   "end_hi": "2024-06-10",
+   "step_lo_pct": 22.679131951224317,
+   "step_hi_pct": 53.8081881462267,
    "attribution": {
     "culprit": null,
     "confirmed": false,
     "support": {
-     "USGS-01553500": 0.0,
-     "USGS-01553025": 0.0
+     "USGS-01116500": null,
+     "USGS-01115500": null,
+     "USGS-01116000": null
     },
-    "not_ruled_out": [],
+    "not_ruled_out": [
+     "USGS-01116500",
+     "USGS-01115500",
+     "USGS-01116000"
+    ],
     "evidence": {
-     "USGS-01553500": [
-      {
-       "reach": "USGS-01554000<USGS-01540500+USGS-01553500+USGS-01553850",
-       "role": "up",
-       "shift_pct": 1.0,
-       "sign": -1.0
-      }
-     ],
-     "USGS-01553025": [
-      {
-       "reach": "USGS-01553025<USGS-01551500+USGS-01552000+USGS-01552500",
-       "role": "down",
-       "shift_pct": -2.6,
-       "sign": 1.0
-      }
-     ]
+     "USGS-01116500": [],
+     "USGS-01115500": [],
+     "USGS-01116000": []
     }
    },
-   "down_name": "West Branch Susquehanna River at Lewisburg, PA",
+   "down_name": "PAWTUXET RIVER AT CRANSTON, RI",
    "up_names": [
-    "West Branch Susquehanna River at Allenwood, PA"
+    "NORTH BRANCH PAWTUXET RIVER AT FISKEVILLE, RI",
+    "SOUTH BRANCH PAWTUXET RIVER AT WASHINGTON, RI"
    ]
   },
   {
-   "down": "USGS-01513500",
+   "down": "USGS-04240010",
    "up": [
-    "USGS-01503000",
-    "USGS-01512500"
+    "USGS-04239000"
    ],
-   "cover": 0.9426541486932251,
-   "key": "USGS-01513500<USGS-01503000+USGS-01512500",
-   "step_pct": 5.678190249075741,
-   "days_inside": 120,
-   "noise_pct": 4.549424509737434,
-   "n": 817,
-   "start": "2022-04-14",
-   "end": "2022-11-24",
+   "cover": 0.8045454545454546,
+   "areas": {
+    "USGS-04240010": 110.0,
+    "USGS-04239000": 88.5
+   },
+   "key": "USGS-04240010<USGS-04239000",
+   "step_pct": -33.71948721599586,
+   "days_inside": 129,
+   "noise_pct": 16.16325425729402,
+   "n": 804,
+   "start": "2026-04-12",
+   "end": "2026-08-18",
    "p_value": 0.009950248756218905,
-   "start_lo": "2022-04-01",
-   "start_hi": "2022-04-28",
-   "end_lo": "2022-11-15",
-   "end_hi": "2023-07-02",
-   "step_lo_pct": 3.4751542696472764,
-   "step_hi_pct": 8.081577568642022,
+   "start_lo": "2025-08-27",
+   "start_hi": "2026-04-23",
+   "end_lo": "2026-07-30",
+   "end_hi": "2026-11-30",
+   "step_lo_pct": -45.34293490509536,
+   "step_hi_pct": -22.42001522895824,
    "attribution": {
     "culprit": null,
     "confirmed": false,
     "support": {
-     "USGS-01513500": 0.0,
-     "USGS-01503000": 0.0,
-     "USGS-01512500": null
+     "USGS-04240010": null,
+     "USGS-04239000": null
     },
     "not_ruled_out": [
-     "USGS-01512500"
+     "USGS-04240010",
+     "USGS-04239000"
     ],
     "evidence": {
-     "USGS-01513500": [
+     "USGS-04240010": [
       {
-       "reach": "USGS-01513831<USGS-01513500+USGS-01513550",
+       "reach": "USGS-04247055<USGS-04237496+USGS-04240010+USGS-04247000",
        "role": "up",
-       "shift_pct": -0.4,
-       "sign": -1.0
+       "shift_pct": -1.3,
+       "expected_pct": 0.8
       }
      ],
-     "USGS-01503000": [
-      {
-       "reach": "USGS-01503000<USGS-01502731",
-       "role": "down",
-       "shift_pct": 1.6,
-       "sign": 1.0
-      }
-     ],
-     "USGS-01512500": []
+     "USGS-04239000": []
     }
    },
-   "down_name": "SUSQUEHANNA RIVER AT VESTAL NY",
+   "down_name": "ONONDAGA CREEK AT SPENCER STREET, SYRACUSE NY",
    "up_names": [
-    "SUSQUEHANNA RIVER AT CONKLIN NY",
-    "CHENANGO RIVER NEAR CHENANGO FORKS NY"
+    "ONONDAGA CREEK AT DORWIN AVENUE, SYRACUSE NY"
    ]
   }
  ],
@@ -645,7 +121,7 @@
     "USGS-01351200",
     "USGS-01351298"
    ],
-   "step_pct": -6.81,
+   "step_pct": -6.8,
    "days_inside": 131,
    "start": "2023-08-14",
    "end": "2024-04-29"
@@ -695,7 +171,7 @@
    "up": [
     "USGS-01354083"
    ],
-   "step_pct": 13.52,
+   "step_pct": 13.5,
    "days_inside": 487,
    "start": "2022-09-19",
    "end": "2025-07-06"
@@ -734,7 +210,7 @@
     "USGS-01544000",
     "USGS-01545000"
    ],
-   "step_pct": -11.57,
+   "step_pct": -11.56,
    "days_inside": 130,
    "start": "2026-06-21",
    "end": "2026-11-27"
@@ -760,7 +236,7 @@
     "USGS-01425000",
     "USGS-01425805"
    ],
-   "step_pct": 11.36,
+   "step_pct": 11.34,
    "days_inside": 120,
    "start": "2023-07-02",
    "end": "2024-04-15"
@@ -772,7 +248,7 @@
     "USGS-01115500",
     "USGS-01116000"
    ],
-   "step_pct": 38.76,
+   "step_pct": 38.78,
    "days_inside": 120,
    "start": "2023-05-14",
    "end": "2023-10-09"
@@ -795,8 +271,8 @@
    "up": [
     "USGS-01530332"
    ],
-   "step_pct": -6.64,
-   "days_inside": 419,
+   "step_pct": -6.62,
+   "days_inside": 418,
    "start": "2023-09-18",
    "end": "2026-05-11"
   },
@@ -808,7 +284,7 @@
     "USGS-01514000",
     "USGS-01514850"
    ],
-   "step_pct": 4.84,
+   "step_pct": 4.92,
    "days_inside": 677,
    "start": "2022-05-07",
    "end": "2026-06-06"
@@ -845,7 +321,7 @@
     "USGS-04229500",
     "USGS-04230500"
    ],
-   "step_pct": -4.12,
+   "step_pct": -4.11,
    "days_inside": 192,
    "start": "2025-04-01",
    "end": "2026-05-17"
@@ -858,7 +334,7 @@
     "USGS-01531000",
     "USGS-01531325"
    ],
-   "step_pct": -8.08,
+   "step_pct": -8.07,
    "days_inside": 121,
    "start": "2025-11-26",
    "end": "2026-09-04"
@@ -888,7 +364,7 @@
     "USGS-01443900",
     "USGS-01446000"
    ],
-   "step_pct": -4.92,
+   "step_pct": -4.91,
    "days_inside": 120,
    "start": "2022-06-08",
    "end": "2023-04-10"
@@ -904,7 +380,7 @@
     "USGS-01346000"
    ],
    "step_pct": 6.59,
-   "days_inside": 700,
+   "days_inside": 699,
    "start": "2022-04-07",
    "end": "2026-04-04"
   },
@@ -926,8 +402,8 @@
    "up": [
     "USGS-01374505"
    ],
-   "step_pct": -93.04,
-   "days_inside": 127,
+   "step_pct": -93.99,
+   "days_inside": 126,
    "start": "2024-08-12",
    "end": "2025-06-13"
   },
@@ -937,7 +413,7 @@
    "up": [
     "USGS-01541200"
    ],
-   "step_pct": 12.67,
+   "step_pct": 12.65,
    "days_inside": 127,
    "start": "2024-08-03",
    "end": "2025-06-12"
@@ -962,7 +438,7 @@
     "USGS-03106000",
     "USGS-03106500"
    ],
-   "step_pct": 3.43,
+   "step_pct": 3.42,
    "days_inside": 129,
    "start": "2025-07-17",
    "end": "2026-06-10"
@@ -973,7 +449,7 @@
    "up": [
     "USGS-04266500"
    ],
-   "step_pct": -24.29,
+   "step_pct": -24.37,
    "days_inside": 122,
    "start": "2022-10-12",
    "end": "2023-07-02"
@@ -987,7 +463,7 @@
     "USGS-01473000",
     "USGS-01473169"
    ],
-   "step_pct": -10.91,
+   "step_pct": -10.93,
    "days_inside": 120,
    "start": "2025-04-25",
    "end": "2025-09-25"
@@ -1010,7 +486,7 @@
     "USGS-01335754",
     "USGS-01357500"
    ],
-   "step_pct": 12.58,
+   "step_pct": 12.61,
    "days_inside": 120,
    "start": "2023-07-20",
    "end": "2023-11-28"
@@ -1033,7 +509,7 @@
    "up": [
     "USGS-04267500"
    ],
-   "step_pct": -8.28,
+   "step_pct": -8.22,
    "days_inside": 138,
    "start": "2024-09-13",
    "end": "2025-08-28"
@@ -1056,7 +532,7 @@
    "up": [
     "USGS-01350212"
    ],
-   "step_pct": 14.03,
+   "step_pct": 14.06,
    "days_inside": 120,
    "start": "2022-05-06",
    "end": "2022-11-26"
@@ -1084,7 +560,7 @@
     "USGS-010965852",
     "USGS-01099500"
    ],
-   "step_pct": -3.6,
+   "step_pct": -3.59,
    "days_inside": 326,
    "start": "2024-06-07",
    "end": "2026-08-01"
@@ -1095,7 +571,7 @@
    "up": [
     "USGS-04247055"
    ],
-   "step_pct": 8.51,
+   "step_pct": 8.5,
    "days_inside": 144,
    "start": "2023-06-14",
    "end": "2024-06-13"
@@ -1125,7 +601,7 @@
     "USGS-01574000",
     "USGS-01575598"
    ],
-   "step_pct": -2.08,
+   "step_pct": -2.07,
    "days_inside": 246,
    "start": "2023-08-07",
    "end": "2025-05-09"
@@ -1136,8 +612,8 @@
    "up": [
     "USGS-01505810"
    ],
-   "step_pct": -20.88,
-   "days_inside": 476,
+   "step_pct": -20.9,
+   "days_inside": 475,
    "start": "2022-04-01",
    "end": "2024-07-19"
   },
@@ -1183,7 +659,7 @@
     "USGS-01169000",
     "USGS-01169900"
    ],
-   "step_pct": -4.93,
+   "step_pct": -4.92,
    "days_inside": 598,
    "start": "2022-06-25",
    "end": "2026-04-05"
@@ -1230,7 +706,7 @@
     "USGS-01563500",
     "USGS-01564512"
    ],
-   "step_pct": 7.2,
+   "step_pct": 7.17,
    "days_inside": 191,
    "start": "2025-11-29",
    "end": "2026-10-21"
@@ -1242,10 +718,10 @@
     "USGS-01381900",
     "USGS-01388500"
    ],
-   "step_pct": -23.3,
-   "days_inside": 120,
-   "start": "2022-05-02",
-   "end": "2023-04-02"
+   "step_pct": 16.25,
+   "days_inside": 461,
+   "start": "2023-04-01",
+   "end": "2025-11-29"
   },
   {
    "key": "USGS-01387420<USGS-01387400",
@@ -1253,8 +729,8 @@
    "up": [
     "USGS-01387400"
    ],
-   "step_pct": -7.98,
-   "days_inside": 226,
+   "step_pct": -7.94,
+   "days_inside": 225,
    "start": "2025-06-25",
    "end": "2026-11-25"
   },
@@ -1265,7 +741,7 @@
     "USGS-01046500",
     "USGS-01047000"
    ],
-   "step_pct": -4.41,
+   "step_pct": -4.4,
    "days_inside": 120,
    "start": "2024-06-07",
    "end": "2024-11-26"
@@ -1312,8 +788,8 @@
    "up": [
     "USGS-01387500"
    ],
-   "step_pct": 8.0,
-   "days_inside": 191,
+   "step_pct": 8.08,
+   "days_inside": 190,
    "start": "2022-05-27",
    "end": "2023-08-28"
   },
@@ -1339,7 +815,7 @@
    ],
    "step_pct": -3.05,
    "days_inside": 120,
-   "start": "2022-05-24",
+   "start": "2022-05-23",
    "end": "2023-05-02"
   },
   {
@@ -1349,7 +825,7 @@
     "USGS-01350355",
     "USGS-01350480"
    ],
-   "step_pct": 20.11,
+   "step_pct": 20.14,
    "days_inside": 120,
    "start": "2024-04-16",
    "end": "2025-05-03"
@@ -1361,7 +837,7 @@
     "USGS-01526500",
     "USGS-01529500"
    ],
-   "step_pct": 11.47,
+   "step_pct": 11.45,
    "days_inside": 166,
    "start": "2022-06-24",
    "end": "2023-10-03"
@@ -1373,7 +849,7 @@
     "USGS-01531500",
     "USGS-01532000"
    ],
-   "step_pct": 8.09,
+   "step_pct": 8.08,
    "days_inside": 230,
    "start": "2023-08-09",
    "end": "2024-08-16"
@@ -1399,7 +875,7 @@
     "USGS-01199050",
     "USGS-01200000"
    ],
-   "step_pct": -5.72,
+   "step_pct": -5.71,
    "days_inside": 171,
    "start": "2022-07-14",
    "end": "2023-07-20"
@@ -1411,10 +887,10 @@
     "USGS-01545500",
     "USGS-01545600"
    ],
-   "step_pct": -3.4,
-   "days_inside": 120,
-   "start": "2023-07-21",
-   "end": "2024-05-19"
+   "step_pct": -3.26,
+   "days_inside": 133,
+   "start": "2023-06-28",
+   "end": "2024-05-13"
   },
   {
    "key": "USGS-01480015<USGS-01480000",
@@ -1456,8 +932,8 @@
     "USGS-01549760",
     "USGS-01550000"
    ],
-   "step_pct": -4.39,
-   "days_inside": 396,
+   "step_pct": -4.33,
+   "days_inside": 399,
    "start": "2023-11-17",
    "end": "2026-07-21"
   },
@@ -1467,7 +943,7 @@
    "up": [
     "USGS-03082500"
    ],
-   "step_pct": 10.02,
+   "step_pct": 10.01,
    "days_inside": 120,
    "start": "2026-07-03",
    "end": "2026-11-13"
@@ -1478,8 +954,8 @@
    "up": [
     "USGS-01365500"
    ],
-   "step_pct": -88.58,
-   "days_inside": 139,
+   "step_pct": -88.8,
+   "days_inside": 138,
    "start": "2024-11-21",
    "end": "2025-11-16"
   },
@@ -1492,7 +968,7 @@
     "USGS-01078000",
     "USGS-01081000"
    ],
-   "step_pct": 5.54,
+   "step_pct": 5.57,
    "days_inside": 200,
    "start": "2023-05-04",
    "end": "2024-04-09"
@@ -1503,8 +979,8 @@
    "up": [
     "USGS-01112500"
    ],
-   "step_pct": -5.79,
-   "days_inside": 647,
+   "step_pct": -5.81,
+   "days_inside": 646,
    "start": "2022-09-11",
    "end": "2026-09-30"
   },
@@ -1525,9 +1001,9 @@
    "up": [
     "USGS-01389010"
    ],
-   "step_pct": -18.76,
-   "days_inside": 132,
-   "start": "2025-06-22",
+   "step_pct": -17.12,
+   "days_inside": 140,
+   "start": "2025-06-21",
    "end": "2026-07-19"
   },
   {
@@ -1560,7 +1036,7 @@
     "USGS-01175500",
     "USGS-01176000"
    ],
-   "step_pct": -11.16,
+   "step_pct": -10.77,
    "days_inside": 126,
    "start": "2023-09-28",
    "end": "2024-06-01"
@@ -1575,7 +1051,7 @@
     "USGS-01161000"
    ],
    "step_pct": 6.77,
-   "days_inside": 492,
+   "days_inside": 491,
    "start": "2023-05-06",
    "end": "2026-11-29"
   },
@@ -1587,7 +1063,7 @@
     "USGS-01470761",
     "USGS-01471000"
    ],
-   "step_pct": 3.98,
+   "step_pct": 3.99,
    "days_inside": 263,
    "start": "2024-08-11",
    "end": "2026-09-08"
@@ -1598,10 +1074,10 @@
    "up": [
     "USGS-01354500"
    ],
-   "step_pct": -7.07,
-   "days_inside": 120,
-   "start": "2024-05-08",
-   "end": "2024-11-02"
+   "step_pct": -6.52,
+   "days_inside": 598,
+   "start": "2022-05-09",
+   "end": "2025-07-18"
   },
   {
    "key": "USGS-01104200<USGS-01103500",
@@ -1609,7 +1085,7 @@
    "up": [
     "USGS-01103500"
    ],
-   "step_pct": -17.59,
+   "step_pct": -17.65,
    "days_inside": 120,
    "start": "2026-04-16",
    "end": "2026-11-21"
@@ -1635,9 +1111,9 @@
     "USGS-01573000",
     "USGS-01573160"
    ],
-   "step_pct": -10.07,
+   "step_pct": -9.86,
    "days_inside": 120,
-   "start": "2025-06-25",
+   "start": "2025-06-24",
    "end": "2026-04-10"
   },
   {
@@ -1647,7 +1123,7 @@
     "USGS-01318500",
     "USGS-01325000"
    ],
-   "step_pct": -5.77,
+   "step_pct": -5.76,
    "days_inside": 253,
    "start": "2023-04-06",
    "end": "2024-05-08"
@@ -1673,7 +1149,7 @@
     "USGS-01451650",
     "USGS-01452000"
    ],
-   "step_pct": -10.66,
+   "step_pct": -10.67,
    "days_inside": 211,
    "start": "2023-08-29",
    "end": "2024-08-10"
@@ -1685,7 +1161,7 @@
     "USGS-01518000",
     "USGS-01518420"
    ],
-   "step_pct": -8.57,
+   "step_pct": -8.55,
    "days_inside": 123,
    "start": "2023-11-09",
    "end": "2024-07-10"
@@ -1696,7 +1172,7 @@
    "up": [
     "USGS-01502731"
    ],
-   "step_pct": 14.34,
+   "step_pct": 14.35,
    "days_inside": 120,
    "start": "2023-07-19",
    "end": "2023-11-15"
@@ -1718,10 +1194,10 @@
    "up": [
     "USGS-03029500"
    ],
-   "step_pct": -9.13,
-   "days_inside": 126,
-   "start": "2022-04-25",
-   "end": "2022-11-20"
+   "step_pct": 7.47,
+   "days_inside": 203,
+   "start": "2023-06-17",
+   "end": "2024-08-08"
   },
   {
    "key": "USGS-01437500<USGS-01436690+USGS-01437349",
@@ -1730,7 +1206,7 @@
     "USGS-01436690",
     "USGS-01437349"
    ],
-   "step_pct": -15.97,
+   "step_pct": -16.04,
    "days_inside": 120,
    "start": "2024-06-05",
    "end": "2024-11-29"
@@ -1756,7 +1232,7 @@
     "USGS-01170000",
     "USGS-01170100"
    ],
-   "step_pct": 11.68,
+   "step_pct": 11.69,
    "days_inside": 380,
    "start": "2022-11-29",
    "end": "2024-11-27"
@@ -1769,7 +1245,7 @@
     "USGS-04240010",
     "USGS-04247000"
    ],
-   "step_pct": -10.25,
+   "step_pct": -10.23,
    "days_inside": 169,
    "start": "2023-06-14",
    "end": "2024-06-23"
@@ -1810,7 +1286,7 @@
     "USGS-01349527",
     "USGS-01351500"
    ],
-   "step_pct": 9.74,
+   "step_pct": 9.75,
    "days_inside": 204,
    "start": "2023-10-13",
    "end": "2025-05-04"
@@ -1823,8 +1299,8 @@
     "USGS-01177000",
     "USGS-01183500"
    ],
-   "step_pct": 3.75,
-   "days_inside": 216,
+   "step_pct": 3.74,
+   "days_inside": 215,
    "start": "2024-06-24",
    "end": "2025-11-30"
   },
@@ -1869,7 +1345,7 @@
    "up": [
     "USGS-01119382"
    ],
-   "step_pct": 5.71,
+   "step_pct": 5.74,
    "days_inside": 619,
    "start": "2022-09-05",
    "end": "2026-04-09"
@@ -1894,7 +1370,7 @@
     "USGS-01349000",
     "USGS-01349150"
    ],
-   "step_pct": -10.28,
+   "step_pct": -10.25,
    "days_inside": 154,
    "start": "2024-05-12",
    "end": "2025-05-05"
@@ -1917,8 +1393,8 @@
     "USGS-01451500",
     "USGS-01451630"
    ],
-   "step_pct": 9.61,
-   "days_inside": 577,
+   "step_pct": 9.62,
+   "days_inside": 576,
    "start": "2022-08-21",
    "end": "2025-07-04"
   },
@@ -1929,7 +1405,7 @@
     "USGS-01423000",
     "USGS-0142400103"
    ],
-   "step_pct": 38.55,
+   "step_pct": 38.52,
    "days_inside": 194,
    "start": "2025-05-08",
    "end": "2026-10-11"
@@ -1954,7 +1430,7 @@
    "up": [
     "USGS-01432055"
    ],
-   "step_pct": 9.52,
+   "step_pct": 9.5,
    "days_inside": 120,
    "start": "2026-04-01",
    "end": "2026-09-03"
@@ -1965,10 +1441,10 @@
    "up": [
     "USGS-03081500"
    ],
-   "step_pct": 10.55,
+   "step_pct": 10.52,
    "days_inside": 120,
    "start": "2025-11-26",
-   "end": "2026-08-28"
+   "end": "2026-08-29"
   },
   {
    "key": "USGS-01463500<USGS-01457000+USGS-01457500+USGS-01459500",
@@ -1978,8 +1454,8 @@
     "USGS-01457500",
     "USGS-01459500"
    ],
-   "step_pct": 3.92,
-   "days_inside": 282,
+   "step_pct": 3.95,
+   "days_inside": 281,
    "start": "2022-04-29",
    "end": "2025-04-25"
   },
@@ -1989,7 +1465,7 @@
    "up": [
     "USGS-01160350"
    ],
-   "step_pct": -7.34,
+   "step_pct": -7.33,
    "days_inside": 139,
    "start": "2025-10-30",
    "end": "2026-08-08"
@@ -2002,8 +1478,8 @@
     "USGS-01565000",
     "USGS-01566000"
    ],
-   "step_pct": 9.45,
-   "days_inside": 219,
+   "step_pct": 9.36,
+   "days_inside": 218,
    "start": "2023-07-06",
    "end": "2024-10-11"
   },
@@ -2036,7 +1512,7 @@
    "up": [
     "USGS-01467042"
    ],
-   "step_pct": 10.55,
+   "step_pct": 10.44,
    "days_inside": 120,
    "start": "2023-11-26",
    "end": "2025-04-03"
@@ -2060,8 +1536,8 @@
    "up": [
     "USGS-01124000"
    ],
-   "step_pct": 11.02,
-   "days_inside": 627,
+   "step_pct": 10.99,
+   "days_inside": 626,
    "start": "2022-10-08",
    "end": "2026-05-31"
   },
@@ -2096,10 +1572,10 @@
     "USGS-01428500",
     "USGS-01432110"
    ],
-   "step_pct": 2.43,
-   "days_inside": 245,
-   "start": "2023-07-09",
-   "end": "2025-07-07"
+   "step_pct": -2.54,
+   "days_inside": 204,
+   "start": "2025-07-23",
+   "end": "2026-11-28"
   },
   {
    "key": "USGS-01427207<USGS-01417500+USGS-01420500+USGS-01426500+USGS-01427195",
@@ -2122,8 +1598,8 @@
     "USGS-01122500",
     "USGS-01123000"
    ],
-   "step_pct": -11.62,
-   "days_inside": 366,
+   "step_pct": -11.63,
+   "days_inside": 365,
    "start": "2024-04-01",
    "end": "2026-07-10"
   },
@@ -2135,7 +1611,7 @@
     "USGS-03015500"
    ],
    "step_pct": -2.63,
-   "days_inside": 182,
+   "days_inside": 181,
    "start": "2022-10-13",
    "end": "2023-11-30"
   },
@@ -2163,8 +1639,8 @@
     "USGS-01362487",
     "USGS-01362497"
    ],
-   "step_pct": -24.1,
-   "days_inside": 626,
+   "step_pct": -24.04,
+   "days_inside": 625,
    "start": "2022-11-11",
    "end": "2026-10-03"
   },
@@ -2175,7 +1651,7 @@
     "USGS-01536500",
     "USGS-01538000"
    ],
-   "step_pct": 5.65,
+   "step_pct": 5.64,
    "days_inside": 323,
    "start": "2022-04-26",
    "end": "2023-11-15"
@@ -2193,363 +1669,363 @@
   }
  ],
  "names": {
-  "USGS-01122500": "SHETUCKET RIVER NEAR WILLIMANTIC, CT",
-  "USGS-01199000": "HOUSATONIC RIVER AT FALLS VILLAGE, CT",
-  "USGS-01327750": "HUDSON RIVER AT FORT EDWARD NY",
-  "USGS-01440000": "Flat Brook near Flatbrookville NJ",
-  "USGS-01388500": "Pompton River at Pompton Plains NJ",
-  "USGS-01042500": "Kennebec River at The Forks, Maine",
-  "USGS-03085213": "Sawmill Run at Duquesne Heights nr Pittsburgh, PA",
-  "USGS-01010500": "St. John River at Dickey, Maine",
-  "USGS-01354083": "MOHAWK RIVER AT AMSTERDAM NY",
-  "USGS-01446775": "Bushkill Creek ab Rt 33 bridge at Tatamy, PA",
-  "USGS-01573710": "Conewago Creek near Falmouth, PA",
-  "USGS-01119500": "WILLIMANTIC RIVER NEAR COVENTRY, CT",
-  "USGS-03025500": "Allegheny River at Franklin, PA",
-  "USGS-01342743": "FULMER CREEK NEAR MOHAWK NY",
-  "USGS-01117468": "BEAVER RIVER NEAR USQUEPAUG, RI",
-  "USGS-04247055": "OSWEGO RIVER NEAR PHOENIX NY",
-  "USGS-01117430": "Pawcatuck River at Kenyon, RI",
-  "USGS-01325000": "SACANDAGA RIVER AT STEWARTS BRIDGE NR HADLEY NY",
-  "USGS-03083500": "Youghiogheny River at Sutersville, PA",
-  "USGS-01175500": "SWIFT RIVER AT WEST WARE, MA",
-  "USGS-01170500": "CONNECTICUT RIVER AT MONTAGUE CITY, MA",
-  "USGS-01124151": "QUINEBAUG RIVER AT WEST THOMPSON, CT",
-  "USGS-01545600": "Young Womans Creek near Renovo, PA",
-  "USGS-04268000": "RAQUETTE RIVER AT RAYMONDVILLE NY",
-  "USGS-01168500": "DEERFIELD RIVER AT CHARLEMONT, MA",
-  "USGS-01081500": "MERRIMACK RIVER AT FRANKLIN JUNCTION, NH",
-  "USGS-01425805": "OQUAGA CREEK AT MCCLURE NY",
-  "USGS-01081000": "WINNIPESAUKEE RIVER AT TILTON, NH",
-  "USGS-03081500": "Youghiogheny River at Ohiopyle, PA",
-  "USGS-01545500": "West Branch Susquehanna River at Renovo, PA",
-  "USGS-01044550": "Spencer Stream near Grand Falls, Maine",
-  "USGS-01046000": "Austin Stream at Bingham, Maine",
-  "USGS-01389500": "Passaic River at Little Falls NJ",
-  "USGS-01451000": "Lehigh River at Walnutport, PA",
-  "USGS-01430000": "Lackawaxen River near Honesdale, PA",
-  "USGS-01429000": "West Branch Lackawaxen River at Prompton, PA",
-  "USGS-01481500": "BRANDYWINE CREEK AT WILMINGTON, DE",
-  "USGS-01438500": "Delaware River at Montague NJ",
-  "USGS-01306500": "CONNETQUOT RIVER NEAR OAKDALE NY",
-  "USGS-01463500": "Delaware River at Trenton NJ",
-  "USGS-01570000": "Conodoguinet Creek near Hogestown, PA",
-  "USGS-01155500": "WEST RIVER AT JAMAICA, VT",
-  "USGS-01351500": "SCHOHARIE CREEK AT BURTONSVILLE NY",
-  "USGS-01518700": "Tioga River at Tioga Junction, PA",
-  "USGS-01335754": "HUDSON RIVER ABOVE LOCK 1 NEAR WATERFORD NY",
-  "USGS-01541303": "West Branch Susquehanna River at Hyde, PA",
-  "USGS-01427207": "DELAWARE RIVER AT LORDVILLE NY",
-  "USGS-01347000": "MOHAWK RIVER NEAR LITTLE FALLS NY",
-  "USGS-01542500": "WB Susquehanna River at Karthaus, PA",
-  "USGS-01515000": "SUSQUEHANNA RIVER NEAR WAVERLY NY",
-  "USGS-01350035": "BEAR KILL NEAR PRATTSVILLE NY",
-  "USGS-03029500": "Clarion River at Cooksburg, PA",
-  "USGS-01362370": "STONY CLOVE CREEK BLW OX CLOVE AT CHICHESTER NY",
-  "USGS-01471510": "Schuylkill River at Reading, PA",
-  "USGS-01417000": "EAST BRANCH DELAWARE RIVER AT DOWNSVILLE NY",
-  "USGS-01131500": "CONNECTICUT RIVER NEAR DALTON, NH",
-  "USGS-03107500": "Beaver River at Beaver Falls, PA",
-  "USGS-01548005": "Bald Eagle Creek near Beech Creek Station, PA",
-  "USGS-03015500": "Brokenstraw Creek at Youngsville, PA",
-  "USGS-03082500": "Youghiogheny River at Connellsville, PA",
-  "USGS-03041500": "Conemaugh River at Seward, PA",
-  "USGS-01428000": "TENMILE RIVER AT TUSTEN NY",
   "USGS-03106000": "Connoquenessing Creek near Zelienople, PA",
-  "USGS-01470755": "Maiden Creek near Virginville, PA",
-  "USGS-01570500": "Susquehanna River at Harrisburg, PA",
-  "USGS-04249000": "OSWEGO RIVER AT LOCK 7, OSWEGO NY",
-  "USGS-03085500": "Chartiers Creek at Carnegie, PA",
-  "USGS-01014000": "St. John River below Fish R, nr Fort Kent, Maine",
-  "USGS-04239000": "ONONDAGA CREEK AT DORWIN AVENUE, SYRACUSE NY",
-  "USGS-01502500": "UNADILLA RIVER AT ROCKDALE NY",
-  "USGS-01434498": "WEST BRANCH NEVERSINK RIVER AT CLARYVILLE NY",
-  "USGS-01551500": "WB Susquehanna River at Williamsport, PA",
-  "USGS-01473500": "Schuylkill River at Norristown, PA",
-  "USGS-01533400": "Susquehanna River at Meshoppen, PA",
-  "USGS-01166500": "MILLERS RIVER AT ERVING, MA",
-  "USGS-01153000": "BLACK RIVER AT NORTH SPRINGFIELD, VT",
-  "USGS-01473169": "Valley Creek at PA Turnpike Br near Valley Forge",
-  "USGS-01349527": "MOHAWK R ABOVE STATE HIGHWAY 30A AT FONDA NY",
-  "USGS-01077400": "COCKERMOUTH RIVER BELOW HARDY BROOK, AT GROTON, NH",
-  "USGS-01464750": "Neshaminy Creek near Rushland, PA",
-  "USGS-01480617": "West Branch Brandywine Creek at Modena, PA",
-  "USGS-03072655": "Monongahela River near Masontown, PA",
-  "USGS-04230500": "OATKA CREEK AT GARBUTT NY",
-  "USGS-01139000": "WELLS RIVER AT WELLS RIVER, VT",
-  "USGS-01434000": "DELAWARE RIVER AT PORT JERVIS NY",
-  "USGS-01374505": "EAST BRANCH CROTON RIVER AT BREWSTER NY",
-  "USGS-01104200": "CHARLES RIVER AT WELLESLEY, MA",
-  "USGS-01153550": "WILLIAMS RIVER NEAR ROCKINGHAM VT",
-  "USGS-01054000": "Androscoggin River near Gorham, NH",
-  "USGS-01451500": "Little Lehigh Creek near Allentown, PA",
-  "USGS-01054114": "Peabody River at Gorham, New Hampshire",
-  "USGS-01472157": "French Creek near Phoenixville, PA",
-  "USGS-01152500": "SUGAR RIVER AT WEST CLAREMONT, NH",
-  "USGS-01349000": "OTSQUAGO CREEK AT FORT PLAIN NY",
-  "USGS-01112500": "BLACKSTONE RIVER AT WOONSOCKET, RI",
-  "USGS-01365550": "CHESTNUT CREEK AT MOUTH AT GRAHAMSVILLE NY",
-  "USGS-01529500": "COHOCTON RIVER NEAR CAMPBELL NY",
-  "USGS-01526500": "TIOGA RIVER NEAR ERWINS NY",
-  "USGS-01571500": "Yellow Breeches Creek near Camp Hill, PA",
-  "USGS-01457000": "Musconetcong River near Bloomsbury NJ",
-  "USGS-01439500": "Bush Kill at Shoemakers, PA",
-  "USGS-01434017": "EAST BRANCH NEVERSINK RIVER NEAR CLARYVILLE NY",
-  "USGS-01154950": "COLD RIVER AT HIGH STREET, AT ALSTEAD, NH",
-  "USGS-01525500": "CANISTEO RIVER AT WEST CAMERON NY",
-  "USGS-03024000": "French Creek at Utica, PA",
-  "USGS-01184000": "CONNECTICUT RIVER AT THOMPSONVILLE, CT",
-  "USGS-04227000": "CANASERAGA CREEK AT SHAKERS CROSSING NY",
-  "USGS-01536500": "Susquehanna River at Wilkes-Barre, PA",
-  "USGS-01525981": "TUSCARORA CREEK ABOVE SOUTH ADDISON NY",
-  "USGS-01519200": "Cowanesque River at Elkland, PA",
-  "USGS-01125490": "LITTLE RIVER AT HARRISVILLE, CT",
-  "USGS-01518420": "Crooked Cr bl Catlin Hollow at Middlebury Center",
-  "USGS-01432055": "Lackawaxen River near Baoba, PA",
-  "USGS-03041029": "Conemaugh River at Minersville, PA",
-  "USGS-01470761": "Maiden Creek at Berkley, PA",
-  "USGS-01053600": "Androscoggin River below Bog Brook at Cambridge NH",
-  "USGS-03031500": "Allegheny River at Parker, PA",
-  "USGS-01429500": "Dyberry Creek near Honesdale, PA",
-  "USGS-03105500": "Beaver River at Wampum, PA",
-  "USGS-010965852": "BEAVER BROOK AT NORTH PELHAM, NH",
-  "USGS-01137500": "AMMONOOSUC RIVER AT BETHLEHEM JUNCTION, NH",
-  "USGS-01389010": "Passaic River at I-80 at Singac NJ",
-  "USGS-03081000": "Youghiogheny River below Confluence, PA",
-  "USGS-01116000": "SOUTH BRANCH PAWTUXET RIVER AT WASHINGTON, RI",
-  "USGS-01573660": "Fishing Creek at Goldsboro, PA",
-  "USGS-01439590": "Little Bush Kill at Edgemere, PA",
-  "USGS-01170100": "GREEN RIVER NEAR COLRAIN, MA",
-  "USGS-01553025": "West Branch Susquehanna River at Allenwood, PA",
-  "USGS-01446000": "Beaver Brook near Belvidere NJ",
-  "USGS-01443500": "Paulins Kill at Blairstown NJ",
-  "USGS-01092000": "MERRIMACK R NR GOFFS FALLS, BELOW MANCHESTER, NH",
-  "USGS-01470500": "Schuylkill River at Berne, PA",
-  "USGS-01464984": "L Neshaminy Cr at Walton Road nr Jacksonville, PA",
-  "USGS-01169000": "NORTH RIVER AT SHATTUCKVILLE, MA",
-  "USGS-01078000": "SMITH RIVER NEAR BRISTOL, NH",
-  "USGS-01480000": "RED CLAY CREEK AT WOODDALE, DE",
-  "USGS-01567000": "Juniata River at Newport, PA",
-  "USGS-01513831": "SUSQUEHANNA RIVER AT OWEGO NY",
-  "USGS-01539000": "Fishing Creek near Bloomsburg, PA",
-  "USGS-01334500": "HOOSIC RIVER NEAR EAGLE BRIDGE NY",
-  "USGS-01113895": "BLACKSTONE R AT ROOSEVELT ST AT PAWTUCKET RI",
-  "USGS-03016000": "Allegheny River at West Hickory, PA",
-  "USGS-01437500": "NEVERSINK RIVER AT GODEFFROY NY",
-  "USGS-03023100": "French Creek at Meadville, PA",
-  "USGS-01111212": "BLACKSTONE RIVER, RT 122 BRIDGE NEAR UXBRIDGE, MA",
-  "USGS-01342682": "MOYER CREEK NEAR FRANKFORT NY",
-  "USGS-01547200": "Bald Eagle Creek bl Spring Creek at Milesburg, PA",
-  "USGS-03015310": "Allegheny River bl Conewango Creek at Warren, PA",
-  "USGS-01545800": "WB Susquehanna River at Lock Haven, PA",
-  "USGS-01576000": "Susquehanna River at Marietta, PA",
-  "USGS-01474500": "Schuylkill River at Philadelphia, PA",
-  "USGS-01427500": "CALLICOON CREEK AT CALLICOON NY",
-  "USGS-01564895": "Juniata River at Lewistown, PA",
-  "USGS-01346000": "WEST CANADA CREEK AT KAST BRIDGE NY",
-  "USGS-01566000": "Tuscarora Creek near Port Royal, PA",
-  "USGS-01513550": "Choconut Creek near Choconut, PA",
-  "USGS-01348000": "EAST CANADA CREEK AT EAST CREEK NY",
-  "USGS-01474000": "Wissahickon Creek at Mouth, Philadelphia, PA",
-  "USGS-01362500": "ESOPUS CREEK AT COLDBROOK NY",
-  "USGS-01538700": "Susquehanna River at Bloomsburg, PA",
-  "USGS-01387905": "Ramapo River at West Oakland Avenue at Oakland NJ",
-  "USGS-01350080": "MANOR KILL AT WEST CONESVILLE NEAR GILBOA NY",
-  "USGS-04266500": "RAQUETTE RIVER AT PIERCEFIELD NY",
-  "USGS-01574000": "West Conewago Creek near Manchester, PA",
-  "USGS-01171500": "MILL RIVER AT NORTHAMPTON, MA",
-  "USGS-01161000": "ASHUELOT RIVER AT HINSDALE, NH",
-  "USGS-01543500": "Sinnemahoning Creek at Sinnemahoning, PA",
-  "USGS-01170000": "DEERFIELD RIVER NEAR WEST DEERFIELD, MA",
-  "USGS-01555000": "Penns Creek at Penns Creek, PA",
-  "USGS-01362487": "BEAVER KILL AT MOUNT TREMPER NY",
-  "USGS-01420500": "BEAVER KILL AT COOKS FALLS NY",
-  "USGS-01442500": "Brodhead Creek at Minisink Hills, PA",
-  "USGS-01425000": "WEST BRANCH DELAWARE RIVER AT STILESVILLE NY",
-  "USGS-01378500": "Hackensack River at New Milford NJ",
-  "USGS-01571005": "Paxton Creek near Glenwood, PA",
-  "USGS-01100000": "MERRIMACK RIVER BL CONCORD RIVER AT LOWELL, MA",
-  "USGS-04267500": "RAQUETTE RIVER AT SOUTH COLTON NY",
-  "USGS-01545000": "Kettle Creek near Westport, PA",
-  "USGS-01161280": "CONNECTICUT RIVER NEAR NORTHFIELD, MA",
-  "USGS-01544000": "First Fork Sinnemahoning Cr near Sinnemahoning, PA",
-  "USGS-01103500": "CHARLES RIVER AT DOVER, MA",
-  "USGS-01552000": "Loyalsock Creek at Loyalsockville, PA",
-  "USGS-01503000": "SUSQUEHANNA RIVER AT CONKLIN NY",
-  "USGS-01467048": "Pennypack Cr at Lower Rhawn St Bdg, Phila., PA",
-  "USGS-01053500": "Androscoggin River at Errol, NH",
-  "USGS-01554000": "Susquehanna River at Sunbury, PA",
-  "USGS-01507000": "CHENANGO RIVER AT GREENE NY",
-  "USGS-01154500": "CONNECTICUT RIVER AT NORTH WALPOLE, NH",
-  "USGS-01350000": "SCHOHARIE CREEK AT PRATTSVILLE NY",
-  "USGS-01387500": "Ramapo River near Mahwah NJ",
-  "USGS-01531500": "Susquehanna River at Towanda, PA",
-  "USGS-03073000": "South Fork Tenmile Creek at Jefferson, PA",
-  "USGS-01119382": "WILLIMANTIC RIVER AT MERROW RD. NEAR MERROW, CT",
-  "USGS-01139800": "EAST ORANGE BRANCH AT EAST ORANGE, VT",
-  "USGS-01443900": "Yards Creek near Blairstown NJ",
-  "USGS-01043500": "Dead River near Dead River, Maine",
-  "USGS-01436690": "NEVERSINK RIVER AT BRIDGEVILLE NY",
-  "USGS-01351200": "FOX CREEK NEAR SCHOHARIE NY",
-  "USGS-01471000": "Tulpehocken Creek near Reading, PA",
-  "USGS-01520000": "Cowanesque River near Lawrenceville, PA",
-  "USGS-0136230002": "WOODLAND CREEK ABOVE MOUTH AT PHOENICIA NY",
-  "USGS-01532000": "Towanda Creek near Monroeton, PA",
-  "USGS-01541000": "West Branch Susquehanna River at Bower, PA",
-  "USGS-01144500": "CONNECTICUT RIVER AT WEST LEBANON, NH",
-  "USGS-01550000": "Lycoming Creek near Trout Run, PA",
-  "USGS-01111500": "BRANCH RIVER AT FORESTDALE, RI",
-  "USGS-01563500": "Juniata River at Mapleton Depot, PA",
-  "USGS-01377500": "Pascack Brook at Westwood NJ",
-  "USGS-01141500": "OMPOMPANOOSUC RIVER AT UNION VILLAGE, VT",
-  "USGS-01547950": "Beech Creek at Monument, PA",
-  "USGS-01306460": "CONNETQUOT BK NR CENTRAL ISLIP NY",
-  "USGS-01459500": "Tohickon Creek near Pipersville, PA",
-  "USGS-03049500": "Allegheny River at Natrona, PA",
-  "USGS-03085000": "Monongahela River at Braddock, PA",
-  "USGS-01200000": "TENMILE RIVER NEAR GAYLORDSVILLE, CT",
-  "USGS-01552500": "Muncy Creek near Sonestown, PA",
-  "USGS-01480015": "RED CLAY CREEK NEAR STANTON, DE",
-  "USGS-01381900": "Passaic River at Pine Brook NJ",
-  "USGS-01505810": "CHENANGO RIVER AT OXFORD NY",
-  "USGS-01349150": "CANAJOHARIE CREEK NEAR CANAJOHARIE NY",
-  "USGS-01540500": "Susquehanna River at Danville, PA",
-  "USGS-01096500": "NASHUA RIVER AT EAST PEPPERELL, MA",
-  "USGS-01452000": "Jordan Creek at Allentown, PA",
-  "USGS-01183500": "WESTFIELD RIVER NEAR WESTFIELD, MA",
-  "USGS-01160350": "ASHUELOT RIVER AT WEST SWANZEY, NH",
-  "USGS-04240010": "ONONDAGA CREEK AT SPENCER STREET, SYRACUSE NY",
-  "USGS-01437349": "BASHER KILL BLW BASHAKILL MARSH AT WESTBROOKVILLE",
-  "USGS-01173500": "WARE RIVER AT GIBBS CROSSING, MA",
-  "USGS-04223000": "GENESEE RIVER AT PORTAGEVILLE NY",
-  "USGS-01538000": "Wapwallopen Creek near Wapwallopen, PA",
-  "USGS-01575500": "Codorus Creek near York, PA",
-  "USGS-01500500": "SUSQUEHANNA RIVER AT UNADILLA NY",
-  "USGS-01531325": "Sugar Creek at West Burlington, PA",
-  "USGS-03106500": "Slippery Rock Creek at Wurtemburg, PA",
-  "USGS-01481000": "Brandywine Creek at Chadds Ford, PA",
-  "USGS-04247000": "ONEIDA RIVER NEAR EUCLID NY",
-  "USGS-01377000": "Hackensack River at Rivervale NJ",
-  "USGS-04237496": "SENECA RIVER NEAR BALDWINSVILLE NY",
-  "USGS-01357500": "MOHAWK RIVER AT COHOES NY",
-  "USGS-01428500": "DELAWARE R ABOVE LACKAWAXEN R NEAR BARRYVILLE NY",
-  "USGS-01451630": "Cedar Creek at Mouth near Allentown, PA",
-  "USGS-01512500": "CHENANGO RIVER NEAR CHENANGO FORKS NY",
-  "USGS-03086000": "Ohio River at Sewickley, PA",
-  "USGS-01471875": "Manatawny Creek near Spangsville, PA",
-  "USGS-01423000": "WEST BRANCH DELAWARE RIVER AT WALTON NY",
-  "USGS-01176000": "QUABOAG RIVER AT WEST BRIMFIELD, MA",
-  "USGS-01513500": "SUSQUEHANNA RIVER AT VESTAL NY",
   "USGS-01124000": "QUINEBAUG RIVER AT QUINEBAUG, CT",
-  "USGS-01054300": "Ellis River at South Andover, Maine",
-  "USGS-01054200": "Wild River at Gilead, Maine",
-  "USGS-01116500": "PAWTUXET RIVER AT CRANSTON, RI",
-  "USGS-01502731": "SUSQUEHANNA RIVER AT WINDSOR NY",
-  "USGS-01426500": "WEST BRANCH DELAWARE RIVER AT HALE EDDY NY",
-  "USGS-01435000": "NEVERSINK RIVER NEAR CLARYVILLE NY",
-  "USGS-01452500": "Monocacy Creek at Bethlehem, PA",
-  "USGS-01351298": "COBLESKILL CREEK AT S GRAND ST AT COBLESKILL NY",
-  "USGS-01531000": "CHEMUNG RIVER AT CHEMUNG NY",
-  "USGS-01564512": "Aughwick Creek near Shirleysburg, PA",
-  "USGS-01374531": "EAST BRANCH CROTON RIVER NEAR CROTON FALLS NY",
-  "USGS-01358000": "HUDSON RIVER AT GREEN ISLAND NY",
-  "USGS-01125100": "FRENCH RIVER AT NORTH GROSVENORDALE, CT",
-  "USGS-01387400": "RAMAPO RIVER AT RAMAPO NY",
-  "USGS-01171300": "FORT RIVER NEAR AMHERST, MA",
-  "USGS-01138500": "CONNECTICUT RIVER AT WELLS RIVER, VT",
-  "USGS-01568000": "Sherman Creek at Shermans Dale, PA",
-  "USGS-01432110": "Lackawaxen River at Rowland, PA",
-  "USGS-01350140": "MINE KILL NEAR NORTH BLENHEIM NY",
-  "USGS-01427195": "Equinunk Creek near Dillontown, PA",
-  "USGS-01362497": "LITTLE BEAVER KILL AT BEECHFORD NEAR MT TREMPER NY",
-  "USGS-01502632": "SUSQUEHANNA RIVER AT BAINBRIDGE NY",
-  "USGS-01573160": "Quittapahilla Creek near Bellegrove, PA",
-  "USGS-01473470": "Stony Creek at Sterigere Street at Norristown, PA",
-  "USGS-01575598": "Codorus Creek near Saginaw, PA",
-  "USGS-01514850": "Wappasening Creek near Windham Center, PA",
-  "USGS-04230650": "GENESEE R AT BALLANTYNE BRIDGE NEAR MORTIMER NY",
-  "USGS-01099500": "CONCORD R BELOW R MEADOW BROOK, AT LOWELL, MA",
-  "USGS-01330000": "GLOWEGEE CREEK AT WEST MILTON NY",
-  "USGS-01011000": "Allagash River near Allagash, Maine",
-  "USGS-01047000": "Carrabassett River near North Anson, Maine",
-  "USGS-01455290": "Pohatcong Crk at Creek Rd nr Carpentersville NJ",
-  "USGS-01047150": "Kennebec River near Madison, Maine",
-  "USGS-01573000": "Swatara Creek at Harper Tavern, PA",
-  "USGS-01451650": "Little Lehigh Creek at Tenth St. Br. at Allentown",
-  "USGS-01565000": "Kishacoquillas Creek at Reedsville, PA",
-  "USGS-01549760": "WB Susquehanna River at Jersey Shore, PA",
-  "USGS-01125500": "QUINEBAUG RIVER AT PUTNAM, CT",
-  "USGS-01467042": "Pennypack Creek at Pine Road, at Philadelphia, PA",
-  "USGS-01144000": "WHITE RIVER AT WEST HARTFORD, VT",
-  "USGS-01514000": "OWEGO CREEK NEAR OWEGO NY",
-  "USGS-01465200": "Neshaminy Creek near Penns Park, PA",
-  "USGS-01117500": "Pawcatuck River at Wood River Junction, RI",
-  "USGS-03084698": "Turtle Creek at Wilmerding, PA",
-  "USGS-01555500": "East Mahantango Creek near Dalmatia, PA",
-  "USGS-01329490": "BATTEN KILL BELOW MILL AT BATTENVILLE NY",
-  "USGS-01125000": "FRENCH RIVER AT WEBSTER, MA",
-  "USGS-01362200": "ESOPUS CREEK AT ALLABEN NY",
-  "USGS-01350120": "PLATTER KILL AT GILBOA NY",
-  "USGS-01342602": "MOHAWK RIVER NEAR UTICA NY",
-  "USGS-01172010": "CONNECTICUT R AT I-391 BRIDGE AT HOLYOKE, MA",
-  "USGS-01350500": "SCHOHARIE CREEK AT MIDDLEBURGH NY",
-  "USGS-01573560": "Swatara Creek near Hershey, PA",
-  "USGS-01135500": "PASSUMPSIC RIVER AT PASSUMPSIC, VT",
-  "USGS-01177000": "CHICOPEE RIVER AT INDIAN ORCHARD, MA",
-  "USGS-01199050": "SALMON CREEK AT LIME ROCK, CT",
-  "USGS-01318500": "HUDSON RIVER AT HADLEY NY",
-  "USGS-01076500": "PEMIGEWASSET RIVER AT PLYMOUTH, NH",
-  "USGS-01518000": "Tioga River at Tioga, PA",
-  "USGS-01387450": "Mahwah River near Suffern NY",
-  "USGS-01534000": "Tunkhannock Creek near Tunkhannock, PA",
-  "USGS-01453000": "Lehigh River at Bethlehem, PA",
-  "USGS-01350212": "SCHOHARIE CREEK NEAR NORTH BLENHEIM NY",
-  "USGS-01473000": "Perkiomen Creek at Graterford, PA",
-  "USGS-01123000": "LITTLE RIVER NEAR HANOVER, CT",
-  "USGS-01454700": "Lehigh River at Glendon, PA",
-  "USGS-01350180": "SCHOHARIE CREEK AT NORTH BLENHEIM NY",
+  "USGS-03082500": "Youghiogheny River at Connellsville, PA",
+  "USGS-01115500": "NORTH BRANCH PAWTUXET RIVER AT FISKEVILLE, RI",
+  "USGS-01306500": "CONNETQUOT RIVER NEAR OAKDALE NY",
+  "USGS-03083500": "Youghiogheny River at Sutersville, PA",
+  "USGS-01515000": "SUSQUEHANNA RIVER NEAR WAVERLY NY",
+  "USGS-01443500": "Paulins Kill at Blairstown NJ",
   "USGS-01350480": "LITTLE SCHOHARIE CREEK NEAR MIDDLEBURGH NY",
-  "USGS-04227500": "GENESEE RIVER NEAR MOUNT MORRIS NY",
-  "USGS-01013500": "Fish River near Fort Kent, Maine",
-  "USGS-01350101": "SCHOHARIE CREEK AT GILBOA NY",
-  "USGS-01530332": "CHEMUNG RIVER AT ELMIRA NY",
-  "USGS-01365500": "CHESTNUT CREEK AT GRAHAMSVILLE NY",
-  "USGS-01553850": "Chillisquaque Creek near Potts Grove, PA",
-  "USGS-01536000": "Lackawanna River at Old Forge, PA",
+  "USGS-01200000": "TENMILE RIVER NEAR GAYLORDSVILLE, CT",
+  "USGS-01116500": "PAWTUXET RIVER AT CRANSTON, RI",
+  "USGS-01539000": "Fishing Creek near Bloomsburg, PA",
+  "USGS-01173500": "WARE RIVER AT GIBBS CROSSING, MA",
+  "USGS-01342730": "STEELE CREEK AT ILION NY",
+  "USGS-01514850": "Wappasening Creek near Windham Center, PA",
+  "USGS-01141500": "OMPOMPANOOSUC RIVER AT UNION VILLAGE, VT",
+  "USGS-01183500": "WESTFIELD RIVER NEAR WESTFIELD, MA",
+  "USGS-04247055": "OSWEGO RIVER NEAR PHOENIX NY",
   "USGS-01200500": "HOUSATONIC RIVER AT GAYLORDSVILLE, CT",
-  "USGS-011230695": "SHETUCKET RIVER AT TAFTVILLE, CT",
-  "USGS-01417500": "EAST BRANCH DELAWARE RIVER AT HARVARD NY",
+  "USGS-01553025": "West Branch Susquehanna River at Allenwood, PA",
+  "USGS-01551500": "WB Susquehanna River at Williamsport, PA",
+  "USGS-01446775": "Bushkill Creek ab Rt 33 bridge at Tatamy, PA",
+  "USGS-01123000": "LITTLE RIVER NEAR HANOVER, CT",
+  "USGS-01432160": "DELAWARE RIVER AT BARRYVILLE NY",
+  "USGS-01459500": "Tohickon Creek near Pipersville, PA",
+  "USGS-01429500": "Dyberry Creek near Honesdale, PA",
+  "USGS-01351500": "SCHOHARIE CREEK AT BURTONSVILLE NY",
+  "USGS-01531500": "Susquehanna River at Towanda, PA",
   "USGS-04228500": "GENESEE RIVER AT AVON NY",
   "USGS-01553500": "West Branch Susquehanna River at Lewisburg, PA",
-  "USGS-03030500": "Clarion River near Piney, PA",
-  "USGS-01115500": "NORTH BRANCH PAWTUXET RIVER AT FISKEVILLE, RI",
-  "USGS-03049807": "Pine Creek at Grant Avenue at Etna, PA",
-  "USGS-01541200": "WB Susquehanna River near Curwensville, PA",
-  "USGS-01354500": "MOHAWK RIVER AT FREEMAN'S BRIDGE AT SCHENECTADY NY",
-  "USGS-01457500": "Delaware River at Riegelsville NJ",
-  "USGS-01432160": "DELAWARE RIVER AT BARRYVILLE NY",
-  "USGS-01547500": "Bald Eagle Creek at Blanchard, PA",
-  "USGS-01472000": "Schuylkill River at Pottstown, PA",
-  "USGS-01427510": "DELAWARE RIVER AT CALLICOON NY",
+  "USGS-01518420": "Crooked Cr bl Catlin Hollow at Middlebury Center",
+  "USGS-03081000": "Youghiogheny River below Confluence, PA",
+  "USGS-01520000": "Cowanesque River near Lawrenceville, PA",
   "USGS-01046500": "Kennebec River at Bingham, Maine",
+  "USGS-01473000": "Perkiomen Creek at Graterford, PA",
+  "USGS-01452000": "Jordan Creek at Allentown, PA",
+  "USGS-01350080": "MANOR KILL AT WEST CONESVILLE NEAR GILBOA NY",
+  "USGS-01387450": "Mahwah River near Suffern NY",
+  "USGS-03031500": "Allegheny River at Parker, PA",
+  "USGS-01054300": "Ellis River at South Andover, Maine",
+  "USGS-01474000": "Wissahickon Creek at Mouth, Philadelphia, PA",
+  "USGS-01427500": "CALLICOON CREEK AT CALLICOON NY",
+  "USGS-01139000": "WELLS RIVER AT WELLS RIVER, VT",
+  "USGS-01547950": "Beech Creek at Monument, PA",
+  "USGS-01170000": "DEERFIELD RIVER NEAR WEST DEERFIELD, MA",
+  "USGS-01502500": "UNADILLA RIVER AT ROCKDALE NY",
+  "USGS-01170500": "CONNECTICUT RIVER AT MONTAGUE CITY, MA",
+  "USGS-01199000": "HOUSATONIC RIVER AT FALLS VILLAGE, CT",
+  "USGS-01503000": "SUSQUEHANNA RIVER AT CONKLIN NY",
+  "USGS-01541000": "West Branch Susquehanna River at Bower, PA",
+  "USGS-01350101": "SCHOHARIE CREEK AT GILBOA NY",
+  "USGS-01124151": "QUINEBAUG RIVER AT WEST THOMPSON, CT",
+  "USGS-01078000": "SMITH RIVER NEAR BRISTOL, NH",
+  "USGS-01435000": "NEVERSINK RIVER NEAR CLARYVILLE NY",
+  "USGS-01100000": "MERRIMACK RIVER BL CONCORD RIVER AT LOWELL, MA",
+  "USGS-01177000": "CHICOPEE RIVER AT INDIAN ORCHARD, MA",
+  "USGS-01452500": "Monocacy Creek at Bethlehem, PA",
+  "USGS-01514000": "OWEGO CREEK NEAR OWEGO NY",
+  "USGS-03023100": "French Creek at Meadville, PA",
+  "USGS-01451500": "Little Lehigh Creek near Allentown, PA",
+  "USGS-03107500": "Beaver River at Beaver Falls, PA",
+  "USGS-01470500": "Schuylkill River at Berne, PA",
+  "USGS-01427510": "DELAWARE RIVER AT CALLICOON NY",
+  "USGS-01575500": "Codorus Creek near York, PA",
+  "USGS-01439590": "Little Bush Kill at Edgemere, PA",
+  "USGS-01387500": "Ramapo River near Mahwah NJ",
+  "USGS-01054114": "Peabody River at Gorham, New Hampshire",
+  "USGS-01573710": "Conewago Creek near Falmouth, PA",
+  "USGS-01081500": "MERRIMACK RIVER AT FRANKLIN JUNCTION, NH",
+  "USGS-01457000": "Musconetcong River near Bloomsbury NJ",
+  "USGS-01166500": "MILLERS RIVER AT ERVING, MA",
+  "USGS-01374531": "EAST BRANCH CROTON RIVER NEAR CROTON FALLS NY",
+  "USGS-01470761": "Maiden Creek at Berkley, PA",
+  "USGS-01573000": "Swatara Creek at Harper Tavern, PA",
+  "USGS-01362370": "STONY CLOVE CREEK BLW OX CLOVE AT CHICHESTER NY",
+  "USGS-01545600": "Young Womans Creek near Renovo, PA",
+  "USGS-01425000": "WEST BRANCH DELAWARE RIVER AT STILESVILLE NY",
+  "USGS-01116000": "SOUTH BRANCH PAWTUXET RIVER AT WASHINGTON, RI",
+  "USGS-01430000": "Lackawaxen River near Honesdale, PA",
   "USGS-01549700": "Pine Creek bl L Pine Creek near Waterville, PA",
-  "USGS-03074500": "Redstone Creek at Waltersburg, PA",
-  "USGS-01342730": "STEELE CREEK AT ILION NY",
-  "USGS-0142400103": "TROUT CREEK NEAR TROUT CREEK NY",
-  "USGS-01446500": "Delaware River at Belvidere NJ",
-  "USGS-01480500": "West Branch Brandywine Creek at Coatesville, PA",
-  "USGS-04229500": "HONEOYE CREEK AT HONEOYE FALLS NY",
+  "USGS-03085000": "Monongahela River at Braddock, PA",
+  "USGS-03086000": "Ohio River at Sewickley, PA",
+  "USGS-01545000": "Kettle Creek near Westport, PA",
+  "USGS-01568000": "Sherman Creek at Shermans Dale, PA",
+  "USGS-01347000": "MOHAWK RIVER NEAR LITTLE FALLS NY",
+  "USGS-01054000": "Androscoggin River near Gorham, NH",
   "USGS-01387420": "RAMAPO RIVER AT SUFFERN NY",
-  "USGS-01169900": "SOUTH RIVER NEAR CONWAY, MA",
+  "USGS-01474500": "Schuylkill River at Philadelphia, PA",
+  "USGS-01349150": "CANAJOHARIE CREEK NEAR CANAJOHARIE NY",
+  "USGS-01013500": "Fish River near Fort Kent, Maine",
+  "USGS-01011000": "Allagash River near Allagash, Maine",
+  "USGS-01365550": "CHESTNUT CREEK AT MOUTH AT GRAHAMSVILLE NY",
+  "USGS-01548005": "Bald Eagle Creek near Beech Creek Station, PA",
+  "USGS-01099500": "CONCORD R BELOW R MEADOW BROOK, AT LOWELL, MA",
   "USGS-01151500": "OTTAUQUECHEE RIVER AT NORTH HARTLAND, VT",
-  "USGS-01054500": "Androscoggin River at Rumford, Maine",
+  "USGS-01547700": "Marsh Creek at Blanchard, PA",
+  "USGS-03073000": "South Fork Tenmile Creek at Jefferson, PA",
+  "USGS-01513831": "SUSQUEHANNA RIVER AT OWEGO NY",
+  "USGS-01104200": "CHARLES RIVER AT WELLESLEY, MA",
+  "USGS-01334500": "HOOSIC RIVER NEAR EAGLE BRIDGE NY",
+  "USGS-01518700": "Tioga River at Tioga Junction, PA",
+  "USGS-01434017": "EAST BRANCH NEVERSINK RIVER NEAR CLARYVILLE NY",
+  "USGS-03081500": "Youghiogheny River at Ohiopyle, PA",
+  "USGS-01169000": "NORTH RIVER AT SHATTUCKVILLE, MA",
+  "USGS-01536500": "Susquehanna River at Wilkes-Barre, PA",
+  "USGS-01552000": "Loyalsock Creek at Loyalsockville, PA",
+  "USGS-01374505": "EAST BRANCH CROTON RIVER AT BREWSTER NY",
+  "USGS-03049500": "Allegheny River at Natrona, PA",
+  "USGS-01042500": "Kennebec River at The Forks, Maine",
+  "USGS-01573560": "Swatara Creek near Hershey, PA",
+  "USGS-01555000": "Penns Creek at Penns Creek, PA",
+  "USGS-03105500": "Beaver River at Wampum, PA",
+  "USGS-01199050": "SALMON CREEK AT LIME ROCK, CT",
+  "USGS-01117468": "BEAVER RIVER NEAR USQUEPAUG, RI",
+  "USGS-01176000": "QUABOAG RIVER AT WEST BRIMFIELD, MA",
+  "USGS-01574000": "West Conewago Creek near Manchester, PA",
+  "USGS-01480000": "RED CLAY CREEK AT WOODDALE, DE",
+  "USGS-01172010": "CONNECTICUT R AT I-391 BRIDGE AT HOLYOKE, MA",
+  "USGS-01138500": "CONNECTICUT RIVER AT WELLS RIVER, VT",
+  "USGS-03029500": "Clarion River at Cooksburg, PA",
+  "USGS-01536000": "Lackawanna River at Old Forge, PA",
+  "USGS-01432110": "Lackawaxen River at Rowland, PA",
+  "USGS-01053500": "Androscoggin River at Errol, NH",
+  "USGS-01043500": "Dead River near Dead River, Maine",
+  "USGS-01417500": "EAST BRANCH DELAWARE RIVER AT HARVARD NY",
+  "USGS-01154500": "CONNECTICUT RIVER AT NORTH WALPOLE, NH",
+  "USGS-01465200": "Neshaminy Creek near Penns Park, PA",
+  "USGS-01420500": "BEAVER KILL AT COOKS FALLS NY",
+  "USGS-03074500": "Redstone Creek at Waltersburg, PA",
+  "USGS-03030500": "Clarion River near Piney, PA",
+  "USGS-01046000": "Austin Stream at Bingham, Maine",
+  "USGS-01122500": "SHETUCKET RIVER NEAR WILLIMANTIC, CT",
+  "USGS-01171500": "MILL RIVER AT NORTHAMPTON, MA",
+  "USGS-01573160": "Quittapahilla Creek near Bellegrove, PA",
+  "USGS-01534000": "Tunkhannock Creek near Tunkhannock, PA",
+  "USGS-01519200": "Cowanesque River at Elkland, PA",
+  "USGS-01153550": "WILLIAMS RIVER NEAR ROCKINGHAM VT",
+  "USGS-01564895": "Juniata River at Lewistown, PA",
+  "USGS-01526500": "TIOGA RIVER NEAR ERWINS NY",
+  "USGS-01576000": "Susquehanna River at Marietta, PA",
+  "USGS-01451000": "Lehigh River at Walnutport, PA",
+  "USGS-01571500": "Yellow Breeches Creek near Camp Hill, PA",
+  "USGS-01453000": "Lehigh River at Bethlehem, PA",
+  "USGS-01350000": "SCHOHARIE CREEK AT PRATTSVILLE NY",
+  "USGS-01170100": "GREEN RIVER NEAR COLRAIN, MA",
+  "USGS-03085500": "Chartiers Creek at Carnegie, PA",
+  "USGS-01540500": "Susquehanna River at Danville, PA",
+  "USGS-01047000": "Carrabassett River near North Anson, Maine",
+  "USGS-01377500": "Pascack Brook at Westwood NJ",
+  "USGS-03106500": "Slippery Rock Creek at Wurtemburg, PA",
+  "USGS-01541200": "WB Susquehanna River near Curwensville, PA",
+  "USGS-01438500": "Delaware River at Montague NJ",
+  "USGS-01168500": "DEERFIELD RIVER AT CHARLEMONT, MA",
+  "USGS-01327750": "HUDSON RIVER AT FORT EDWARD NY",
+  "USGS-01471875": "Manatawny Creek near Spangsville, PA",
+  "USGS-01555500": "East Mahantango Creek near Dalmatia, PA",
+  "USGS-01350500": "SCHOHARIE CREEK AT MIDDLEBURGH NY",
+  "USGS-01362500": "ESOPUS CREEK AT COLDBROOK NY",
+  "USGS-01545800": "WB Susquehanna River at Lock Haven, PA",
+  "USGS-04229500": "HONEOYE CREEK AT HONEOYE FALLS NY",
+  "USGS-01513500": "SUSQUEHANNA RIVER AT VESTAL NY",
+  "USGS-01481000": "Brandywine Creek at Chadds Ford, PA",
+  "USGS-01160350": "ASHUELOT RIVER AT WEST SWANZEY, NH",
+  "USGS-01502731": "SUSQUEHANNA RIVER AT WINDSOR NY",
+  "USGS-01357500": "MOHAWK RIVER AT COHOES NY",
+  "USGS-01472000": "Schuylkill River at Pottstown, PA",
+  "USGS-01440000": "Flat Brook near Flatbrookville NJ",
+  "USGS-01184000": "CONNECTICUT RIVER AT THOMPSONVILLE, CT",
+  "USGS-01131500": "CONNECTICUT RIVER NEAR DALTON, NH",
+  "USGS-01330000": "GLOWEGEE CREEK AT WEST MILTON NY",
+  "USGS-01518000": "Tioga River at Tioga, PA",
+  "USGS-01329490": "BATTEN KILL BELOW MILL AT BATTENVILLE NY",
+  "USGS-01175500": "SWIFT RIVER AT WEST WARE, MA",
+  "USGS-01564512": "Aughwick Creek near Shirleysburg, PA",
+  "USGS-01349527": "MOHAWK R ABOVE STATE HIGHWAY 30A AT FONDA NY",
+  "USGS-04237496": "SENECA RIVER NEAR BALDWINSVILLE NY",
+  "USGS-01354083": "MOHAWK RIVER AT AMSTERDAM NY",
+  "USGS-01417000": "EAST BRANCH DELAWARE RIVER AT DOWNSVILLE NY",
+  "USGS-01044550": "Spencer Stream near Grand Falls, Maine",
+  "USGS-01425805": "OQUAGA CREEK AT MCCLURE NY",
+  "USGS-01113895": "BLACKSTONE R AT ROOSEVELT ST AT PAWTUCKET RI",
+  "USGS-01464750": "Neshaminy Creek near Rushland, PA",
+  "USGS-01387400": "RAMAPO RIVER AT RAMAPO NY",
+  "USGS-01137500": "AMMONOOSUC RIVER AT BETHLEHEM JUNCTION, NH",
+  "USGS-04267500": "RAQUETTE RIVER AT SOUTH COLTON NY",
+  "USGS-01077400": "COCKERMOUTH RIVER BELOW HARDY BROOK, AT GROTON, NH",
+  "USGS-01436690": "NEVERSINK RIVER AT BRIDGEVILLE NY",
+  "USGS-01472157": "French Creek near Phoenixville, PA",
+  "USGS-01125490": "LITTLE RIVER AT HARRISVILLE, CT",
+  "USGS-03072655": "Monongahela River near Masontown, PA",
+  "USGS-01571005": "Paxton Creek near Glenwood, PA",
+  "USGS-01538000": "Wapwallopen Creek near Wapwallopen, PA",
+  "USGS-01434000": "DELAWARE RIVER AT PORT JERVIS NY",
+  "USGS-01112500": "BLACKSTONE RIVER AT WOONSOCKET, RI",
+  "USGS-01543500": "Sinnemahoning Creek at Sinnemahoning, PA",
+  "USGS-04247000": "ONEIDA RIVER NEAR EUCLID NY",
+  "USGS-01463500": "Delaware River at Trenton NJ",
+  "USGS-04230650": "GENESEE R AT BALLANTYNE BRIDGE NEAR MORTIMER NY",
+  "USGS-01429000": "West Branch Lackawaxen River at Prompton, PA",
+  "USGS-01350140": "MINE KILL NEAR NORTH BLENHEIM NY",
+  "USGS-04240010": "ONONDAGA CREEK AT SPENCER STREET, SYRACUSE NY",
+  "USGS-01427195": "Equinunk Creek near Dillontown, PA",
+  "USGS-01350212": "SCHOHARIE CREEK NEAR NORTH BLENHEIM NY",
+  "USGS-01053600": "Androscoggin River below Bog Brook at Cambridge NH",
+  "USGS-01350120": "PLATTER KILL AT GILBOA NY",
+  "USGS-0136230002": "WOODLAND CREEK ABOVE MOUTH AT PHOENICIA NY",
+  "USGS-01473470": "Stony Creek at Sterigere Street at Norristown, PA",
+  "USGS-01161000": "ASHUELOT RIVER AT HINSDALE, NH",
+  "USGS-01161280": "CONNECTICUT RIVER NEAR NORTHFIELD, MA",
+  "USGS-01505810": "CHENANGO RIVER AT OXFORD NY",
+  "USGS-01117500": "Pawcatuck River at Wood River Junction, RI",
+  "USGS-01570000": "Conodoguinet Creek near Hogestown, PA",
+  "USGS-01480500": "West Branch Brandywine Creek at Coatesville, PA",
+  "USGS-01389010": "Passaic River at I-80 at Singac NJ",
+  "USGS-01513550": "Choconut Creek near Choconut, PA",
+  "USGS-01047150": "Kennebec River near Madison, Maine",
+  "USGS-01512500": "CHENANGO RIVER NEAR CHENANGO FORKS NY",
+  "USGS-01563500": "Juniata River at Mapleton Depot, PA",
+  "USGS-01538700": "Susquehanna River at Bloomsburg, PA",
+  "USGS-01454700": "Lehigh River at Glendon, PA",
+  "USGS-01318500": "HUDSON RIVER AT HADLEY NY",
+  "USGS-03016000": "Allegheny River at West Hickory, PA",
+  "USGS-01111500": "BRANCH RIVER AT FORESTDALE, RI",
+  "USGS-01446000": "Beaver Brook near Belvidere NJ",
+  "USGS-01550000": "Lycoming Creek near Trout Run, PA",
+  "USGS-04268000": "RAQUETTE RIVER AT RAYMONDVILLE NY",
+  "USGS-03015500": "Brokenstraw Creek at Youngsville, PA",
+  "USGS-01455290": "Pohatcong Crk at Creek Rd nr Carpentersville NJ",
+  "USGS-01169900": "SOUTH RIVER NEAR CONWAY, MA",
+  "USGS-01565000": "Kishacoquillas Creek at Reedsville, PA",
+  "USGS-01525981": "TUSCARORA CREEK ABOVE SOUTH ADDISON NY",
+  "USGS-01342682": "MOYER CREEK NEAR FRANKFORT NY",
+  "USGS-01350180": "SCHOHARIE CREEK AT NORTH BLENHEIM NY",
+  "USGS-01362200": "ESOPUS CREEK AT ALLABEN NY",
+  "USGS-01306460": "CONNETQUOT BK NR CENTRAL ISLIP NY",
+  "USGS-01381900": "Passaic River at Pine Brook NJ",
+  "USGS-01346000": "WEST CANADA CREEK AT KAST BRIDGE NY",
+  "USGS-01119382": "WILLIMANTIC RIVER AT MERROW RD. NEAR MERROW, CT",
+  "USGS-01342602": "MOHAWK RIVER NEAR UTICA NY",
+  "USGS-01388500": "Pompton River at Pompton Plains NJ",
   "USGS-01350355": "SCHOHARIE CREEK AT BREAKABEEN NY",
+  "USGS-01531325": "Sugar Creek at West Burlington, PA",
+  "USGS-01348000": "EAST CANADA CREEK AT EAST CREEK NY",
+  "USGS-01351298": "COBLESKILL CREEK AT S GRAND ST AT COBLESKILL NY",
+  "USGS-04227000": "CANASERAGA CREEK AT SHAKERS CROSSING NY",
+  "USGS-01010500": "St. John River at Dickey, Maine",
+  "USGS-01350035": "BEAR KILL NEAR PRATTSVILLE NY",
+  "USGS-03024000": "French Creek at Utica, PA",
+  "USGS-01470755": "Maiden Creek near Virginville, PA",
+  "USGS-01554000": "Susquehanna River at Sunbury, PA",
+  "USGS-0142400103": "TROUT CREEK NEAR TROUT CREEK NY",
+  "USGS-01092000": "MERRIMACK R NR GOFFS FALLS, BELOW MANCHESTER, NH",
+  "USGS-03084698": "Turtle Creek at Wilmerding, PA",
+  "USGS-01378500": "Hackensack River at New Milford NJ",
+  "USGS-03015310": "Allegheny River bl Conewango Creek at Warren, PA",
+  "USGS-01437500": "NEVERSINK RIVER AT GODEFFROY NY",
+  "USGS-01547500": "Bald Eagle Creek at Blanchard, PA",
+  "USGS-01152500": "SUGAR RIVER AT WEST CLAREMONT, NH",
+  "USGS-01358000": "HUDSON RIVER AT GREEN ISLAND NY",
+  "USGS-01575598": "Codorus Creek near Saginaw, PA",
+  "USGS-03085213": "Sawmill Run at Duquesne Heights nr Pittsburgh, PA",
+  "USGS-01325000": "SACANDAGA RIVER AT STEWARTS BRIDGE NR HADLEY NY",
+  "USGS-01531000": "CHEMUNG RIVER AT CHEMUNG NY",
+  "USGS-01473169": "Valley Creek at PA Turnpike Br near Valley Forge",
+  "USGS-01377000": "Hackensack River at Rivervale NJ",
+  "USGS-01427207": "DELAWARE RIVER AT LORDVILLE NY",
+  "USGS-01552500": "Muncy Creek near Sonestown, PA",
+  "USGS-01533400": "Susquehanna River at Meshoppen, PA",
+  "USGS-01096500": "NASHUA RIVER AT EAST PEPPERELL, MA",
+  "USGS-01119500": "WILLIMANTIC RIVER NEAR COVENTRY, CT",
+  "USGS-01573660": "Fishing Creek at Goldsboro, PA",
+  "USGS-01541303": "West Branch Susquehanna River at Hyde, PA",
+  "USGS-01439500": "Bush Kill at Shoemakers, PA",
+  "USGS-01125100": "FRENCH RIVER AT NORTH GROSVENORDALE, CT",
+  "USGS-01428500": "DELAWARE R ABOVE LACKAWAXEN R NEAR BARRYVILLE NY",
+  "USGS-01125500": "QUINEBAUG RIVER AT PUTNAM, CT",
+  "USGS-01507000": "CHENANGO RIVER AT GREENE NY",
+  "USGS-01473500": "Schuylkill River at Norristown, PA",
+  "USGS-01542500": "WB Susquehanna River at Karthaus, PA",
+  "USGS-011230695": "SHETUCKET RIVER AT TAFTVILLE, CT",
+  "USGS-04249000": "OSWEGO RIVER AT LOCK 7, OSWEGO NY",
+  "USGS-04230500": "OATKA CREEK AT GARBUTT NY",
+  "USGS-01502632": "SUSQUEHANNA RIVER AT BAINBRIDGE NY",
+  "USGS-01567000": "Juniata River at Newport, PA",
+  "USGS-01464984": "L Neshaminy Cr at Walton Road nr Jacksonville, PA",
+  "USGS-01532000": "Towanda Creek near Monroeton, PA",
+  "USGS-01500500": "SUSQUEHANNA RIVER AT UNADILLA NY",
+  "USGS-01446500": "Delaware River at Belvidere NJ",
+  "USGS-01428000": "TENMILE RIVER AT TUSTEN NY",
+  "USGS-01423000": "WEST BRANCH DELAWARE RIVER AT WALTON NY",
+  "USGS-01529500": "COHOCTON RIVER NEAR CAMPBELL NY",
+  "USGS-04239000": "ONONDAGA CREEK AT DORWIN AVENUE, SYRACUSE NY",
+  "USGS-03041029": "Conemaugh River at Minersville, PA",
+  "USGS-01362497": "LITTLE BEAVER KILL AT BEECHFORD NEAR MT TREMPER NY",
+  "USGS-01432055": "Lackawaxen River near Baoba, PA",
+  "USGS-01081000": "WINNIPESAUKEE RIVER AT TILTON, NH",
+  "USGS-01480617": "West Branch Brandywine Creek at Modena, PA",
+  "USGS-01342743": "FULMER CREEK NEAR MOHAWK NY",
+  "USGS-01354500": "MOHAWK RIVER AT FREEMAN'S BRIDGE AT SCHENECTADY NY",
+  "USGS-01530332": "CHEMUNG RIVER AT ELMIRA NY",
+  "USGS-01139800": "EAST ORANGE BRANCH AT EAST ORANGE, VT",
+  "USGS-01014000": "St. John River below Fish R, nr Fort Kent, Maine",
+  "USGS-01076500": "PEMIGEWASSET RIVER AT PLYMOUTH, NH",
+  "USGS-01553850": "Chillisquaque Creek near Potts Grove, PA",
+  "USGS-01471000": "Tulpehocken Creek near Reading, PA",
+  "USGS-01054200": "Wild River at Gilead, Maine",
+  "USGS-03025500": "Allegheny River at Franklin, PA",
+  "USGS-01111212": "BLACKSTONE RIVER, RT 122 BRIDGE NEAR UXBRIDGE, MA",
+  "USGS-01389500": "Passaic River at Little Falls NJ",
+  "USGS-01525500": "CANISTEO RIVER AT WEST CAMERON NY",
+  "USGS-01144500": "CONNECTICUT RIVER AT WEST LEBANON, NH",
+  "USGS-01570500": "Susquehanna River at Harrisburg, PA",
+  "USGS-01154950": "COLD RIVER AT HIGH STREET, AT ALSTEAD, NH",
+  "USGS-01480015": "RED CLAY CREEK NEAR STANTON, DE",
+  "USGS-01335754": "HUDSON RIVER ABOVE LOCK 1 NEAR WATERFORD NY",
+  "USGS-01103500": "CHARLES RIVER AT DOVER, MA",
+  "USGS-01155500": "WEST RIVER AT JAMAICA, VT",
+  "USGS-01442500": "Brodhead Creek at Minisink Hills, PA",
+  "USGS-01153000": "BLACK RIVER AT NORTH SPRINGFIELD, VT",
+  "USGS-04227500": "GENESEE RIVER NEAR MOUNT MORRIS NY",
+  "USGS-01544000": "First Fork Sinnemahoning Cr near Sinnemahoning, PA",
+  "USGS-01351200": "FOX CREEK NEAR SCHOHARIE NY",
+  "USGS-01144000": "WHITE RIVER AT WEST HARTFORD, VT",
+  "USGS-01467048": "Pennypack Cr at Lower Rhawn St Bdg, Phila., PA",
+  "USGS-01117430": "Pawcatuck River at Kenyon, RI",
+  "USGS-01457500": "Delaware River at Riegelsville NJ",
+  "USGS-01467042": "Pennypack Creek at Pine Road, at Philadelphia, PA",
+  "USGS-03041500": "Conemaugh River at Seward, PA",
+  "USGS-01547200": "Bald Eagle Creek bl Spring Creek at Milesburg, PA",
+  "USGS-04266500": "RAQUETTE RIVER AT PIERCEFIELD NY",
+  "USGS-01481500": "BRANDYWINE CREEK AT WILMINGTON, DE",
+  "USGS-01451650": "Little Lehigh Creek at Tenth St. Br. at Allentown",
+  "USGS-01471510": "Schuylkill River at Reading, PA",
+  "USGS-01054500": "Androscoggin River at Rumford, Maine",
+  "USGS-01135500": "PASSUMPSIC RIVER AT PASSUMPSIC, VT",
   "USGS-01094000": "SOUHEGAN RIVER AT MERRIMACK, NH",
-  "USGS-01547700": "Marsh Creek at Blanchard, PA"
+  "USGS-01451630": "Cedar Creek at Mouth near Allentown, PA",
+  "USGS-04223000": "GENESEE RIVER AT PORTAGEVILLE NY",
+  "USGS-01171300": "FORT RIVER NEAR AMHERST, MA",
+  "USGS-01349000": "OTSQUAGO CREEK AT FORT PLAIN NY",
+  "USGS-01566000": "Tuscarora Creek near Port Royal, PA",
+  "USGS-010965852": "BEAVER BROOK AT NORTH PELHAM, NH",
+  "USGS-01365500": "CHESTNUT CREEK AT GRAHAMSVILLE NY",
+  "USGS-01387905": "Ramapo River at West Oakland Avenue at Oakland NJ",
+  "USGS-01426500": "WEST BRANCH DELAWARE RIVER AT HALE EDDY NY",
+  "USGS-01437349": "BASHER KILL BLW BASHAKILL MARSH AT WESTBROOKVILLE",
+  "USGS-03049807": "Pine Creek at Grant Avenue at Etna, PA",
+  "USGS-01434498": "WEST BRANCH NEVERSINK RIVER AT CLARYVILLE NY",
+  "USGS-01362487": "BEAVER KILL AT MOUNT TREMPER NY",
+  "USGS-01125000": "FRENCH RIVER AT WEBSTER, MA",
+  "USGS-01545500": "West Branch Susquehanna River at Renovo, PA",
+  "USGS-01549760": "WB Susquehanna River at Jersey Shore, PA",
+  "USGS-01443900": "Yards Creek near Blairstown NJ"
  },
- "generated": "2026-12-20",
+ "generated": "2026-12-23",
  "period": [
   "2022-01-01",
-  "2026-12-13"
+  "2026-12-16"
  ]
 }
