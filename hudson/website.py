@@ -271,7 +271,7 @@ def build(root: Path) -> Path:
     if inv:
         if inv.get("canal_diff_lo") is not None:
             dcf = inv["canal_diff_cfs"]
-            canal_sentence = (f"In cubic feet per second the gap is {abs(dcf):,.0f} {'larger' if dcf > 0 else 'smaller'} "
+            canal_sentence = (f"In cubic feet per second the gap is {abs(dcf):,.0f} cfs {'larger' if dcf > 0 else 'smaller'} "
                               f"with the canal open than closed (95% range {inv['canal_diff_lo']:+,.0f} to "
                               f"{inv['canal_diff_hi']:+,.0f} cfs).")
         else:
@@ -284,7 +284,7 @@ def build(root: Path) -> Path:
   Hudson above Green Island, so it is the obvious candidate. I tested it against the canal's real opening and
   closing dates for {yrs}, leaving out the offset year.</p>
   <p>{canal_sentence} The gap moved the expected way at only {inv['events_consistent']} of {inv['events_total']}
-  openings and closings, and the gap only <i>looked</i> seasonal in percent terms, because the river is low in
+  openings and closings, and it only <i>looked</i> seasonal in percent terms, because the river is low in
   late summer. Whatever the canal adds, it is far too small to make a year-long 2,000 cfs step.</p></div>
   <div class="evidence">{fig('monthly_gap', 'Median daily gap by month (cfs). Blue bands: canal open. Orange: months above 1,000 cfs.')}</div>
 </div>"""
