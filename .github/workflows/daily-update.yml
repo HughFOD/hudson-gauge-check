@@ -12,6 +12,10 @@ on:
         description: "Publish the result to the website"
         type: boolean
         default: true
+      replay:
+        description: "Also replay the weekly check on past data (prints counts, publishes nothing)"
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths: [".github/workflows/daily-update.yml", "daily_update.py"]   # test run, never publishes
@@ -41,6 +45,8 @@ jobs:
           if [ "${{ github.event_name }}" = "schedule" ]; then
             if git log --since="36 hours ago" --format=%s | grep -q "Daily data update $today"; then go=false; fi
             if git log --since="36 hours ago" --format=%s | grep -q "Daily data check $today"; then go=false; fi
+            # the live section failed earlier today: try again, but at most three times
+            if [ "$(git log --since="36 hours ago" --format=%s | grep -c "Daily data partial $today")" -ge 3 ]; then go=false; fi
           fi
           echo "New York: $today, hour $hour -> run=$go"
           echo "run=$go" >> "$GITHUB_OUTPUT"
@@ -51,10 +57,11 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
+          cache-dependency-path: requirements-lock.txt
 
       - name: Install
         if: steps.gate.outputs.run == 'true'
-        run: pip install -r requirements.txt
+        run: pip install -r requirements-lock.txt
 
       - name: Restore downloaded data
         if: steps.gate.outputs.run == 'true'
@@ -68,6 +75,11 @@ jobs:
         if: steps.gate.outputs.run == 'true'
         run: python daily_update.py
 
+      - name: Replay the weekly check
+        if: github.event_name == 'workflow_dispatch' && inputs.replay
+        run: python tools/replay_status.py
+
+      # On main this updates the website. Run by hand on another branch, it commits a preview to that branch only.
       - name: Publish
         if: steps.gate.outputs.run == 'true' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.publish))
         run: |
@@ -79,6 +91,14 @@ jobs:
             # nothing new on the page: record the check so later runs today stop early
             git commit --allow-empty -m "Daily data check $today: no changes"
           else
-            git commit -m "Daily data update $today"
+            kind=update; if [ -f output/live_failed ]; then kind=partial; fi
+            git commit -m "Daily data $kind $today"
           fi
-          for i in 1 2 3; do git pull --rebase origin main && git push && break; sleep 15; done
+          pushed=false
+          for i in 1 2 3; do git pull --rebase origin "$GITHUB_REF_NAME" && git push origin HEAD:"$GITHUB_REF_NAME" && pushed=true && break; sleep 15; done
+          if [ "$pushed" != true ]; then echo "::error::The page was built but could not be pushed."; exit 1; fi
+
+      - name: Report a failed live section
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          if [ -f output/live_failed ]; then echo "::error::The live section failed: $(cat output/live_failed)"; exit 1; fi
