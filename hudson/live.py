@@ -10,8 +10,11 @@ Run once a day by daily_update.py, after the main analysis:
    docs/forecast_log.csv BEFORE the outcome is known.
 3. Fill in the actual flow for earlier forecasts whose time has come, so the
    track record is built only from forecasts made in advance.
-4. Compare the last 7 days' gap with its normal range (days outside the
+4. Compare the last 7 days' gap with its usual range (days outside the
    offset year), and write a one-line status.
+
+Both parts refuse old readings. Ice can silence a gauge for days, and without an
+age limit the newest usable reading could be a week old and still be treated as today's.
 """
 from __future__ import annotations
 
@@ -26,6 +29,8 @@ from . import balance, clean, config, features, fetch, forecast
 
 HORIZON = 12
 RECENT_DAYS = 21
+MAX_AGE_HOURS = 6        # no forecast from readings older than this
+MIN_STATUS_DAYS = 3     # usable days needed in the last 7 to judge the week
 LOG_COLUMNS = ["issued_utc", "valid_utc", "forecast_cfs", "lo_cfs", "hi_cfs", "persistence_cfs", "actual_cfs"]
 FORECAST_RAIN_URL = "https://api.open-meteo.com/v1/forecast"
 
@@ -91,8 +96,14 @@ def combine(history: pl.DataFrame, recent: pl.DataFrame) -> pl.DataFrame:
 
 # ---------------------------------------------------------------- forecast
 
-def make_forecast(hourly: pl.DataFrame, lags: dict, history_end: datetime) -> dict | None:
-    """Train on rows whose outcome is in the history, forecast from the latest complete hour."""
+def make_forecast(hourly: pl.DataFrame, lags: dict, history_end: datetime,
+                  now: datetime | None = None) -> dict | None:
+    """Train on rows whose outcome is in the history, forecast from the latest complete hour.
+
+    Returns None if that hour is more than MAX_AGE_HOURS old: the forecast would be for a
+    time that is close or already past, and would not be a real forecast.
+    """
+    now = now or datetime.now(timezone.utc)
     df = features.build(hourly, lags, HORIZON)
     names = features.feature_names(df)
     train = df.filter((pl.col("time") <= history_end - timedelta(hours=HORIZON))
@@ -110,6 +121,9 @@ def make_forecast(hourly: pl.DataFrame, lags: dict, history_end: datetime) -> di
     if ready.height == 0:
         return None
     now_row = ready.tail(1)
+    if now - now_row["time"][0] > timedelta(hours=MAX_AGE_HOURS):
+        print(f"! No forecast: the latest complete hour is {now_row['time'][0]}")
+        return None
     res = forecast._fit_predict(train, now_row, names, HORIZON).preds.row(0, named=True)
     t0 = now_row["time"][0]
     return {"issued_utc": t0.strftime("%Y-%m-%dT%H:%MZ"),
@@ -157,6 +171,8 @@ def track_record(log: pl.DataFrame) -> dict:
 # ---------------------------------------------------------------- status
 
 def daily_gap(hourly: pl.DataFrame, lags: dict) -> pl.DataFrame:
+    if any(balance.col(s) not in hourly.columns for s in config.SITES):   # a gauge sent nothing at all
+        return pl.DataFrame(schema={"date": pl.Date, "gap_cfs": pl.Float64, "outflow_cfs": pl.Float64, "hours": pl.UInt32})
     out = pl.col(balance.col(config.OUTFLOW))
     inflow = pl.sum_horizontal([pl.col(balance.col(s)).shift(lags[s]["lag_hours"]) for s in config.INFLOWS])
     ok = pl.all_horizontal([pl.col(balance.col(s)).shift(lags[s]["lag_hours"]).is_not_null() for s in config.INFLOWS]) & out.is_not_null()
@@ -166,26 +182,32 @@ def daily_gap(hourly: pl.DataFrame, lags: dict) -> pl.DataFrame:
             .filter(pl.col("hours") >= 20).sort("date"))
 
 
-def status(recent_daily: pl.DataFrame, normal_daily: pl.DataFrame, days: int = 7) -> dict:
-    """Is the balance closing this week? `normal_daily`: daily gaps from normal periods of the history."""
+def status(recent_daily: pl.DataFrame, normal_daily: pl.DataFrame, days: int = 7, today: date | None = None) -> dict:
+    """Is the balance closing this week? `normal_daily`: daily gaps from normal periods of the history.
+
+    Only the last `days` calendar days count, however few of them are usable.
+    """
+    today = today or datetime.now(timezone.utc).date()
     # compare like with like: the range of 7-day medians in normal periods, not of single days
     weekly = normal_daily.sort("date")["gap_cfs"].rolling_median(days, min_samples=max(3, days - 2)).drop_nulls()
     ref = weekly if weekly.len() >= 30 else normal_daily["gap_cfs"]
     lo, hi = (float(ref.quantile(q)) for q in (0.05, 0.95))
-    last = recent_daily.tail(days)
+    last = recent_daily.filter(pl.col("date") >= today - timedelta(days=days)).tail(days)
     base = {"normal_lo_cfs": lo, "normal_hi_cfs": hi, "days": last.height}
-    if last.height < 3:
+    if last.height < MIN_STATUS_DAYS:
         return {**base, "state": "unknown",
-                "headline": "Not enough reliable readings this week to check the balance",
-                "detail": "USGS marks winter readings as estimated when ice affects the gauges; these are left out."}
+                "headline": "There are not enough reliable readings this week to check the gauges",
+                "detail": "In winter, ice can affect the gauges. USGS marks those readings as estimated, and this check leaves them out."}
     g = float(last["gap_cfs"].median())
     pct = 100 * g / float(last["outflow_cfs"].median())
     state = "normal" if lo <= g <= hi else ("high" if g > hi else "low")
-    head = {"normal": "The gauges are agreeing normally",
-            "high": "Green Island is reading higher than usual against the rivers upstream",
-            "low": "Green Island is reading lower than usual against the rivers upstream"}[state]
-    detail = (f"Median gap over the last {last.height} days: {g:+,.0f} cfs ({pct:+.1f}%). "
-              f"In normal periods, 9 weeks in 10 have a median gap between {lo:+,.0f} and {hi:+,.0f} cfs.")
+    head = {"normal": "The gap is within its usual range",
+            "high": "Green Island is reading higher than usual compared with the two rivers",
+            "low": "Green Island is reading lower than usual compared with the two rivers"}[state]
+    detail = (f"The median gap over {last.height} days was {g:+,.0f} cfs ({pct:+.1f}%). A positive gap means Green Island "
+              f"read higher than the two rivers combined. Outside the long offset, 9 weeks in 10 fall between {lo:+,.0f} and {hi:+,.0f} cfs.")
+    if state == "normal":
+        detail += " One week in this range does not rule out a longer problem."
     return {**base, "state": state, "gap_cfs": g, "gap_pct": pct, "headline": head, "detail": detail,
             "from": str(last["date"].min()), "to": str(last["date"].max())}
 
@@ -203,6 +225,8 @@ def run(run_dir: Path, cache_dir: Path, docs: Path, rain_history: pl.DataFrame |
     history_end = hist["time"].max()
 
     recent = recent_hourly(cache_dir / "recent")
+    if recent.height == 0:   # an outage, not a quiet river: fail, so the run is marked and tried again
+        raise RuntimeError("USGS returned no recent readings for any gauge")
     try:
         rain = recent_rain()
     except Exception as exc:  # weather service down: forecast without the newest rain
@@ -220,8 +244,7 @@ def run(run_dir: Path, cache_dir: Path, docs: Path, rain_history: pl.DataFrame |
 
     new = make_forecast(hourly, lags, history_end)
     log = update_log(docs / "forecast_log.csv", new, recent)
-    st = status(daily_gap(recent, lags), normal_daily) if recent.height else {"state": "unknown",
-                "headline": "Recent data unavailable", "detail": "The USGS service did not respond."}
+    st = status(daily_gap(recent, lags), normal_daily)
     result = {"generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "latest": new,
               "track": track_record(log), "status": st,
               "data_through_utc": recent["time"].max().strftime("%Y-%m-%dT%H:%MZ") if recent.height else None}

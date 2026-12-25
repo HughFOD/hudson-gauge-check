@@ -2,7 +2,9 @@
 
 **Website: https://hughod.com/hudson-gauge-check/**
 
-**Result:** on the real river (2022–2025), the checks found a year-long offset at one gauge (December 2022 to November 2023), and boosted trees forecast Green Island flow 12 hours ahead with 20% less error than "no change".
+**Result:** Green Island usually reads about 2% higher than the two rivers feeding it. From November 2022 to December 2023 that difference grew by about 2,000 cubic feet per second (cfs), and independent gauges upstream point to the Green Island record. The cause is not known. In back-testing, the published 12-hour forecast has about 22% less error than "no change". The website has the current numbers.
+
+Every day the site also checks whether the gauges agreed over the last week and saves a new forecast before the outcome is known. Every week it runs a similar check on river reaches across the Northeast.
 
 ![Largest storm in the test period, forecast 12 hours ahead](docs/img/storm_forecast.png)
 
@@ -32,7 +34,7 @@ Mohawk at Cohoes (USGS 01357500)┘
   because ungauged creeks always add a few percent.
 
 **Component (salt) balance:** `C_out = Σ QᵢCᵢ / Σ Qᵢ`. Conductance is conserved on mixing,
-which gives an independent check on the flow data.
+which checks the two inflows against each other. It cannot test Green Island's flow, which is not in the formula.
 
 **Dissolved oxygen plausibility:** measured DO is compared with saturation at the measured
 temperature (Benson & Krause, 1984).
@@ -147,9 +149,9 @@ gauge and returns it to the Hudson above Green Island, so it was the obvious can
 canal open (591 cfs) as closed (639 cfs), and moved the expected way at only 3 of 5 openings and
 closings. It only looked seasonal in percent because summer flows are low (6,640 vs 18,440 cfs).
 
-**What it actually is: a year-long step.** From December 2022 to November 2023 the gap jumps to a
-median of 2,597 cfs, then drops back; outside that stretch it is 99 cfs (+0.7%). An offset that
-switches on and off regardless of season or flow points to a calibration problem at one gauge.
+**What it actually is: a year-long step.** Counting whole months, from December 2022 to November 2023 the gap jumps to a
+median of 2,597 cfs, then falls back; outside that stretch it is 99 cfs (+0.7%). A gap that lasts about a year
+looks more like a measurement problem than the weather, but the cause is not known.
 `step7_investigate.py` compares each gauge with the USGS field crews' hand measurements to find
 which one. (A smaller rise in autumn 2025 is mostly provisional data and may be revised.)
 
@@ -161,7 +163,7 @@ which one. (A smaller rise in autumn 2025 is mostly provisional data and may be 
 | 12 h | −15% | +4% | **+20%** | +17% |
 | 24 h | −17% | **+17%** | +14% | +11% |
 
-- The pure mass-balance forecast loses to "no change": the calibration offset and lock operations
+- The pure mass-balance forecast loses to "no change": the offset and lock operations
   make it biased. Trees learn around that; ridge extrapolates better at 24 h.
 - Upstream gauges are what make it work: without them, skill drops to about zero.
 - Rainfall adds nothing at 6–12 h but helps at 24 h (+14% vs +4% without it), matching the travel time from the basins.
@@ -188,5 +190,6 @@ hudson/report.py       validation charts and report
 hudson/ml_report.py    forecasting and anomaly charts and report
 hudson/synthetic.py    simulated river with known faults, for tests and the demo
 run.py                 command-line entry point
+requirements-lock.txt  exact package versions used by the automatic runs
 tests/                 checks every validator, the leakage guarantees, and the models
 ```

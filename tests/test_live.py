@@ -69,8 +69,8 @@ def test_status_flags_a_high_week():
     days = [dt.date(2026, 1, 1) + dt.timedelta(days=i) for i in range(200)]
     normal = pl.DataFrame({"date": days, "gap_cfs": np.random.default_rng(0).normal(0, 500, 200)})
     week = pl.DataFrame({"date": days[:7], "gap_cfs": [2500.0] * 7, "outflow_cfs": [10000.0] * 7})
-    assert live.status(week, normal)["state"] == "high"
-    assert live.status(week.with_columns(pl.lit(0.0).alias("gap_cfs")), normal)["state"] == "normal"
+    assert live.status(week, normal, today=days[7])["state"] == "high"
+    assert live.status(week.with_columns(pl.lit(0.0).alias("gap_cfs")), normal, today=days[7])["state"] == "normal"
     assert live.status(week.head(2), normal)["state"] == "unknown"
 
 
@@ -81,3 +81,44 @@ def test_recent_rain_drops_forecast_hours():
             for b, pts in config.RAIN_POINTS.items() for lat, lon in pts}
     r = live.recent_rain(now=now, responses=resp)
     assert r.height == 3 and r["rain_upper_hudson"].to_list() == [1.0, 2.0, 3.0]
+
+
+# --- old readings must not be treated as current ---------------------------------
+
+UTC = dt.timezone.utc
+
+
+def _hourly(end, days=260):
+    n = days * 24
+    times = [end - dt.timedelta(hours=n - 1 - i) for i in range(n)]
+    rng = np.random.default_rng(1)
+    up = 6000 + 1500 * np.sin(np.arange(n) / 60) + rng.normal(0, 100, n)
+    mo = 3500 + 900 * np.sin(np.arange(n) / 45) + rng.normal(0, 100, n)
+    c = lambda s: f"{s}__{config.FLOW}"  # noqa: E731
+    return pl.DataFrame({"time": times, c("upper_hudson"): up, c("mohawk"): mo, c("green_island"): up + mo})
+
+
+LAGS = {"upper_hudson": {"lag_hours": 1}, "mohawk": {"lag_hours": 1}}
+
+
+def test_no_forecast_from_old_readings():
+    now = dt.datetime(2026, 12, 20, 12, tzinfo=UTC)
+    h = _hourly(now)
+    fresh = live.make_forecast(h, LAGS, now - dt.timedelta(days=7), now=now)
+    assert fresh["issued_utc"] == "2026-12-20T11:00Z" and fresh["valid_utc"] == "2026-12-20T23:00Z"
+    for hours in (24, 72, 120):          # the Mohawk gauge goes silent
+        c = f"mohawk__{config.FLOW}"
+        quiet = h.with_columns(pl.when(pl.col("time") > now - dt.timedelta(hours=hours)).then(None).otherwise(pl.col(c)).alias(c))
+        assert live.make_forecast(quiet, LAGS, now - dt.timedelta(days=7), now=now) is None
+
+
+def test_status_ignores_old_weeks_and_missing_gauges():
+    days = [dt.date(2026, 1, 1) + dt.timedelta(days=i) for i in range(200)]
+    normal = pl.DataFrame({"date": days, "gap_cfs": np.random.default_rng(0).normal(0, 500, 200)})
+    week = pl.DataFrame({"date": days[:7], "gap_cfs": [0.0] * 7, "outflow_cfs": [10000.0] * 7})
+    assert live.status(week, normal, today=dt.date(2026, 1, 8))["state"] == "normal"
+    assert live.status(week, normal, today=dt.date(2026, 1, 12))["days"] == 3    # Jan 5, 6 and 7
+    old = live.status(week, normal, today=dt.date(2026, 1, 20))
+    assert old["state"] == "unknown" and "from" not in old
+    none = live.daily_gap(_hourly(dt.datetime(2026, 12, 20, tzinfo=UTC), 5).drop(f"mohawk__{config.FLOW}"), LAGS)
+    assert live.status(none, normal)["state"] == "unknown"

@@ -96,6 +96,10 @@ def fetch_one(site_id: str, pcode: str, start: date, end: date,
                 pieces.append(pl.read_parquet(path))
             continue
         if len(df) == 0:
+            if path.exists():  # an empty reply is not a reason to drop a year we already have
+                print(f"  ~ {site_id} {pcode} {year}: empty reply, using the cached copy")
+                pieces.append(pl.read_parquet(path))
+                continue
             print(f"  - {site_id} {pcode} {year}: no data")
             continue
         piece = _to_polars(df)

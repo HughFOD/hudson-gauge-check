@@ -116,7 +116,9 @@ def daily(ids: set[str], start: date, end: date) -> pl.DataFrame:
     parts = []
     for year in range(start.year, end.year + 1):
         path = OUT / f"daily_{year}.parquet"
-        closed = year < date.today().year
+        # refresh last year too: a file written in late December misses that year's last days,
+        # and USGS keeps revising provisional values for months
+        closed = year < date.today().year - 1
         if path.exists() and closed:
             parts.append(pl.read_parquet(path))
             continue
