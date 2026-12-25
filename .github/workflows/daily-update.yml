@@ -12,10 +12,6 @@ on:
         description: "Publish the result to the website"
         type: boolean
         default: true
-      replay:
-        description: "Also replay the weekly check on past data (prints counts, publishes nothing)"
-        type: boolean
-        default: false
   push:
     branches: [main]
     paths: [".github/workflows/daily-update.yml", "daily_update.py"]   # test run, never publishes
@@ -74,10 +70,6 @@ jobs:
       - name: Download, analyse, rebuild the page
         if: steps.gate.outputs.run == 'true'
         run: python daily_update.py
-
-      - name: Replay the weekly check
-        if: github.event_name == 'workflow_dispatch' && inputs.replay
-        run: python tools/replay_status.py
 
       # On main this updates the website. Run by hand on another branch, it commits a preview to that branch only.
       - name: Publish

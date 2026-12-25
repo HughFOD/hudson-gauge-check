@@ -225,6 +225,8 @@ def run(run_dir: Path, cache_dir: Path, docs: Path, rain_history: pl.DataFrame |
     history_end = hist["time"].max()
 
     recent = recent_hourly(cache_dir / "recent")
+    if recent.height == 0:   # an outage, not a quiet river: fail, so the run is marked and tried again
+        raise RuntimeError("USGS returned no recent readings for any gauge")
     try:
         rain = recent_rain()
     except Exception as exc:  # weather service down: forecast without the newest rain
@@ -242,8 +244,7 @@ def run(run_dir: Path, cache_dir: Path, docs: Path, rain_history: pl.DataFrame |
 
     new = make_forecast(hourly, lags, history_end)
     log = update_log(docs / "forecast_log.csv", new, recent)
-    st = status(daily_gap(recent, lags), normal_daily) if recent.height else {"state": "unknown",
-                "headline": "Recent data unavailable", "detail": "The USGS service did not respond."}
+    st = status(daily_gap(recent, lags), normal_daily)
     result = {"generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "latest": new,
               "track": track_record(log), "status": st,
               "data_through_utc": recent["time"].max().strftime("%Y-%m-%dT%H:%MZ") if recent.height else None}

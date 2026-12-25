@@ -7,7 +7,7 @@ The rule, written down before the first run:
 - Weeks in later months above 1,000 cfs (investigate.later_episodes) are counted separately.
 - The usual range comes from the same data that is replayed, so the rates are in-sample and a little flattering.
 
-Prints the counts; the website does not use them. Run after daily_update.py.
+Prints the counts; the website does not use them. Run on your own computer after daily_update.py.
 """
 import json
 import sys
@@ -54,4 +54,4 @@ if __name__ == "__main__":
     cp = inv["changepoint"]
     daily = investigate.daily_gap(pl.read_parquet(run / "flow_balance.parquet"))
     res = replay(daily, date.fromisoformat(cp["start"]), date.fromisoformat(cp["end"]), inv["later_episodes"])
-    print("::notice title=Weekly check replay::" + json.dumps(res))
+    print(json.dumps({"in_sample": True, **res}))

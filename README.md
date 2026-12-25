@@ -149,7 +149,7 @@ gauge and returns it to the Hudson above Green Island, so it was the obvious can
 canal open (591 cfs) as closed (639 cfs), and moved the expected way at only 3 of 5 openings and
 closings. It only looked seasonal in percent because summer flows are low (6,640 vs 18,440 cfs).
 
-**What it actually is: a year-long step.** From December 2022 to November 2023 the gap jumps to a
+**What it actually is: a year-long step.** Counting whole months, from December 2022 to November 2023 the gap jumps to a
 median of 2,597 cfs, then falls back; outside that stretch it is 99 cfs (+0.7%). A gap that lasts about a year
 looks more like a measurement problem than the weather, but the cause is not known.
 `step7_investigate.py` compares each gauge with the USGS field crews' hand measurements to find

@@ -335,7 +335,7 @@ def build(root: Path) -> Path:
         listed = texts[0] if len(texts) == 1 else ", ".join(texts[:-1]) + " and " + texts[-1]
         since = (f"<p>It has come back since, for shorter spells: {listed}, when the monthly gap was again above "
                  f"1,000 cfs. The newest months use provisional data, which USGS may still revise. The check at the "
-                 f"top of the page shows this week's gap. Daily noise is large, so a step this size shows up over "
+                 f"top of the page looks at the last 7 days. Daily noise is large, so a step this size shows up over "
                  f"weeks, not days.</p>")
 
     step_block = ""
@@ -495,7 +495,10 @@ def build(root: Path) -> Path:
   {table}</div>
 </div>"""
 
-    built = datetime.now(timezone.utc)
+    from zoneinfo import ZoneInfo
+    ny = ZoneInfo("America/New_York")
+    built_utc = datetime.now(timezone.utc)
+    built = built_utc.astimezone(ny)
     lv = s.get("live")
     if lv:
         st = lv.get("status") or {}
@@ -524,8 +527,6 @@ def build(root: Path) -> Path:
                        '<p><b>No forecast today.</b> At least one gauge has no reliable reading from the last few hours, '
                        f'so a forecast would not be a fair test.</p>{track}{log_link}</div>')
         else:
-            from zoneinfo import ZoneInfo
-            ny = ZoneInfo("America/New_York")
             t0 = datetime.strptime(f["issued_utc"], "%Y-%m-%dT%H:%MZ").replace(tzinfo=timezone.utc).astimezone(ny)
             t1 = datetime.strptime(f["valid_utc"], "%Y-%m-%dT%H:%MZ").replace(tzinfo=timezone.utc).astimezone(ny)
             fc_card = (f'<div class="card"><span class="state">12-hour forecast · Green Island</span>'
@@ -553,16 +554,22 @@ def build(root: Path) -> Path:
   <h2>Are the gauges agreeing this week?</h2>
   <p class="callout" data-stale hidden><b>Last updated {built:%B %-d, %Y}.</b> Daily updates have paused, so these are not today's readings.</p>
   <p class="narrow">This check runs every day on the newest USGS readings. They are provisional, so USGS may revise them.
-  The page also forecasts Green Island's flow 12 hours after the latest reading.</p>
+  When all three gauges have recent readings, the page also forecasts Green Island's flow 12 hours ahead.</p>
   <div class="today">{status_card}{fc_card}</div>
 </section>"""
 
     repo = f'<a class="btn ghost" href="{e(REPO_URL)}">Code on GitHub</a>' if REPO_URL else ""
-    best_sentence = (f"{MODELS[best12[0]]} cut 12-hour forecast error by {best12[1]:.0%}." if best12 else "")
+    best_sentence = (f"{MODELS[best12[0]]} cut 12-hour forecast error by {best12[1]:.0%}." if best12 and best12[1] > 0 else
+                     "No model beat \"no change\" at 12 hours." if best12 else "")
+    phys12 = live12["physics"]["skill"] if live12 else 0
+    phys_sentence = ("The pure mass-balance forecast lost to \"no change\", because it cannot correct for the offset." if phys12 < 0 else "")
+    n_scored = ((lv or {}).get("track") or {}).get("n", 0)
+    short_record = " The record of live forecasts is still too short to confirm the back-tested skill." if n_scored < MIN_SCORED else ""
+    forecast_title = "Forecasting helps, modestly" if best_skill > 0 else "Forecasting does not beat \"no change\""
     live_sentence = (f"The forecast at the top of the page uses {MODELS['hybrid'].lower()}, which "
-                     + (f"cut it by {best_skill:.0%}." if best_skill > 0 else "did not beat \"no change\" at 12 hours.")) if live12 else ""
+                     + (f"cut the error by {best_skill:.0%}." if best_skill > 0 else "did not beat \"no change\" at 12 hours.")) if live12 else ""
     low = s.get("lowest_month")
-    winter = (f" In some winter months it reads well below them instead, by {abs(low['gap']):,.0f} cfs in {low['month']:%B %Y}. "
+    winter = (f" In some winter months Green Island reads well below the two rivers instead, by {abs(low['gap']):,.0f} cfs in {low['month']:%B %Y}. "
               f"Ice at a gauge is one possible reason, but this has not been checked."
               if low and low["gap"] < -2000 and low["month"].month in (12, 1, 2, 3) else "")
     outside_sentence = (f" Outside the offset period described below, it is {pct(s['gap_outside_pct'], True)}." if "gap_outside_pct" in s else "")
@@ -606,7 +613,7 @@ def build(root: Path) -> Path:
   <div class="stat"><b>{s['readings']:,}</b><span>sensor readings checked, every 15 minutes for {n_years} years</span></div>
   <div class="stat"><b>{pct(100 * s['flagged'] / s['readings'])}</b><span>flagged as unreliable: stuck, spiking, iced or estimated</span></div>
   <div class="stat"><b>{e(stat3[0])}</b><span>{e(stat3[1])}</span></div>
-  <div class="stat"><b>{best_skill:.0%}</b><span>less 12-hour forecast error than assuming the river stays the same, in back-testing</span></div>
+  <div class="stat"><b>{abs(best_skill):.0%}</b><span>{"less" if best_skill >= 0 else "more"} 12-hour forecast error than assuming the river stays the same, in back-testing</span></div>
 </div></div>
 
 <main class="wrap">
@@ -653,12 +660,11 @@ def build(root: Path) -> Path:
   <tbody>{grows}</tbody></table></div></div>
 </div>
 <div class="finding">
-  <div><div class="tag">Finding {5 + bool(which_block) + bool(network_block)}</div><h3>Forecasting helps, modestly</h3>
+  <div><div class="tag">Finding {5 + bool(which_block) + bool(network_block)}</div><h3>{forecast_title}</h3>
   <p>Four models predict Green Island's flow ahead of time, each compared with assuming no change. Each is trained only on the past and scored on the
   future, as it would be used. Skill is the share of error removed compared with assuming the flow stays the same.</p>
-  <p>{best_sentence} {live_sentence} The pure mass-balance forecast lost to "no change", because it cannot correct
-  for the offset. The 90% ranges are tuned on recent errors and hold about as well as the table shows overall, but less
-  well in winter, when ice makes the river harder to predict. The live record above is still too short to confirm the back-tested skill.</p></div>
+  <p>{best_sentence} {live_sentence} {phys_sentence} The 90% ranges are tuned on recent errors and hold about as well as the table shows overall, but less
+  well in winter, when ice makes the river harder to predict.{short_record}</p></div>
   <div class="evidence"><div class="tablewrap"><table><thead><tr><th>Ahead</th>{fhead}<th>Inside 90% range</th></tr></thead><tbody>{frows}</tbody></table></div>
   <p class="muted" style="font-size:.85rem;margin-top:.5rem">Best model per horizon in green. Negative means worse than "no change".</p>
   {fig('storm_forecast', 'The largest storm in the test period: 12-hour-ahead forecasts against what was measured, with the 90% range.')}</div>
@@ -670,7 +676,7 @@ def build(root: Path) -> Path:
   <div class="learned">
     <div><b>Physics beats rules</b><span>A sensor drifting out of calibration still reports believable numbers. Only checking it against its neighbours exposes it.</span></div>
     <div><b>Units matter</b><span>In percent, the gap looked strongly seasonal. In cubic feet per second much of that pattern went away, which made the canal an unlikely explanation.</span></div>
-    <div><b>Report what lost</b><span>The simple physics forecast lost to "no change". Saying so is more useful than hiding it.</span></div>
+    <div><b>Report what lost</b><span>In the first full run, the simple physics forecast lost to "no change". Saying so is more useful than hiding it.</span></div>
   </div>
 </section>
 
@@ -685,7 +691,7 @@ def build(root: Path) -> Path:
 
 <footer>{'<a href="' + e(REPO_URL) + '">Code on GitHub</a> · ' if REPO_URL else ''}Data: U.S. Geological Survey; rainfall from Open-Meteo.
 Results from run <code>{e(s['run'])}</code>, generated {built:%B %-d, %Y}.</footer>
-</main>{SCRIPT.replace("BUILT", built.strftime("%Y-%m-%dT%H:%MZ"))}</body></html>"""
+</main>{SCRIPT.replace("BUILT", built_utc.strftime("%Y-%m-%dT%H:%MZ"))}</body></html>"""
     (docs / "index.html").write_text(page, encoding="utf-8")
     return docs / "index.html"
 
