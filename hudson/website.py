@@ -564,9 +564,9 @@ def build(root: Path) -> Path:
     phys12 = live12["physics"]["skill"] if live12 else 0
     phys_sentence = ("The pure mass-balance forecast lost to \"no change\", because it cannot correct for the offset." if phys12 < 0 else "")
     n_scored = ((lv or {}).get("track") or {}).get("n", 0)
-    short_record = " The record of live forecasts is still too short to confirm the back-tested skill." if n_scored < MIN_SCORED else ""
+    short_record = " The record of live forecasts is still too short to confirm the back-tested skill." if lv and n_scored < MIN_SCORED else ""
     forecast_title = "Forecasting helps, modestly" if best_skill > 0 else "Forecasting does not beat \"no change\""
-    live_sentence = (f"The forecast at the top of the page uses {MODELS['hybrid'].lower()}, which "
+    live_sentence = (f"The daily forecast uses {MODELS['hybrid'].lower()}, which "
                      + (f"cut the error by {best_skill:.0%}." if best_skill > 0 else "did not beat \"no change\" at 12 hours.")) if live12 else ""
     low = s.get("lowest_month")
     winter = (f" In some winter months Green Island reads well below the two rivers instead, by {abs(low['gap']):,.0f} cfs in {low['month']:%B %Y}. "
