@@ -330,6 +330,7 @@ def build(root: Path) -> Path:
         episodes.append({"start": str(a), "end": str(b), "months": n})
     since = ""
     if episodes:
+        answer += " Shorter spells have followed."
         texts = [months_text(ep) for ep in episodes]
         listed = texts[0] if len(texts) == 1 else ", ".join(texts[:-1]) + " and " + texts[-1]
         since = (f"<p>It has come back since, for shorter spells: {listed}, when the monthly gap was again above "
@@ -581,7 +582,7 @@ def build(root: Path) -> Path:
     <div class="eyebrow">Data validation · Hudson River, New York</div>
     <h1>Mass-Balance Validation of Streamflow Gauges at the Hudson–Mohawk Confluence</h1>
     <p class="lede">This project checks whether three river gauges near Troy, New York, agree with each other. It uses a basic
-    principle of chemical engineering: <b>water is conserved</b>, so the flow in must equal the flow out. The U.S. Geological
+    principle of chemical engineering: <b>water is conserved</b>, so flow in must equal flow out. The U.S. Geological
     Survey (USGS) runs the gauges. Anyone who uses their data can see here when the readings may be unreliable.</p>
     <div class="answer"><b>Main result</b><span>{e(answer)}</span></div>
     <p class="latest"><a href="#today" data-latest>{e(latest_line)}</a></p>
