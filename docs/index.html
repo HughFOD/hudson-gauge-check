@@ -102,8 +102,8 @@ footer{margin-top:4rem;padding:2rem 0 3rem;border-top:1px solid var(--line);font
     <p class="lede">This project checks whether three river gauges near Troy, New York, agree with each other. It uses a basic
     principle of chemical engineering: <b>water is conserved</b>, so flow in must equal flow out. The U.S. Geological
     Survey (USGS) runs the gauges. Anyone who uses their data can see here when the readings may be unreliable.</p>
-    <div class="answer"><b>Main result</b><span>Green Island usually reads about 2% higher than the two rivers combined, though single weeks vary much more. From November 2022 to December 2023 that difference grew by about 2,000 cubic feet per second (cfs), with a 95% range of 1,500 to 2,800. Independent gauges upstream point to the Green Island record. Shorter spells have followed.</span></div>
-    <p class="latest"><a href="#today" data-latest>Latest check, Dec 18 to Dec 24: Green Island is within its usual range.</a></p>
+    <div class="answer"><b>Main result</b><span>Green Island usually reads about 2% higher than the two rivers combined, though single weeks vary much more. From November 2022 to December 2023 that difference grew by about 2,000 cubic feet per second (cfs), with a 95% range of 1,500 to 2,700. Independent gauges upstream point to the Green Island record. Shorter spells have followed.</span></div>
+    <p class="latest"><a href="#today" data-latest>Latest check, Dec 19 to Dec 25: Green Island is within its usual range.</a></p>
     <div class="btns"><a class="btn primary" href="#findings">See the findings</a><a class="btn ghost" href="https://github.com/HughFOD/hudson-gauge-check">Code on GitHub</a></div>
   </div>
   <div><svg class="confluence" viewBox="0 0 520 312" role="img" aria-label="The upper Hudson and Mohawk rivers join and flow past the Green Island gauge">
@@ -111,8 +111,8 @@ footer{margin-top:4rem;padding:2rem 0 3rem;border-top:1px solid var(--line);font
     <path class="r" d="M70 270 C 210 270, 230 165, 330 165" stroke-width="6.0"/>
     <path class="r" d="M330 165 L 440 165" stroke-width="12.0"/>
     <circle class="g" cx="70" cy="60" r="8"/><circle class="g" cx="70" cy="270" r="8"/><circle class="g" cx="450" cy="165" r="8"/>
-    <text class="n" x="70" y="35" text-anchor="start">Upper Hudson</text><text class="q" x="70" y="96">6,470 cfs</text>
-    <text class="n" x="70" y="305">Mohawk</text><text class="q" x="70" y="246">3,680 cfs</text>
+    <text class="n" x="70" y="35" text-anchor="start">Upper Hudson</text><text class="q" x="70" y="96">6,475 cfs</text>
+    <text class="n" x="70" y="305">Mohawk</text><text class="q" x="70" y="246">3,684 cfs</text>
     <text class="n" x="450" y="138" text-anchor="end">Green Island</text><text class="q" x="450" y="200" text-anchor="end">11,175 cfs</text>
   </svg>
   <p class="caption">Median flow at each gauge, 2022–2026. Medians do not add exactly. Line width shows flow.</p>
@@ -121,10 +121,10 @@ footer{margin-top:4rem;padding:2rem 0 3rem;border-top:1px solid var(--line);font
 </div></header>
 
 <div class="strip"><div class="wrap">
-  <div class="stat"><b>1,204,424</b><span>sensor readings checked, every 15 minutes for five years</span></div>
+  <div class="stat"><b>1,205,192</b><span>sensor readings checked, every 15 minutes for five years</span></div>
   <div class="stat"><b>6.2%</b><span>flagged as unreliable: stuck, spiking, iced or estimated</span></div>
   <div class="stat"><b>13 months</b><span>when Green Island read well above the two rivers feeding it</span></div>
-  <div class="stat"><b>21%</b><span>less 12-hour forecast error than assuming the river stays the same, in back-testing</span></div>
+  <div class="stat"><b>22%</b><span>less 12-hour forecast error than assuming the river stays the same, in back-testing</span></div>
 </div></div>
 
 <main class="wrap">
@@ -132,10 +132,10 @@ footer{margin-top:4rem;padding:2rem 0 3rem;border-top:1px solid var(--line);font
 <section id="today">
   <div class="tag">Latest check · updated daily</div>
   <h2>Are the gauges agreeing this week?</h2>
-  <p class="callout" data-stale hidden><b>Last updated December 25, 2026.</b> Daily updates have paused, so these are not today's readings.</p>
+  <p class="callout" data-stale hidden><b>Last updated December 26, 2026.</b> Daily updates have paused, so these are not today's readings.</p>
   <p class="narrow">This check runs every day on the newest USGS readings. They are provisional, so USGS may revise them.
   When all three gauges have recent readings, the page also forecasts Green Island's flow 12 hours ahead.</p>
-  <div class="today"><div class="card"><span class="state normal">Usual range</span><b class="big">+325 cfs</b><p><b>The gap is within its usual range.</b> The median gap over 7 days was +325 cfs (+2.3%). A positive gap means Green Island read higher than the two rivers combined. Outside the long offset, 9 weeks in 10 fall between -2,863 and +2,028 cfs. One week in this range does not rule out a longer problem.</p><p>Days checked: Dec 18 to Dec 24.</p></div><div class="card"><span class="state">12-hour forecast · Green Island</span><b class="big">38,325 cfs</b><p data-expires="2026-12-25T17:00Z" hidden><b>This time has passed.</b> The next forecast comes with the next daily update.</p><p>Forecast for 12 PM Fri Dec 25 (New York time), 90% range 20,154–48,577 cfs. Made from readings up to 12 AM Fri Dec 25, when the river was at 21,650 cfs.</p><p>Track record: 24 forecasts checked. The average miss was 1,432 cfs, against 1,604 cfs for assuming no change. That is too few forecasts to rule out luck. 24 of 24 landed inside the 90% range.</p><p><a href="forecast_log.csv">Every forecast so far (CSV)</a></p></div></div>
+  <div class="today"><div class="card"><span class="state normal">Usual range</span><b class="big">+251 cfs</b><p><b>The gap is within its usual range.</b> The median gap over 7 days was +251 cfs (+1.8%). A positive gap means Green Island read higher than the two rivers combined. Outside the long offset, 9 weeks in 10 fall between -2,863 and +2,028 cfs. One week in this range does not rule out a longer problem.</p><p>Days checked: Dec 19 to Dec 25.</p></div><div class="card"><span class="state">12-hour forecast · Green Island</span><b class="big">60,484 cfs</b><p data-expires="2026-12-26T18:00Z" hidden><b>This time has passed.</b> The next forecast comes with the next daily update.</p><p>Forecast for 1 PM Sat Dec 26 (New York time), 90% range 46,400–82,409 cfs. Made from readings up to 1 AM Sat Dec 26, when the river was at 79,025 cfs.</p><p>Track record: 26 forecasts checked. The average miss was 3,690 cfs, against 4,751 cfs for assuming no change. That is too few forecasts to rule out luck. 24 of 26 landed inside the 90% range.</p><p><a href="forecast_log.csv">Every forecast so far (CSV)</a></p></div></div>
 </section>
 <section id="idea">
   <div class="idea">
@@ -172,7 +172,7 @@ footer{margin-top:4rem;padding:2rem 0 3rem;border-top:1px solid var(--line);font
   <p>The gap looks seasonal, and the Erie Canal diverts part of the Mohawk around its gauge and returns it to the
   Hudson above Green Island, so it is the obvious candidate. I tested it against the canal's real opening and
   closing dates for 2022–2026, leaving out the offset year.</p>
-  <p>In cubic feet per second the gap is 379 cfs larger with the canal open than closed (95% range -151 to +1,062 cfs). The gap moved the expected way at only 2 of 5
+  <p>In cubic feet per second the gap is 384 cfs larger with the canal open than closed (95% range -151 to +1,057 cfs). The gap moved the expected way at only 2 of 5
   openings and closings. Much of the seasonal look comes from using percent, because the river is low in
   late summer. Whatever the canal adds, it is far too small to make a year-long 2,000 cfs step.</p></div>
   <div class="evidence"><figure><img src="img/monthly_gap.png" alt="Median daily gap by month (cfs). Blue bands: canal open. Orange: months above 1,000 cfs." loading="lazy"><figcaption>Median daily gap by month (cfs). Blue bands: canal open. Orange: months above 1,000 cfs.</figcaption></figure></div>
@@ -181,17 +181,17 @@ footer{margin-top:4rem;padding:2rem 0 3rem;border-top:1px solid var(--line);font
 <div class="finding">
   <div><div class="tag">Finding 3</div><h3>The real pattern is a year-long step</h3>
   <p>From November 2022 to December 2023 the gap rises by about 2,000 cfs, then falls
-  back. The exact end date is uncertain, because Green Island has few usable readings in 2024. Outside that period the median daily gap is 266 cfs
+  back. The exact end date is uncertain, because Green Island has few usable readings in 2024. Outside that period the median daily gap is 260 cfs
   (+2.0%).</p>
   <p>The cause is not known. A gap that lasts about a year looks more like a measurement problem than the weather. A change
   in how the dams or locks were run has not been ruled out. The gap also tends to be larger in autumn, which this
   project does not explain. USGS has since approved the record for that year, so the offset is still in the official data.</p>
   </div>
   <div class="evidence"><div class="tablewrap"><table><thead><tr><th></th><th>Best estimate</th><th>95% range</th></tr></thead><tbody>
-  <tr><td>Started</td><td>Nov 13, 2022</td><td>Aug 2022 – Feb 2023</td></tr>
+  <tr><td>Started</td><td>Nov 13, 2022</td><td>Aug 2022 – Mar 2023</td></tr>
   <tr><td>Ended</td><td>Dec 18, 2023</td><td>Sep 2023 – Sep 2024</td></tr>
-  <tr><td>Size of the step</td><td>+2,047 cfs</td><td>+1,515 to +2,763 cfs</td></tr>
-  <tr><td>Fitted level the rest of the time (mean)</td><td>+16 cfs</td><td>-390 to +380 cfs</td></tr>
+  <tr><td>Size of the step</td><td>+2,047 cfs</td><td>+1,521 to +2,749 cfs</td></tr>
+  <tr><td>Fitted level the rest of the time (mean)</td><td>+16 cfs</td><td>-393 to +361 cfs</td></tr>
   </tbody></table></div>
   <p class="muted" style="font-size:.85rem;margin-top:.5rem">Fitted as a step that switches on and then off, choosing the two dates
   that explain the daily gap best. Ranges from refitting 1,000 times on the data reshuffled in
@@ -207,7 +207,7 @@ footer{margin-top:4rem;padding:2rem 0 3rem;border-top:1px solid var(--line);font
   and the Mohawk at Schenectady above Cohoes. A gauge that reads correctly keeps a steady ratio to its neighbours.</p>
   <p>Compared with independent USGS gauges further upstream, Green Island read +9% more than usual during the offset (95% range +3% to +16%). Upper Hudson moved -3%, within its normal wobble. Mohawk at Cohoes moved +2%, within its normal wobble. On its own that ratio shift accounts for roughly half of the step, so it points to Green Island without explaining the whole gap.</p><p>The USGS crews' hand measurements lean the same way but are too noisy to settle it. During the offset, Green Island's daily average ran a median +17% above the crews' measurements (8 visits), against +8% at other times, and single visits range widely. Green Island sits by the Troy dam, where flow swings within a day, and the data gives only the date of each visit, so each is compared with the day's average.</p><p>It has come back since, for shorter spells: December 2024, October–November 2025 and November 2026, when the monthly gap was again above 1,000 cfs. The newest months use provisional data, which USGS may still revise. The check at the top of the page looks at the last 7 days. Daily noise is large, so a step this size shows up over weeks, not days.</p></div>
   <div class="evidence"><figure><img src="img/neighbours.png" alt="Each gauge against the gauges upstream of it, by month, as % above its usual ratio. Months with fewer than 15 ice-free days are left out." loading="lazy"><figcaption>Each gauge against the gauges upstream of it, by month, as % above its usual ratio. Months with fewer than 15 ice-free days are left out.</figcaption></figure>
-  <div class="tablewrap" style="margin-top:1rem"><table><thead><tr><th>Gauge vs. upstream gauges</th><th>During the offset</th><th>95% range</th></tr></thead><tbody><tr><td>Upper Hudson</td><td class="">-2.6%</td><td>-5.8% to +1.5%</td></tr><tr><td>Mohawk at Cohoes</td><td class="">+1.6%</td><td>-2.8% to +5.4%</td></tr><tr><td>Green Island</td><td class="neg">+9.2%</td><td>+3.2% to +15.9%</td></tr></tbody></table></div><div class="tablewrap" style="margin-top:1rem"><table><thead><tr><th>Gauge vs. hand measurements</th><th>During the offset</th><th>Other times</th></tr></thead><tbody><tr><td>Upper Hudson</td><td>-4% <span class="muted">(2)</span></td><td>-1% <span class="muted">(9)</span></td></tr><tr><td>Mohawk at Cohoes</td><td>+3% <span class="muted">(6)</span></td><td>-1% <span class="muted">(20)</span></td></tr><tr><td>Green Island</td><td>+17% <span class="muted">(8)</span></td><td>+8% <span class="muted">(8)</span></td></tr></tbody></table></div><p class="muted" style="font-size:.85rem;margin-top:.5rem">Median difference between the gauge's average for the day and the USGS crew's measurement that day; number of visits in brackets.</p></div>
+  <div class="tablewrap" style="margin-top:1rem"><table><thead><tr><th>Gauge vs. upstream gauges</th><th>During the offset</th><th>95% range</th></tr></thead><tbody><tr><td>Upper Hudson</td><td class="">-2.6%</td><td>-5.8% to +1.5%</td></tr><tr><td>Mohawk at Cohoes</td><td class="">+1.5%</td><td>-2.8% to +5.4%</td></tr><tr><td>Green Island</td><td class="neg">+9.2%</td><td>+3.3% to +15.9%</td></tr></tbody></table></div><div class="tablewrap" style="margin-top:1rem"><table><thead><tr><th>Gauge vs. hand measurements</th><th>During the offset</th><th>Other times</th></tr></thead><tbody><tr><td>Upper Hudson</td><td>-4% <span class="muted">(2)</span></td><td>-1% <span class="muted">(9)</span></td></tr><tr><td>Mohawk at Cohoes</td><td>+3% <span class="muted">(6)</span></td><td>-1% <span class="muted">(20)</span></td></tr><tr><td>Green Island</td><td>+17% <span class="muted">(8)</span></td><td>+8% <span class="muted">(8)</span></td></tr></tbody></table></div><p class="muted" style="font-size:.85rem;margin-top:.5rem">Median difference between the gauge's average for the day and the USGS crew's measurement that day; number of visits in brackets.</p></div>
 </div>
 
 <div class="finding">
@@ -235,15 +235,15 @@ footer{margin-top:4rem;padding:2rem 0 3rem;border-top:1px solid var(--line);font
   only published estimated values every two hours, and the Mohawk gauge's water-quality sensors (conductance and temperature) were stuck or
   spiking for long stretches.</p></div>
   <div class="evidence"><div class="tablewrap"><table><thead><tr><th>Flow gauge</th><th>Readings</th><th>Flagged</th><th>Estimated</th><th>Stuck</th><th>Spikes</th></tr></thead>
-  <tbody><tr><td>Green Island</td><td>148,685</td><td>8.7%</td><td>12,398</td><td>3,090</td><td>518</td></tr><tr><td>Mohawk at Cohoes</td><td>173,996</td><td>0.3%</td><td>0</td><td>129</td><td>428</td></tr><tr><td>Upper Hudson</td><td>173,399</td><td>4.3%</td><td>2,346</td><td>5,021</td><td>220</td></tr></tbody></table></div></div>
+  <tbody><tr><td>Green Island</td><td>148,781</td><td>8.7%</td><td>12,398</td><td>3,090</td><td>517</td></tr><tr><td>Mohawk at Cohoes</td><td>174,092</td><td>0.3%</td><td>0</td><td>129</td><td>428</td></tr><tr><td>Upper Hudson</td><td>173,495</td><td>4.3%</td><td>2,346</td><td>5,021</td><td>220</td></tr></tbody></table></div></div>
 </div>
 <div class="finding">
   <div><div class="tag">Finding 7</div><h3>Forecasting helps, modestly</h3>
   <p>Four models predict Green Island's flow ahead of time, each compared with assuming no change. Each is trained only on the past and scored on the
   future, as it would be used. Skill is the share of error removed compared with assuming the flow stays the same.</p>
-  <p>Boosted trees cut 12-hour forecast error by 26%. The daily forecast uses balance + trees, which cut the error by 21%. The pure mass-balance forecast lost to "no change", because it cannot correct for the offset. The 90% ranges are tuned on recent errors and hold about as well as the table shows overall, but less
+  <p>Boosted trees cut 12-hour forecast error by 25%. The daily forecast uses balance + trees, which cut the error by 22%. The pure mass-balance forecast lost to "no change", because it cannot correct for the offset. The 90% ranges are tuned on recent errors and hold about as well as the table shows overall, but less
   well in winter, when ice makes the river harder to predict. The record of live forecasts is still too short to confirm the back-tested skill.</p></div>
-  <div class="evidence"><div class="tablewrap"><table><thead><tr><th>Ahead</th><th>Mass balance</th><th>Linear (ridge)</th><th>Boosted trees</th><th>Balance + trees</th><th>Inside 90% range</th></tr></thead><tbody><tr><td>6 hours</td><td class="neg">-13%</td><td class="">+6%</td><td class="best">+19%</td><td class="">+16%</td><td>88%</td></tr><tr><td>12 hours</td><td class="neg">-1%</td><td class="">+14%</td><td class="best">+26%</td><td class="">+21%</td><td>88%</td></tr><tr><td>24 hours</td><td class="neg">-9%</td><td class="">+16%</td><td class="best">+16%</td><td class="">+14%</td><td>87%</td></tr></tbody></table></div>
+  <div class="evidence"><div class="tablewrap"><table><thead><tr><th>Ahead</th><th>Mass balance</th><th>Linear (ridge)</th><th>Boosted trees</th><th>Balance + trees</th><th>Inside 90% range</th></tr></thead><tbody><tr><td>6 hours</td><td class="neg">-13%</td><td class="">+6%</td><td class="best">+19%</td><td class="">+17%</td><td>88%</td></tr><tr><td>12 hours</td><td class="neg">-1%</td><td class="">+14%</td><td class="best">+25%</td><td class="">+22%</td><td>88%</td></tr><tr><td>24 hours</td><td class="neg">-9%</td><td class="best">+16%</td><td class="">+16%</td><td class="">+14%</td><td>88%</td></tr></tbody></table></div>
   <p class="muted" style="font-size:.85rem;margin-top:.5rem">Best model per horizon in green. Negative means worse than "no change".</p>
   <figure><img src="img/storm_forecast.png" alt="The largest storm in the test period: 12-hour-ahead forecasts against what was measured, with the 90% range." loading="lazy"><figcaption>The largest storm in the test period: 12-hour-ahead forecasts against what was measured, with the 90% range.</figcaption></figure></div>
 </div>
@@ -268,10 +268,10 @@ footer{margin-top:4rem;padding:2rem 0 3rem;border-top:1px solid var(--line);font
 </section>
 
 <footer><a href="https://github.com/HughFOD/hudson-gauge-check">Code on GitHub</a> · Data: U.S. Geological Survey; rainfall from Open-Meteo.
-Results from run <code>2022-01-01_2026-12-18</code>, generated December 25, 2026.</footer>
+Results from run <code>2022-01-01_2026-12-19</code>, generated December 26, 2026.</footer>
 </main><script>
 (function(){
-  var now=Date.now(), built=Date.parse("2026-12-25T06:29Z");
+  var now=Date.now(), built=Date.parse("2026-12-26T07:28Z");
   document.querySelectorAll("[data-expires]").forEach(function(p){if(now>Date.parse(p.dataset.expires))p.hidden=false});
   if(now-built>3*864e5){
     document.querySelectorAll("[data-stale]").forEach(function(p){p.hidden=false});
