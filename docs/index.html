@@ -22,9 +22,11 @@ a{color:var(--river)}a:focus-visible,.btn:focus-visible{outline:2px solid var(--
 /* hero */
 .hero{background:var(--hero);color:var(--hero-ink);position:relative;overflow:hidden}
 .hero .wrap.home{display:block;padding-top:1.4rem;padding-bottom:0;font:500 .8rem/1 var(--mono);position:relative}.hero .home a{color:var(--hero-muted);text-decoration:none}.hero .home a:hover{color:var(--hero-ink);text-decoration:underline}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:3rem;align-items:center;padding-top:4.5rem;padding-bottom:4.5rem}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:0 3rem;padding-top:4.5rem;padding-bottom:4.5rem}
 .eyebrow{font:500 .78rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--signal)}
 h1{font:700 clamp(1.6rem,2.9vw,2.35rem)/1.18 var(--display);font-stretch:100%;letter-spacing:-.01em;margin:.9rem 0 1.2rem;text-wrap:balance}
+.hero .diagram{grid-column:2;grid-row:1/span 2;align-self:center}
+.lede a,.for a{color:var(--hero-ink)}.for{max-width:36rem;margin:0 0 1.6rem;font-size:1rem}
 .lede{font-size:1.2rem;line-height:1.55;color:var(--hero-ink);max-width:36rem;margin:0 0 1.6rem}
 .answer{border-left:3px solid var(--signal);padding:.2rem 0 .2rem 1rem;margin:0 0 2rem;max-width:36rem}
 .answer b{display:block;font:700 1.05rem var(--display);font-stretch:105%;margin-bottom:.3rem;color:#fff}
@@ -90,7 +92,7 @@ code{font-family:var(--mono);font-size:.88em}
 .state.normal{color:var(--good)}.state.high,.state.low{color:var(--bad)}.state.unknown{color:var(--muted)}
 footer{margin-top:4rem;padding:2rem 0 3rem;border-top:1px solid var(--line);font-size:.88rem;color:var(--muted)}
 @media (max-width:600px){.tablewrap table{font-size:.82rem}.tablewrap td,.tablewrap th{padding-left:.45rem;padding-right:.45rem;white-space:normal}}
-@media (max-width:860px){.hero .wrap,.idea,.finding{grid-template-columns:minmax(0,1fr)}.hero .wrap{gap:2rem;padding-top:3rem;padding-bottom:3rem}
+@media (max-width:860px){.hero .wrap,.idea,.finding{grid-template-columns:minmax(0,1fr)}.hero .wrap{padding-top:3rem;padding-bottom:3rem}.hero .diagram{grid-column:1;grid-row:auto;margin-bottom:2rem}
 .strip .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
 .steps,.learned,.built,.today{grid-template-columns:minmax(0,1fr)}.ticks{display:none}section{padding-top:3rem}}
 </style></head><body>
@@ -98,15 +100,12 @@ footer{margin-top:4rem;padding:2rem 0 3rem;border-top:1px solid var(--line);font
 <header class="hero"><div class="ticks" aria-hidden="true"></div><div class="wrap home"><a href="https://hughod.com/">Hugh O'Donnell</a></div><div class="wrap">
   <div>
     <div class="eyebrow">Data validation · Hudson River, New York</div>
-    <h1>Mass-Balance Validation of Streamflow Gauges at the Hudson–Mohawk Confluence</h1>
-    <p class="lede">This project checks whether three river gauges near Troy, New York, agree with each other. It uses a basic
-    principle of chemical engineering: <b>water is conserved</b>, so flow in must equal flow out. The U.S. Geological
-    Survey (USGS) runs the gauges. Anyone who uses their data can see here when the readings may be unreliable.</p>
-    <div class="answer"><b>Main result</b><span>Green Island usually reads about 2% higher than the two rivers combined, though single weeks vary much more. From November 2022 to December 2023 that difference grew by about 2,000 cubic feet per second (cfs), with a 95% range of 1,500 to 2,700. Independent gauges upstream point to the Green Island record. Shorter spells have followed.</span></div>
-    <p class="latest"><a href="#today" data-latest>Latest check, Dec 24 to Dec 30: Green Island is within its usual range.</a></p>
-    <div class="btns"><a class="btn primary" href="#findings">See the findings</a><a class="btn ghost" href="https://github.com/HughFOD/hudson-gauge-check">Code on GitHub</a></div>
+    <h1>Do three Hudson River gauges agree?</h1>
+    <p class="lede">This project checks whether three river gauges near Troy, New York, agree with each other. The Hudson and
+    Mohawk rivers meet there, so the downstream gauge, at Green Island, should read about the same as the two upstream gauges
+    added together. <a href="https://hughod.com/notes/hudson.html">What is this?</a></p>
   </div>
-  <div><svg class="confluence" viewBox="0 0 520 312" role="img" aria-label="The upper Hudson and Mohawk rivers join and flow past the Green Island gauge">
+  <div class="diagram"><svg class="confluence" viewBox="0 0 520 312" role="img" aria-label="The upper Hudson and Mohawk rivers join and flow past the Green Island gauge">
     <path class="r" d="M70 60 C 210 60, 230 165, 330 165" stroke-width="8.2"/>
     <path class="r" d="M70 270 C 210 270, 230 165, 330 165" stroke-width="6.0"/>
     <path class="r" d="M330 165 L 440 165" stroke-width="12.0"/>
@@ -118,6 +117,13 @@ footer{margin-top:4rem;padding:2rem 0 3rem;border-top:1px solid var(--line);font
   <p class="caption">Median flow at each gauge, 2022–2026. Medians do not add exactly. Line width shows flow.</p>
   <p class="unit"><b>1 cfs</b> is one cubic foot of water, about 28 litres, flowing past a gauge each second.
   Green Island's typical 11,250 cfs is roughly 320,000 litres every second.</p></div>
+  <div>
+    <div class="answer"><b>What I found</b><span>Most of the time, the gauges agree. Green Island usually reads about 2% higher than the two upstream gauges combined, though single weeks vary much more. From November 2022 to December 2023, the difference grew by about 2,000 cubic feet per second (cfs). Comparisons with other gauges further upstream suggest the problem is at Green Island, but I don&#x27;t know the cause. The gap has widened again since, for shorter spells.</span></div>
+    <p class="for">The U.S. Geological Survey (USGS) runs the gauges. Anyone who uses their data can see here when the readings
+    may be unreliable.</p>
+    <p class="latest"><a href="#today" data-latest>Latest check, Dec 25 to Dec 31: Green Island is within its usual range.</a></p>
+    <div class="btns"><a class="btn primary" href="#findings">See the findings</a><a class="btn ghost" href="https://github.com/HughFOD/hudson-gauge-check">Code on GitHub</a></div>
+  </div>
 </div></header>
 
 <div class="strip"><div class="wrap">
@@ -135,7 +141,7 @@ footer{margin-top:4rem;padding:2rem 0 3rem;border-top:1px solid var(--line);font
   <p class="callout" data-stale hidden><b>Last updated December 31, 2026.</b> Daily updates have paused, so these are not today's readings.</p>
   <p class="narrow">This check runs every day on the newest USGS readings. They are provisional, so USGS may revise them.
   When all three gauges have recent readings, the page also forecasts Green Island's flow 12 hours ahead.</p>
-  <div class="today"><div class="card"><span class="state normal">Usual range</span><b class="big">-1,552 cfs</b><p><b>The gap is within its usual range.</b> The median gap over 7 days was -1,552 cfs (-3.4%). A positive gap means Green Island read higher than the two rivers combined. Outside the long offset, 9 weeks in 10 fall between -2,863 and +2,028 cfs. One week in this range does not rule out a longer problem.</p><p>Days checked: Dec 24 to Dec 30.</p></div><div class="card"><span class="state">12-hour forecast · Green Island</span><b class="big">35,743 cfs</b><p data-expires="2026-12-31T17:00Z" hidden><b>This time has passed.</b> The next forecast comes with the next daily update.</p><p>Forecast for 12 PM Thu Dec 31 (New York time), 90% range 24,892–46,339 cfs. Made from readings up to 12 AM Thu Dec 31, when the river was at 40,400 cfs.</p><p>Track record: 31 forecasts checked. The average miss was 3,898 cfs, against 6,278 cfs for assuming no change. That is too few forecasts to rule out luck. 28 of 31 landed inside the 90% range.</p><p><a href="forecast_log.csv">Every forecast so far (CSV)</a></p></div></div>
+  <div class="today"><div class="card"><span class="state normal">Usual range</span><b class="big">-1,552 cfs</b><p><b>The gap is within its usual range.</b> The median gap over 7 days was -1,552 cfs (-3.4%). A positive gap means Green Island read higher than the two rivers combined. Outside the long offset, 9 weeks in 10 fall between -2,863 and +2,028 cfs. One week in this range does not rule out a longer problem.</p><p>Days checked: Dec 25 to Dec 31.</p></div><div class="card"><span class="state">12-hour forecast · Green Island</span><b class="big">26,607 cfs</b><p data-expires="2027-01-01T06:00Z" hidden><b>This time has passed.</b> The next forecast comes with the next daily update.</p><p>Forecast for 1 AM Fri Jan 1 (New York time), 90% range 20,154–40,051 cfs. Made from readings up to 1 PM Thu Dec 31, when the river was at 33,925 cfs.</p><p>Track record: 32 forecasts checked. The average miss was 3,875 cfs, against 6,326 cfs for assuming no change. That is too few forecasts to rule out luck. 29 of 32 landed inside the 90% range.</p><p><a href="forecast_log.csv">Every forecast so far (CSV)</a></p></div></div>
 </section>
 <section id="idea">
   <div class="idea">
@@ -271,7 +277,7 @@ footer{margin-top:4rem;padding:2rem 0 3rem;border-top:1px solid var(--line);font
 Results from run <code>2022-01-01_2026-12-24</code>, generated December 31, 2026.</footer>
 </main><script>
 (function(){
-  var now=Date.now(), built=Date.parse("2026-12-31T06:51Z");
+  var now=Date.now(), built=Date.parse("2026-12-31T20:15Z");
   document.querySelectorAll("[data-expires]").forEach(function(p){if(now>Date.parse(p.dataset.expires))p.hidden=false});
   if(now-built>3*864e5){
     document.querySelectorAll("[data-stale]").forEach(function(p){p.hidden=false});
