@@ -126,9 +126,11 @@ a{color:var(--river)}a:focus-visible,.btn:focus-visible{outline:2px solid var(--
 /* hero */
 .hero{background:var(--hero);color:var(--hero-ink);position:relative;overflow:hidden}
 .hero .wrap.home{display:block;padding-top:1.4rem;padding-bottom:0;font:500 .8rem/1 var(--mono);position:relative}.hero .home a{color:var(--hero-muted);text-decoration:none}.hero .home a:hover{color:var(--hero-ink);text-decoration:underline}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:3rem;align-items:center;padding-top:4.5rem;padding-bottom:4.5rem}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:0 3rem;padding-top:4.5rem;padding-bottom:4.5rem}
 .eyebrow{font:500 .78rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--signal)}
 h1{font:700 clamp(1.6rem,2.9vw,2.35rem)/1.18 var(--display);font-stretch:100%;letter-spacing:-.01em;margin:.9rem 0 1.2rem;text-wrap:balance}
+.hero .diagram{grid-column:2;grid-row:1/span 2;align-self:center}
+.lede a,.for a{color:var(--hero-ink)}.for{max-width:36rem;margin:0 0 1.6rem;font-size:1rem}
 .lede{font-size:1.2rem;line-height:1.55;color:var(--hero-ink);max-width:36rem;margin:0 0 1.6rem}
 .answer{border-left:3px solid var(--signal);padding:.2rem 0 .2rem 1rem;margin:0 0 2rem;max-width:36rem}
 .answer b{display:block;font:700 1.05rem var(--display);font-stretch:105%;margin-bottom:.3rem;color:#fff}
@@ -194,7 +196,7 @@ code{font-family:var(--mono);font-size:.88em}
 .state.normal{color:var(--good)}.state.high,.state.low{color:var(--bad)}.state.unknown{color:var(--muted)}
 footer{margin-top:4rem;padding:2rem 0 3rem;border-top:1px solid var(--line);font-size:.88rem;color:var(--muted)}
 @media (max-width:600px){.tablewrap table{font-size:.82rem}.tablewrap td,.tablewrap th{padding-left:.45rem;padding-right:.45rem;white-space:normal}}
-@media (max-width:860px){.hero .wrap,.idea,.finding{grid-template-columns:minmax(0,1fr)}.hero .wrap{gap:2rem;padding-top:3rem;padding-bottom:3rem}
+@media (max-width:860px){.hero .wrap,.idea,.finding{grid-template-columns:minmax(0,1fr)}.hero .wrap{padding-top:3rem;padding-bottom:3rem}.hero .diagram{grid-column:1;grid-row:auto;margin-bottom:2rem}
 .strip .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
 .steps,.learned,.built,.today{grid-template-columns:minmax(0,1fr)}.ticks{display:none}section{padding-top:3rem}}
 """
@@ -272,14 +274,12 @@ def build(root: Path) -> Path:
     # --- the story -------------------------------------------------------------
     if per:
         p_start, p_end = date.fromisoformat(per["start"]), date.fromisoformat(per["end"])
-        size = (f"about {round(cp['step_cfs'], -2):,.0f} cubic feet per second (cfs), with a 95% range of "
-                f"{round(cp['step_lo'], -2):,.0f} to {round(cp['step_hi'], -2):,.0f}") if cp else \
-               f"about {round(per['median_gap_cfs'], -2):,.0f} cubic feet per second (cfs)"
-        who = (f" Independent gauges upstream point to the {names[verdict]} record." if verdict
-               else " That points to a measurement problem at one gauge.")
+        size = f"about {round(per['median_gap_cfs'], -2):,.0f} cubic feet per second (cfs)"
+        who = (f" Comparisons with other gauges further upstream suggest the problem is at {names[verdict]}, but I don't know the cause." if verdict
+               else " That points to a measurement problem at one gauge, but I don't know the cause.")
         usual = s.get("gap_outside_pct", s["daily_median"])
-        answer = (f"Green Island usually reads about {pct(abs(usual), d=0)} {'higher' if usual >= 0 else 'lower'} than the two rivers "
-                  f"combined, though single weeks vary much more. From {p_start:%B %Y} to {p_end:%B %Y} that difference "
+        answer = (f"Most of the time, the gauges agree. Green Island usually reads about {pct(abs(usual), d=0)} {'higher' if usual >= 0 else 'lower'} than the "
+                  f"two upstream gauges combined, though single weeks vary much more. From {p_start:%B %Y} to {p_end:%B %Y}, the difference "
                   f"grew by {size}.{who}")
         stat3 = (f"{per['months']} months", "when Green Island read well above the two rivers feeding it")
     else:
@@ -330,7 +330,7 @@ def build(root: Path) -> Path:
         episodes.append({"start": str(a), "end": str(b), "months": n})
     since = ""
     if episodes:
-        answer += " Shorter spells have followed."
+        answer += " The gap has widened again since, for shorter spells."
         texts = [months_text(ep) for ep in episodes]
         listed = texts[0] if len(texts) == 1 else ", ".join(texts[:-1]) + " and " + texts[-1]
         since = (f"<p>It has come back since, for shorter spells: {listed}, when the monthly gap was again above "
@@ -587,15 +587,12 @@ def build(root: Path) -> Path:
 <header class="hero"><div class="ticks" aria-hidden="true"></div><div class="wrap home"><a href="https://hughod.com/">Hugh O'Donnell</a></div><div class="wrap">
   <div>
     <div class="eyebrow">Data validation · Hudson River, New York</div>
-    <h1>Mass-Balance Validation of Streamflow Gauges at the Hudson–Mohawk Confluence</h1>
-    <p class="lede">This project checks whether three river gauges near Troy, New York, agree with each other. It uses a basic
-    principle of chemical engineering: <b>water is conserved</b>, so flow in must equal flow out. The U.S. Geological
-    Survey (USGS) runs the gauges. Anyone who uses their data can see here when the readings may be unreliable.</p>
-    <div class="answer"><b>Main result</b><span>{e(answer)}</span></div>
-    <p class="latest"><a href="#today" data-latest>{e(latest_line)}</a></p>
-    <div class="btns"><a class="btn primary" href="#findings">See the findings</a>{repo}</div>
+    <h1>Do three Hudson River gauges agree?</h1>
+    <p class="lede">This project checks whether three river gauges near Troy, New York, agree with each other. The Hudson and
+    Mohawk rivers meet there, so the downstream gauge, at Green Island, should read about the same as the two upstream gauges
+    added together. <a href="https://hughod.com/notes/hudson.html">What is this?</a></p>
   </div>
-  <div><svg class="confluence" viewBox="0 0 520 312" role="img" aria-label="The upper Hudson and Mohawk rivers join and flow past the Green Island gauge">
+  <div class="diagram"><svg class="confluence" viewBox="0 0 520 312" role="img" aria-label="The upper Hudson and Mohawk rivers join and flow past the Green Island gauge">
     <path class="r" d="M70 60 C 210 60, 230 165, 330 165" stroke-width="{3 + 9 * q['upper_hudson'] / max(q.values()):.1f}"/>
     <path class="r" d="M70 270 C 210 270, 230 165, 330 165" stroke-width="{3 + 9 * q['mohawk'] / max(q.values()):.1f}"/>
     <path class="r" d="M330 165 L 440 165" stroke-width="{3 + 9 * q['green_island'] / max(q.values()):.1f}"/>
@@ -607,6 +604,13 @@ def build(root: Path) -> Path:
   <p class="caption">Median flow at each gauge, {yrs}. Medians do not add exactly. Line width shows flow.</p>
   <p class="unit"><b>1 cfs</b> is one cubic foot of water, about 28 litres, flowing past a gauge each second.
   Green Island's typical {q['green_island']:,.0f} cfs is roughly {round(q['green_island'] * 28.3168, -4):,.0f} litres every second.</p></div>
+  <div>
+    <div class="answer"><b>What I found</b><span>{e(answer)}</span></div>
+    <p class="for">The U.S. Geological Survey (USGS) runs the gauges. Anyone who uses their data can see here when the readings
+    may be unreliable.</p>
+    <p class="latest"><a href="#today" data-latest>{e(latest_line)}</a></p>
+    <div class="btns"><a class="btn primary" href="#findings">See the findings</a>{repo}</div>
+  </div>
 </div></header>
 
 <div class="strip"><div class="wrap">
